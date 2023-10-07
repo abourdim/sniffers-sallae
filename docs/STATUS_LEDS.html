@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status LEDs - PowerBox Dashboard Documentation</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px 40px;
+            border-bottom: 2px solid #00d4ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            color: #00d4ff;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .e2cad-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0a1628 100%);
+            border-radius: 8px;
+            text-decoration: none;
+            color: #00d4ff;
+            font-weight: 700;
+            border: 1px solid #00d4ff44;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        .e2cad-link:hover {
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+            transform: scale(1.05);
+        }
+        
+        .e2cad-logo { height: 26px; filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.8)); }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+        
+        .section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #1f1f3a 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #333;
+        }
+        
+        .section h2 {
+            color: #00d4ff;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h3 {
+            color: #00ff88;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .info {
+            background: linear-gradient(135deg, #1a2a2a 0%, #203a3a 100%);
+            border: 1px solid #00d4ff;
+            border-left: 4px solid #00d4ff;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        
+        .warning {
+            background: linear-gradient(135deg, #2a2a1a 0%, #3a3a20 100%);
+            border: 1px solid #ffaa00;
+            border-left: 4px solid #ffaa00;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        
+        .danger {
+            background: linear-gradient(135deg, #2a1a1a 0%, #3a2020 100%);
+            border: 1px solid #ff4444;
+            border-left: 4px solid #ff4444;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #333;
+        }
+        
+        th {
+            background: #2a2a4e;
+            color: #00d4ff;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+        tr:hover { background: rgba(0, 212, 255, 0.1); }
+        
+        code {
+            background: #0a0a14;
+            color: #00ff88;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85em;
+        }
+        
+        /* LED Visualization */
+        .led-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #0d1117;
+            border-radius: 8px;
+        }
+        
+        .led-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 15px;
+            background: #161b22;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            min-width: 80px;
+        }
+        
+        .led {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #444;
+        }
+        
+        .led-off { background: #333; }
+        .led-green { background: #3fb950; box-shadow: 0 0 12px #3fb950; }
+        .led-red { background: #f85149; box-shadow: 0 0 12px #f85149; }
+        .led-orange { background: #d29922; box-shadow: 0 0 12px #d29922; }
+        .led-blue { background: #58a6ff; box-shadow: 0 0 12px #58a6ff; }
+        
+        .led-label {
+            font-size: 0.75rem;
+            color: #8b949e;
+            text-align: center;
+        }
+        
+        /* Status cards */
+        .status-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: #161b22;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            margin: 10px 0;
+        }
+        
+        .status-card .led {
+            flex-shrink: 0;
+        }
+        
+        .status-info {
+            flex: 1;
+        }
+        
+        .status-name {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 4px;
+        }
+        
+        .status-desc {
+            color: #8b949e;
+            font-size: 0.9em;
+        }
+        
+        .status-source {
+            font-size: 0.8em;
+            color: #00d4ff;
+            margin-top: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>💡 Status LEDs Documentation</h1>
+        <a href="https://e2-cad.com/recrutement" target="_blank" class="e2cad-link">
+            <img src="https://e2-cad.com/wp-content/uploads/2023/03/e2-cad-logo.svg" alt="E2-CAD" class="e2cad-logo" onerror="this.style.display='none'">
+            <span>E2-CAD</span>
+        </a>
+    </header>
+    
+    <div class="container">
+        <!-- Overview -->
+        <div class="section">
+            <h2>📋 Overview</h2>
+            <p>The Status LEDs panel in the PowerBox Dashboard provides at-a-glance health monitoring of all critical systems. Each LED represents a specific subsystem and uses color coding to indicate status.</p>
+            
+            <div class="led-demo">
+                <div class="led-item"><div class="led led-off"></div><div class="led-label">Off</div></div>
+                <div class="led-item"><div class="led led-green"></div><div class="led-label">OK</div></div>
+                <div class="led-item"><div class="led led-orange"></div><div class="led-label">Warning</div></div>
+                <div class="led-item"><div class="led led-red"></div><div class="led-label">Fault</div></div>
+                <div class="led-item"><div class="led led-blue"></div><div class="led-label">Active</div></div>
+            </div>
+        </div>
+        
+        <!-- Color Legend -->
+        <div class="section">
+            <h2>🎨 Color Legend</h2>
+            <table>
+                <tr><th>Color</th><th>Meaning</th><th>Action Required</th></tr>
+                <tr>
+                    <td><div class="led led-off" style="display:inline-block;vertical-align:middle;"></div> <strong>Off/Gray</strong></td>
+                    <td>Inactive / Not applicable</td>
+                    <td>None - normal state when feature not in use</td>
+                </tr>
+                <tr>
+                    <td><div class="led led-green" style="display:inline-block;vertical-align:middle;"></div> <strong>Green</strong></td>
+                    <td>OK / Normal / Active</td>
+                    <td>None - system healthy</td>
+                </tr>
+                <tr>
+                    <td><div class="led led-orange" style="display:inline-block;vertical-align:middle;"></div> <strong>Orange</strong></td>
+                    <td>Warning / Caution</td>
+                    <td>Monitor closely - may need attention</td>
+                </tr>
+                <tr>
+                    <td><div class="led led-red" style="display:inline-block;vertical-align:middle;"></div> <strong>Red</strong></td>
+                    <td>Fault / Error / Critical</td>
+                    <td>Immediate attention required</td>
+                </tr>
+                <tr>
+                    <td><div class="led led-blue" style="display:inline-block;vertical-align:middle;"></div> <strong>Blue</strong></td>
+                    <td>Active / In Progress</td>
+                    <td>None - operation in progress</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- LED Details -->
+        <div class="section">
+            <h2>📊 LED Details</h2>
+            
+            <!-- Charging -->
+            <div class="status-card">
+                <div class="led led-blue"></div>
+                <div class="status-info">
+                    <div class="status-name">Charging</div>
+                    <div class="status-desc">Indicates active charging session in progress</div>
+                    <div class="status-source">Source: <code>fsm_state == CHARGING_*</code></div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-off" style="display:inline-block;"></div> Off</td><td>Not charging</td></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>Charging in progress</td></tr>
+                <tr><td><div class="led led-blue" style="display:inline-block;"></div> Blue</td><td>Charging (alternate display)</td></tr>
+            </table>
+            
+            <!-- Ready -->
+            <div class="status-card">
+                <div class="led led-green"></div>
+                <div class="status-info">
+                    <div class="status-name">Ready</div>
+                    <div class="status-desc">System ready to start charging</div>
+                    <div class="status-source">Source: <code>fsm_state == READY_*</code></div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-off" style="display:inline-block;"></div> Off</td><td>Not in ready state</td></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>Ready to charge - waiting for vehicle</td></tr>
+            </table>
+            
+            <!-- Connected -->
+            <div class="status-card">
+                <div class="led led-green"></div>
+                <div class="status-info">
+                    <div class="status-name">Connected</div>
+                    <div class="status-desc">Vehicle or cable connected to charger</div>
+                    <div class="status-source">Source: <code>fsm_state != IDLE</code> or CP state</div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-off" style="display:inline-block;"></div> Off</td><td>No vehicle connected</td></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>Vehicle/cable connected</td></tr>
+            </table>
+            
+            <!-- Fault -->
+            <div class="status-card">
+                <div class="led led-red"></div>
+                <div class="status-info">
+                    <div class="status-name">Fault</div>
+                    <div class="status-desc">System fault detected - charging disabled</div>
+                    <div class="status-source">Source: <code>fsm_state == FAULT</code></div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-off" style="display:inline-block;"></div> Off</td><td>No active fault</td></tr>
+                <tr><td><div class="led led-red" style="display:inline-block;"></div> Red</td><td>Active fault - check fault code</td></tr>
+            </table>
+            <div class="danger">
+                <strong>⚠️ When Red:</strong> Check the FSM state display and fault code in the sidebar. Common causes: ground fault, overcurrent, communication error, contactor failure.
+            </div>
+            
+            <!-- Cont L1 -->
+            <div class="status-card">
+                <div class="led led-green"></div>
+                <div class="status-info">
+                    <div class="status-name">Cont L1</div>
+                    <div class="status-desc">L1/N (Line 1 / Neutral) contactor status</div>
+                    <div class="status-source">Source: <code>contactors_l1_n</code></div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-off" style="display:inline-block;"></div> Off</td><td>Contactor OPEN - no power to vehicle</td></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>Contactor CLOSED - power connected</td></tr>
+                <tr><td><div class="led led-red" style="display:inline-block;"></div> Red</td><td>Contactor WELDED or feedback mismatch</td></tr>
+            </table>
+            
+            <!-- Cont L2 -->
+            <div class="status-card">
+                <div class="led led-green"></div>
+                <div class="status-info">
+                    <div class="status-name">Cont L2</div>
+                    <div class="status-desc">L2/L3 (Line 2 / Line 3) contactor status - 3-phase only</div>
+                    <div class="status-source">Source: <code>contactors_l2_l3</code></div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-off" style="display:inline-block;"></div> Off</td><td>Contactor OPEN (normal for single-phase)</td></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>Contactor CLOSED - 3-phase power connected</td></tr>
+                <tr><td><div class="led led-red" style="display:inline-block;"></div> Red</td><td>Contactor WELDED or feedback mismatch</td></tr>
+            </table>
+            
+            <!-- Locked -->
+            <div class="status-card">
+                <div class="led led-green"></div>
+                <div class="status-info">
+                    <div class="status-name">Locked</div>
+                    <div class="status-desc">Socket/cable lock mechanism status</div>
+                    <div class="status-source">Source: <code>socket_lock_state</code></div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-off" style="display:inline-block;"></div> Off</td><td>Socket UNLOCKED</td></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>Socket LOCKED - cable secured</td></tr>
+                <tr><td><div class="led led-orange" style="display:inline-block;"></div> Orange</td><td>Lock in MOTION (locking/unlocking)</td></tr>
+                <tr><td><div class="led led-red" style="display:inline-block;"></div> Red</td><td>Lock FAULT - mechanism error</td></tr>
+            </table>
+            
+            <!-- Grid OK -->
+            <div class="status-card">
+                <div class="led led-green"></div>
+                <div class="status-info">
+                    <div class="status-name">Grid OK</div>
+                    <div class="status-desc">AC mains voltage and frequency within limits</div>
+                    <div class="status-source">Source: Voltage 180-270V, Frequency 45-65Hz</div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>Grid voltage and frequency normal</td></tr>
+                <tr><td><div class="led led-orange" style="display:inline-block;"></div> Orange</td><td>Grid parameters marginal (near limits)</td></tr>
+                <tr><td><div class="led led-red" style="display:inline-block;"></div> Red</td><td>Grid fault: over/under voltage or frequency</td></tr>
+            </table>
+            <div class="warning">
+                <strong>⚠️ Orange/Red:</strong> Check voltage and frequency values in the Electrical panel. May indicate grid instability or power quality issues.
+            </div>
+            
+            <!-- IMD OK -->
+            <div class="status-card">
+                <div class="led led-green"></div>
+                <div class="status-info">
+                    <div class="status-name">IMD OK</div>
+                    <div class="status-desc">Insulation Monitoring Device (ground fault detection)</div>
+                    <div class="status-source">Source: <code>imd_state</code>, Bender signals</div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>Insulation OK - no ground faults</td></tr>
+                <tr><td><div class="led led-orange" style="display:inline-block;"></div> Orange</td><td>IMD warning - insulation degraded</td></tr>
+                <tr><td><div class="led led-red" style="display:inline-block;"></div> Red</td><td>Ground fault detected! Charging stopped.</td></tr>
+            </table>
+            <div class="danger">
+                <strong>⚠️ Orange/Red:</strong> Potential electrical safety hazard. Check for water ingress, cable damage, or vehicle issues. DC 6mA or AC 30mA leakage detected.
+            </div>
+            
+            <!-- Temp OK -->
+            <div class="status-card">
+                <div class="led led-green"></div>
+                <div class="status-info">
+                    <div class="status-name">Temp OK</div>
+                    <div class="status-desc">Temperature sensors within safe operating range</div>
+                    <div class="status-source">Source: <code>temp1</code>, <code>temp2</code> (0-80°C normal)</div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>Temperature 0-60°C - Normal</td></tr>
+                <tr><td><div class="led led-orange" style="display:inline-block;"></div> Orange</td><td>Temperature 60-80°C - Elevated (may derate)</td></tr>
+                <tr><td><div class="led led-red" style="display:inline-block;"></div> Red</td><td>Temperature >80°C or <0°C - Fault!</td></tr>
+            </table>
+            <div class="danger">
+                <strong>⚠️ Red:</strong> Check for blocked ventilation, high ambient temperature, or sensor fault. Also triggers if temperature reads implausible values (sensor disconnected).
+            </div>
+            
+            <!-- Supercap -->
+            <div class="status-card">
+                <div class="led led-green"></div>
+                <div class="status-info">
+                    <div class="status-name">Supercap</div>
+                    <div class="status-desc">Supercapacitor backup power voltage</div>
+                    <div class="status-source">Source: <code>supercap_voltage</code> (>18V normal)</div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>Supercap >20V - Fully charged</td></tr>
+                <tr><td><div class="led led-orange" style="display:inline-block;"></div> Orange</td><td>Supercap 18-20V - Low but acceptable</td></tr>
+                <tr><td><div class="led led-red" style="display:inline-block;"></div> Red</td><td>Supercap <18V - Insufficient backup power</td></tr>
+            </table>
+            <div class="warning">
+                <strong>⚠️ Red:</strong> Supercap may be failing or power supply issue. System may not safely handle power failures.
+            </div>
+            
+            <!-- CRC OK -->
+            <div class="status-card">
+                <div class="led led-green"></div>
+                <div class="status-info">
+                    <div class="status-name">CRC OK</div>
+                    <div class="status-desc">Communication integrity (serial protocol checksum)</div>
+                    <div class="status-source">Source: CRC-8 validation of all messages</div>
+                </div>
+            </div>
+            <table>
+                <tr><th>Color</th><th>Condition</th></tr>
+                <tr><td><div class="led led-green" style="display:inline-block;"></div> Green</td><td>No CRC errors - communication clean</td></tr>
+                <tr><td><div class="led led-red" style="display:inline-block;"></div> Red</td><td>CRC errors detected - data corruption</td></tr>
+            </table>
+            <div class="info">
+                <strong>ℹ️ Note:</strong> CRC errors indicate communication problems: EMI noise, bad cables, or firmware issues. Check CRC Stats panel for error rate.
+            </div>
+        </div>
+        
+        <!-- Quick Reference -->
+        <div class="section">
+            <h2>📋 Quick Reference Table</h2>
+            <table>
+                <tr>
+                    <th>LED</th>
+                    <th>Off</th>
+                    <th>Green</th>
+                    <th>Orange</th>
+                    <th>Red</th>
+                </tr>
+                <tr>
+                    <td><strong>Charging</strong></td>
+                    <td>Idle</td>
+                    <td>Charging</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>Ready</strong></td>
+                    <td>Not ready</td>
+                    <td>Ready</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>Connected</strong></td>
+                    <td>Disconnected</td>
+                    <td>Connected</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>Fault</strong></td>
+                    <td>No fault</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>Active fault</td>
+                </tr>
+                <tr>
+                    <td><strong>Cont L1</strong></td>
+                    <td>Open</td>
+                    <td>Closed</td>
+                    <td>-</td>
+                    <td>Welded</td>
+                </tr>
+                <tr>
+                    <td><strong>Cont L2</strong></td>
+                    <td>Open</td>
+                    <td>Closed</td>
+                    <td>-</td>
+                    <td>Welded</td>
+                </tr>
+                <tr>
+                    <td><strong>Locked</strong></td>
+                    <td>Unlocked</td>
+                    <td>Locked</td>
+                    <td>Moving</td>
+                    <td>Fault</td>
+                </tr>
+                <tr>
+                    <td><strong>Grid OK</strong></td>
+                    <td>-</td>
+                    <td>Normal</td>
+                    <td>Marginal</td>
+                    <td>Fault</td>
+                </tr>
+                <tr>
+                    <td><strong>IMD OK</strong></td>
+                    <td>-</td>
+                    <td>OK</td>
+                    <td>Warning</td>
+                    <td>Ground fault</td>
+                </tr>
+                <tr>
+                    <td><strong>Temp OK</strong></td>
+                    <td>-</td>
+                    <td>0-60°C</td>
+                    <td>60-80°C</td>
+                    <td>>80°C / fault</td>
+                </tr>
+                <tr>
+                    <td><strong>Supercap</strong></td>
+                    <td>-</td>
+                    <td>>20V</td>
+                    <td>18-20V</td>
+                    <td><18V</td>
+                </tr>
+                <tr>
+                    <td><strong>CRC OK</strong></td>
+                    <td>-</td>
+                    <td>No errors</td>
+                    <td>-</td>
+                    <td>Errors</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Troubleshooting -->
+        <div class="section">
+            <h2>🔧 Troubleshooting Guide</h2>
+            
+            <h3>Multiple Red LEDs</h3>
+            <div class="danger">
+                If you see multiple red LEDs, check in this order:
+                <ol style="margin: 10px 0 0 20px;">
+                    <li><strong>Grid OK</strong> - Power supply issues affect everything</li>
+                    <li><strong>Fault</strong> - Check fault code for root cause</li>
+                    <li><strong>Supercap</strong> - Low backup power may cause false readings</li>
+                    <li><strong>Temp OK</strong> - Overheating can cause cascading issues</li>
+                </ol>
+            </div>
+            
+            <h3>Common Scenarios</h3>
+            <table>
+                <tr><th>Symptom</th><th>Likely Cause</th><th>Action</th></tr>
+                <tr>
+                    <td>Temp Red + Supercap Red</td>
+                    <td>Temperature sensor disconnected or power issue</td>
+                    <td>Check sensor connections, power supply</td>
+                </tr>
+                <tr>
+                    <td>IMD Orange</td>
+                    <td>Minor insulation degradation</td>
+                    <td>Monitor - may clear. Check for moisture</td>
+                </tr>
+                <tr>
+                    <td>Grid Red</td>
+                    <td>Power outage or voltage sag</td>
+                    <td>Check mains supply, wait for recovery</td>
+                </tr>
+                <tr>
+                    <td>CRC Red</td>
+                    <td>Communication noise or cable issue</td>
+                    <td>Check serial cables, shielding</td>
+                </tr>
+                <tr>
+                    <td>Cont L1/L2 Red</td>
+                    <td>Contactor welded or feedback fault</td>
+                    <td>Critical safety issue - service required</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>PowerBox Dashboard Documentation | Status LEDs Reference</p>
+        <p style="margin-top: 10px;">
+            <a href="https://e2-cad.com" target="_blank" style="color: #00d4ff;">E2-CAD</a> - Smart and Efficient Solutions
+        </p>
+    </footer>
+</body>
+</html>

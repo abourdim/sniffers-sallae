@@ -1,0 +1,2176 @@
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+    <!-- Fullscreen Exit Hint -->
+    <div class="fullscreen-exit-hint" id="fullscreen-exit-hint" onclick="toggleFullscreenMode()">Press F11 or click to exit fullscreen</div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header role="banner">
+        <div class="header-row1">
+            <a href="https://e2-cad.com" target="_blank" class="e2cad-corner" title="E2-CAD">
+                <svg viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg">
+                    <!-- E2-CAD logo - brand blue #0094c2 -->
+                    <rect fill="#0094c2" x="0" y="34" width="28" height="12" rx="2"/>
+                    <circle fill="none" stroke="#0094c2" stroke-width="8" cx="58" cy="40" r="28"/>
+                    <text fill="#0094c2" x="48" y="49" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="32">E</text>
+                    <rect fill="#0094c2" x="86" y="34" width="16" height="12" rx="2"/>
+                    <text fill="#0094c2" x="100" y="30" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="22">2</text>
+                    <circle fill="none" stroke="#0094c2" stroke-width="8" cx="148" cy="40" r="28"/>
+                    <text fill="#0094c2" x="134" y="50" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34">C</text>
+                    <rect fill="#0094c2" x="176" y="34" width="16" height="12" rx="2"/>
+                    <text fill="#0094c2" x="194" y="54" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="40">A</text>
+                    <circle fill="none" stroke="#0094c2" stroke-width="8" cx="262" cy="40" r="28"/>
+                    <text fill="#0094c2" x="248" y="50" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34">D</text>
+                    <rect fill="#0094c2" x="290" y="34" width="28" height="12" rx="2"/>
+                </svg>
+                <span class="e2cad-tagline">Smart and Efficient Solutions</span>
+            </a>
+            <div class="logo">⚡ <span>PowerBox</span> Dashboard <span class="version">v20.3</span></div>
+            <div class="header-spacer"></div>
+            <div class="header-controls">
+                <button class="export-btn" onclick="exportSessionData()" title="Export CSV" aria-label="Export data">📥 Export</button>
+                <button class="report-btn" onclick="generateDiagReport()" title="Generate Diagnostic Report (HTML + .log)" aria-label="Generate Report">📋 Report</button>
+                <button class="pause-btn" id="pause-btn" onclick="togglePause()" title="Pause/Resume" aria-label="Pause/Resume">▶</button>
+                <button class="clear-btn" onclick="clearAllData()" title="Clear ALL data" aria-label="Clear all data">🗑</button>
+                <span class="conn-badge conn-off" id="conn">Offline</span>
+                <button class="settings-btn" onclick="showSettings()" aria-label="Settings">⚙</button>
+                <button class="settings-btn" onclick="toggleFullscreenMode()" title="Fullscreen (F11)" aria-label="Fullscreen">⛶</button>
+            </div>
+        </div>
+        <div class="header-row2" role="navigation" aria-label="Dashboard views">
+            <!-- Analyzer Top-Level Button (leftmost) -->
+            <button class="nav-analyzer-btn" id="nav-analyzer-btn" onclick="switchView('analyzer')" title="Analyzer (A)">
+                🔬 Analyzer
+                <span class="az-shortcut">A</span>
+                <span class="az-live-dot" id="az-live-dot"></span>
+            </button>
+            <!-- Monitor Dropdown -->
+            <div class="nav-dropdown" id="nav-monitor">
+                <button class="nav-dropdown-btn monitor active" onclick="toggleDropdown('nav-monitor')">
+                    📊 Monitor <span class="arrow">▼</span>
+                </button>
+                <div class="nav-dropdown-content">
+                    <button class="nav-dropdown-item" data-view="overview">Overview</button>
+                    <button class="nav-dropdown-item active" data-view="charts">Charts</button>
+                    <button class="nav-dropdown-item" data-view="phase">3-Phase</button>
+                    <button class="nav-dropdown-item" data-view="timeline">Timeline</button>
+</div>
+            </div>
+            
+            <!-- Debug Dropdown -->
+            <div class="nav-dropdown" id="nav-debug" style="position:relative;">
+                <button class="nav-dropdown-btn debug" onclick="toggleDropdown('nav-debug')">
+                    🔧 Debug <span class="arrow">▼</span>
+                    <span class="nav-badge" id="fault-badge" data-count="0"></span>
+                </button>
+                <div class="nav-dropdown-content">
+                    <button class="nav-dropdown-item" data-view="history">📜 History</button>
+                    <button class="nav-dropdown-item" data-view="diag">⚠ Diagnostics</button>
+                    <button class="nav-dropdown-item" data-view="debug-live">🔧 Fields</button>
+                    <button class="nav-dropdown-item" data-view="debug-raw">📜 Raw Log</button>
+                </div>
+            </div>
+            
+            <!-- Control Dropdown -->
+            <div class="nav-dropdown" id="nav-control">
+                <button class="nav-dropdown-btn control" onclick="toggleDropdown('nav-control')">
+                    🎛️ Control <span class="arrow">▼</span>
+                </button>
+                <div class="nav-dropdown-content">
+                    <button class="nav-dropdown-item" data-view="ioctl">🎛️ I/O Control</button>
+                    <button class="nav-dropdown-item" id="cam-menu-btn" onclick="toggleCamera(); closeAllDropdowns();">📷 Camera PiP</button>
+                </div>
+            </div>
+            
+            <!-- Help Button (no dropdown) -->
+            <button class="nav-help-btn" data-view="help">❓ Help</button>
+            
+            
+            <!-- Display Dropdown (shown on smaller screens) -->
+            <div class="nav-dropdown nav-display" id="nav-display" aria-label="Display controls">
+                <button class="nav-dropdown-btn display" onclick="toggleDropdown('nav-display')" aria-haspopup="true" aria-expanded="false">
+                    🖥 Display <span class="arrow">▼</span>
+                </button>
+                <div class="nav-dropdown-content nav-display-content">
+                    <div id="display-dropdown-slot"></div>
+                </div>
+            </div>
+
+            <div class="header-spacer"></div>
+            <div id="display-inline-slot" class="display-inline-slot">
+                <div id="display-controls" class="display-controls">
+                    <div class="zoom-controls" aria-label="Chart zoom controls">
+                        <button onclick="zoomCharts(0.8)" title="Zoom In" aria-label="Zoom in">+</button>
+                        <button onclick="zoomCharts(1.25)" title="Zoom Out" aria-label="Zoom out">−</button>
+                        <button onclick="resetCharts()" title="Reset Zoom" aria-label="Reset zoom">⟲</button>
+                        <label class="show-zero-toggle" title="Include 0 in Y-axis range">
+                            <input type="checkbox" id="show-zero" checked onchange="updateChartsNow()">
+                            <span>0</span>
+                        </label>
+                    </div>
+                    <div class="update-control" aria-label="Chart update interval">
+                        <label title="Chart update interval">⏱</label>
+                        <input type="range" id="update-rate" min="100" max="2000" value="500" step="100">
+                        <span id="update-rate-val">500ms</span>
+                    </div>
+                </div>
+            </div>
+</div>
+    </header>
+    
+    <!-- Status Footer -->
+    <div class="status-footer">
+        <div class="status-item">
+            <span class="live-indicator" id="live-indicator">●</span>
+            <span class="status-label">LIVE</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">Rate:</span>
+            <span class="status-value" id="msg-rate">0 msg/s</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">CRC:</span>
+            <span class="status-value good" id="footer-crc-ok">0</span>
+            <span class="status-label">OK</span>
+            <span class="status-value bad" id="footer-crc-err">0</span>
+            <span class="status-label">Err</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">Session:</span>
+            <span class="status-value" id="footer-session">00:00:00</span>
+        </div>
+        <div class="status-item" id="footer-mode-section" style="display:none;">
+            <span class="status-label">Mode:</span>
+            <span class="status-value" id="footer-mode">—</span>
+        </div>
+        <div class="status-item" id="footer-ports-section" style="display:none;">
+            <span class="status-label">PB:</span>
+            <span class="status-value" id="footer-pb-port">—</span>
+            <span class="status-label" style="margin-left:4px;">EVIC:</span>
+            <span class="status-value" id="footer-evic-port">—</span>
+        </div>
+        <div style="flex:1;"></div>
+        <div class="status-item">
+            <span class="status-label">WS:</span>
+            <span class="status-value" id="footer-conn">Disconnected</span>
+        </div>
+        <div class="status-item build-stamp" id="build-stamp">v20.3</div>
+    </div>
+    
+    <div class="container" id="main-content" role="main">
+        <div class="sidebar">
+            <!-- FSM State -->
+            <div class="card">
+                <div id="fsm-box" class="fsm-display idle">
+                    <div id="fsm-state" class="fsm-state">---</div>
+                    <div class="cont-row">
+                        <div class="cont-item"><div id="c-l1n" class="cont-led off"></div><div class="cont-label">L1/N</div></div>
+                        <div class="cont-item"><div id="c-l2l3" class="cont-led off"></div><div class="cont-label">L2/L3</div></div>
+                        <div class="cont-item"><div id="c-lock" class="cont-led off"></div><div class="cont-label">Lock</div></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Electrical -->
+            <div class="card">
+                <h3>Electrical <span class="badge" id="meter-badge">METER</span></h3>
+                <div class="val-grid">
+                    <div class="val-item"><div class="val-label">Voltage L1</div><div id="v-v1" class="val-data">---</div></div>
+                    <div class="val-item"><div class="val-label">Current L1</div><div id="v-i1" class="val-data">---</div></div>
+                    <div class="val-item"><div class="val-label">Power</div><div id="v-p" class="val-data">---</div></div>
+                    <div class="val-item"><div class="val-label">Frequency</div><div id="v-f" class="val-data">---</div></div>
+                    <div class="val-item"><div class="val-label">PF</div><div id="v-pf" class="val-data">---</div></div>
+                    <div class="val-item"><div class="val-label">Energy</div><div id="v-e" class="val-data">---</div></div>
+                </div>
+            </div>
+            
+            <!-- System -->
+            <div class="card">
+                <h3>System</h3>
+                <div class="val-grid">
+                    <div class="val-item"><div class="val-label">Supercap</div><div id="v-sc" class="val-data">---</div></div>
+                    <div class="val-item"><div class="val-label">Temp 1</div><div id="v-t1" class="val-data">---</div></div>
+                    <div class="val-item"><div class="val-label">Temp 2</div><div id="v-t2" class="val-data">---</div></div>
+                    <div class="val-item"><div class="val-label">Uptime</div><div id="v-tick" class="val-data">---</div></div>
+                </div>
+            </div>
+            
+            <!-- Limits -->
+            <div class="card">
+                <h3>Current Limits</h3>
+                <div class="val-grid cols-3">
+                    <div class="val-item"><div class="val-label">Hard</div><div id="v-lim-h" class="val-data info">--A</div></div>
+                    <div class="val-item"><div class="val-label">Soft</div><div id="v-lim-s" class="val-data info">--A</div></div>
+                    <div class="val-item"><div class="val-label">Aux</div><div id="v-lim-a" class="val-data info">--A</div></div>
+                </div>
+            </div>
+            
+            <!-- Fault -->
+            <div class="card">
+                <h3>Fault Status</h3>
+                <div class="val-grid">
+                    <div class="val-item"><div class="val-label">Code</div><div id="v-fc" class="val-data good">0</div></div>
+                    <div class="val-item"><div class="val-label">Name</div><div id="v-fn" class="val-data good">None</div></div>
+                </div>
+                <div id="fault-list" style="max-height:60px;overflow-y:auto;margin-top:6px;font-size:0.7rem;"></div>
+            </div>
+            
+            <!-- Device -->
+            <div class="card">
+                <h3>Device Info</h3>
+                <div class="device-info">
+                    FW: <span id="d-fw">---</span><br>
+                    SN: <span id="d-sn">---</span><br>
+                    Board: <span id="d-board">---</span><br>
+                    Meter: <span id="d-meter">---</span>
+                </div>
+            </div>
+            
+            <!-- CRC Stats -->
+            <div class="card">
+                <h3>CRC Status <span class="badge" id="crc-badge">OK</span></h3>
+                <div class="val-grid">
+                    <div class="val-item"><div class="val-label">Frames</div><div id="crc-total" class="val-data info">0</div></div>
+                    <div class="val-item"><div class="val-label">Errors</div><div id="crc-errors" class="val-data good">0</div></div>
+                    <div class="val-item"><div class="val-label">Rate</div><div id="crc-rate" class="val-data good">0%</div></div>
+                    <div class="val-item"><div class="val-label">Last CRC</div><div id="crc-last" class="val-data info">---</div></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main">
+            <!-- VIEW: Overview -->
+            <div id="view-overview" class="view">
+                <div class="card">
+                    <h3>Live Gauges</h3>
+                    <div class="gauge-row">
+                        <div class="gauge-box"><div class="gauge-title">Voltage</div><div id="g-volt" class="gauge"></div></div>
+                        <div class="gauge-box"><div class="gauge-title">Current</div><div id="g-curr" class="gauge"></div></div>
+                        <div class="gauge-box"><div class="gauge-title">Power</div><div id="g-pwr" class="gauge"></div></div>
+                        <div class="gauge-box"><div class="gauge-title">Supercap</div><div id="g-sc" class="gauge"></div></div>
+                        <div class="gauge-box"><div class="gauge-title">Temp 1</div><div id="g-t1" class="gauge"></div></div>
+                        <div class="gauge-box"><div class="gauge-title">Frequency</div><div id="g-freq" class="gauge"></div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Trends</h3>
+                    <div class="spark-row"><span class="spark-label">Voltage</span><span id="sp-v-val" class="spark-val">---</span><div id="sp-v" class="spark-chart"></div></div>
+                    <div class="spark-row"><span class="spark-label">Current</span><span id="sp-i-val" class="spark-val">---</span><div id="sp-i" class="spark-chart"></div></div>
+                    <div class="spark-row"><span class="spark-label">Power</span><span id="sp-p-val" class="spark-val">---</span><div id="sp-p" class="spark-chart"></div></div>
+                    <div class="spark-row"><span class="spark-label">Supercap</span><span id="sp-sc-val" class="spark-val">---</span><div id="sp-sc" class="spark-chart"></div></div>
+                </div>
+                <div class="card">
+                    <h3>Status LEDs</h3>
+                    <div class="led-grid" id="status-leds"></div>
+                </div>
+            </div>
+            
+            <!-- VIEW: Charts -->
+            <div id="view-charts" class="view active" role="tabpanel">
+                <div style="display:flex;justify-content:flex-end;padding:4px 8px;">
+                    <button onclick="exportChartCSV()" style="padding:4px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg-card);color:var(--text);cursor:pointer;font-size:0.8rem;" title="Export chart data to CSV">📥 Export CSV</button>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-box">
+                        <h4>Voltage (V) <button class="zero-toggle active" id="zero-v" onclick="toggleZero('v')" title="Toggle zero reference">0</button></h4>
+                        <div id="ch-v" class="chart"></div>
+                    </div>
+                    <div class="chart-box">
+                        <h4>Current (A) <button class="zero-toggle active" id="zero-i" onclick="toggleZero('i')" title="Toggle zero reference">0</button></h4>
+                        <div id="ch-i" class="chart"></div>
+                    </div>
+                    <div class="chart-box">
+                        <h4>Power (W) / Energy (Wh) <button class="zero-toggle active" id="zero-p" onclick="toggleZero('p')" title="Toggle zero reference">0</button></h4>
+                        <div id="ch-p" class="chart"></div>
+                    </div>
+                    <div class="chart-box">
+                        <h4>
+                            <span class="chart-toggle-group">
+                                <button class="chart-toggle active" id="toggle-fsm" onclick="toggleChartMode('fsm')" title="FSM State Timeline">FSM</button>
+                                <button class="chart-toggle" id="toggle-sys" onclick="toggleChartMode('sys')" title="Supercap & Temperature">Sys</button>
+                            </span>
+                            <button class="zero-toggle" id="zero-sys" onclick="toggleZero('sys')" title="Toggle zero reference">0</button>
+                        </h4>
+                        <div id="ch-sys" class="chart"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VIEW: 3-Phase -->
+            <div id="view-phase" class="view">
+                <div class="card">
+                    <div class="phase-section">
+                        <h4>Voltage Balance (V)</h4>
+                        <div class="phase-bar-row"><span class="phase-label l1">L1</span><div class="phase-track"><div id="pb-v1" class="phase-fill l1"></div><span id="pb-v1-val" class="phase-val">---</span></div></div>
+                        <div class="phase-bar-row"><span class="phase-label l2">L2</span><div class="phase-track"><div id="pb-v2" class="phase-fill l2"></div><span id="pb-v2-val" class="phase-val">---</span></div></div>
+                        <div class="phase-bar-row"><span class="phase-label l3">L3</span><div class="phase-track"><div id="pb-v3" class="phase-fill l3"></div><span id="pb-v3-val" class="phase-val">---</span></div></div>
+                    </div>
+                    <div class="phase-section">
+                        <h4>Current Balance (A)</h4>
+                        <div class="phase-bar-row"><span class="phase-label l1">L1</span><div class="phase-track"><div id="pb-i1" class="phase-fill l1"></div><span id="pb-i1-val" class="phase-val">---</span></div></div>
+                        <div class="phase-bar-row"><span class="phase-label l2">L2</span><div class="phase-track"><div id="pb-i2" class="phase-fill l2"></div><span id="pb-i2-val" class="phase-val">---</span></div></div>
+                        <div class="phase-bar-row"><span class="phase-label l3">L3</span><div class="phase-track"><div id="pb-i3" class="phase-fill l3"></div><span id="pb-i3-val" class="phase-val">---</span></div></div>
+                    </div>
+                    <div class="phase-section">
+                        <h4>Power per Phase (W)</h4>
+                        <div class="phase-bar-row"><span class="phase-label l1">L1</span><div class="phase-track"><div id="pb-p1" class="phase-fill l1"></div><span id="pb-p1-val" class="phase-val">---</span></div></div>
+                        <div class="phase-bar-row"><span class="phase-label l2">L2</span><div class="phase-track"><div id="pb-p2" class="phase-fill l2"></div><span id="pb-p2-val" class="phase-val">---</span></div></div>
+                        <div class="phase-bar-row"><span class="phase-label l3">L3</span><div class="phase-track"><div id="pb-p3" class="phase-fill l3"></div><span id="pb-p3-val" class="phase-val">---</span></div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Phase Vector (Radar)</h3>
+                    <div id="ch-radar" style="height:250px;"></div>
+                </div>
+            </div>
+            
+            <!-- VIEW: Timeline -->
+            <div id="view-timeline" class="view">
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+                        <h3 style="margin:0;">State Timeline</h3>
+                        <div class="timeline-controls">
+                            <button onclick="timelineZoom(0.5)" title="Zoom In">🔍+</button>
+                            <button onclick="timelineZoom(2)" title="Zoom Out">🔍−</button>
+                            <button onclick="timelineReset()" title="Fit to View">⟲ Fit</button>
+                            <span class="timeline-zoom-label">Zoom: <span id="tl-zoom-level">100%</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-scroll-container" id="tl-scroll-container">
+                        <div class="timeline-wrapper" id="tl-wrapper" style="min-width:100%;">
+                            <div class="timeline-row">
+                                <span class="timeline-row-label">FSM</span>
+                                <div class="timeline-track-v2" id="tl-fsm"></div>
+                            </div>
+                            <div class="timeline-row">
+                                <span class="timeline-row-label">L1/N</span>
+                                <div class="timeline-track-v2" id="tl-c1"></div>
+                            </div>
+                            <div class="timeline-row">
+                                <span class="timeline-row-label">L2/L3</span>
+                                <div class="timeline-track-v2" id="tl-c2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hover Detail Popup -->
+                    <div class="timeline-popup" id="tl-popup">
+                        <div class="popup-state" id="tl-popup-state">CHARGING_MAIN</div>
+                        <div class="popup-details">
+                            <span id="tl-popup-duration">Duration: 45.2s</span>
+                            <span id="tl-popup-time">12:03:24.567</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-legend">
+                        <div class="legend-title">FSM States:</div>
+                        <div class="legend-items" id="tl-legend-fsm">
+                            <span class="legend-item"><span class="legend-color" style="background:#78909c;"></span>INIT</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#5c6bc0;"></span>IMD_INIT</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#7e57c2;"></span>IMD_SELF_TEST</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#26a69a;"></span>NORM</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#4caf50;"></span>CHARGING_MAIN</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#00e676;"></span>CHARGING_AUX</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#ffb300;"></span>WELD_DETECT</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#29b6f6;"></span>WAIT_NORM</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#ef5350;"></span>FAULT</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#fdd835;"></span>PAUSE</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#ff7043;"></span>USER_FAULT</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#d32f2f;"></span>NON_RECOV</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#ab47bc;"></span>IMD_METERS</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#ec407a;"></span>CALIBRATION</span>
+                        </div>
+                        <div class="legend-title" style="margin-top:8px;">Contactors:</div>
+                        <div class="legend-items">
+                            <span class="legend-item"><span class="legend-color" style="background:#4caf50;"></span>ON</span>
+                            <span class="legend-item"><span class="legend-color" style="background:#37474f;"></span>OFF</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Events Log</h3>
+                    <div id="events-list" class="events-list"></div>
+                </div>
+                <div class="card">
+                    <h3>Session Statistics</h3>
+                    <div class="val-grid">
+                        <div class="val-item"><div class="val-label">Duration</div><div id="st-dur" class="val-data">00:00</div></div>
+                        <div class="val-item"><div class="val-label">Messages</div><div id="st-msg" class="val-data">0</div></div>
+                        <div class="val-item"><div class="val-label">Faults</div><div id="st-flt" class="val-data good">0</div></div>
+                        <div class="val-item"><div class="val-label">Max Power</div><div id="st-maxp" class="val-data">0W</div></div>
+                        <div class="val-item"><div class="val-label">Total Energy</div><div id="st-energy" class="val-data">0Wh</div></div>
+                        <div class="val-item"><div class="val-label">Charge Time</div><div id="st-chg" class="val-data">00:00</div></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VIEW: History -->
+            <div id="view-history" class="view">
+                <div class="history-container">
+                    <!-- Controls -->
+                    <div class="history-controls">
+                        <div class="history-controls-row">
+                            <div class="history-view-btns">
+                                <button class="history-view-btn active" data-view="unified" onclick="setHistoryView('unified')">Unified</button>
+                                <button class="history-view-btn" data-view="grouped" onclick="setHistoryView('grouped')">Grouped</button>
+                                <button class="history-view-btn" data-view="correlation" onclick="setHistoryView('correlation')">Correlation</button>
+                                <button class="history-view-btn" data-view="faults" onclick="setHistoryView('faults')">Faults Only</button>
+                            </div>
+                            <div class="history-actions">
+                                <button onclick="showMarkerInput()">🚩 Add Marker</button>
+                                <button onclick="exportHistory('json')">📄 Export JSON</button>
+                                <button onclick="exportHistory('csv')">📊 Export CSV</button>
+                                <button onclick="clearHistory()">🗑 Clear</button>
+                            </div>
+                        </div>
+                        <div class="history-controls-row">
+                            <div class="history-playback">
+                                <button onclick="historyPlayback('start')" title="Go to Start">|◀</button>
+                                <button onclick="historyPlayback('prev')" title="Previous Event">◀</button>
+                                <button onclick="historyPlayback('play')" title="Play/Pause" id="hist-play-btn">▶</button>
+                                <button onclick="historyPlayback('next')" title="Next Event">▶</button>
+                                <button onclick="historyPlayback('end')" title="Go to End">▶|</button>
+                                <input type="range" class="history-playback-slider" id="hist-slider" min="0" max="100" value="100" oninput="historySeek(this.value)">
+                                <span class="history-playback-time" id="hist-time">--:--:--.---</span>
+                                <select id="hist-speed" onchange="setHistorySpeed(this.value)" style="padding:4px;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:4px;">
+                                    <option value="0.5">0.5x</option>
+                                    <option value="1" selected>1x</option>
+                                    <option value="2">2x</option>
+                                    <option value="5">5x</option>
+                                    <option value="10">10x</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="history-controls-row">
+                            <div class="history-time-btns">
+                                <button class="history-time-btn" onclick="setHistoryTimeRange('1m')">Last 1m</button>
+                                <button class="history-time-btn" onclick="setHistoryTimeRange('5m')">Last 5m</button>
+                                <button class="history-time-btn" onclick="setHistoryTimeRange('15m')">Last 15m</button>
+                                <button class="history-time-btn active" onclick="setHistoryTimeRange('all')">All</button>
+                            </div>
+                            <div class="history-search">
+                                <input type="text" id="hist-search" placeholder="Search field or value..." oninput="filterHistory()">
+                            </div>
+                            <div class="history-filters">
+                                <label class="history-filter-cb"><input type="checkbox" id="hist-f-state" checked onchange="filterHistory()">State</label>
+                                <label class="history-filter-cb"><input type="checkbox" id="hist-f-fault" checked onchange="filterHistory()">Fault</label>
+                                <label class="history-filter-cb"><input type="checkbox" id="hist-f-cmd" checked onchange="filterHistory()">Command</label>
+                                <label class="history-filter-cb"><input type="checkbox" id="hist-f-meter" checked onchange="filterHistory()">Meter</label>
+                                <label class="history-filter-cb"><input type="checkbox" id="hist-f-temp" checked onchange="filterHistory()">Temp</label>
+                                <label class="history-filter-cb"><input type="checkbox" id="hist-f-config" checked onchange="filterHistory()">Config</label>
+                                <label class="history-filter-cb"><input type="checkbox" id="hist-f-marker" checked onchange="filterHistory()">Markers</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Marker Input -->
+                    <div class="history-marker-input" id="hist-marker-input">
+                        <span>🚩</span>
+                        <input type="text" id="hist-marker-text" placeholder="Enter marker note...">
+                        <button class="save" onclick="saveMarker()">Save</button>
+                        <button class="cancel" onclick="hideMarkerInput()">Cancel</button>
+                    </div>
+                    
+                    <!-- Mini Timeline -->
+                    <div class="history-mini-timeline">
+                        <h4>Quick Timeline (click to zoom)</h4>
+                        <div class="history-mini-row">
+                            <span class="history-mini-label">FSM</span>
+                            <div class="history-mini-track" id="hist-mini-fsm"></div>
+                        </div>
+                        <div class="history-mini-row">
+                            <span class="history-mini-label">L1/N</span>
+                            <div class="history-mini-track" id="hist-mini-c1"></div>
+                        </div>
+                        <div class="history-mini-row">
+                            <span class="history-mini-label">Fault</span>
+                            <div class="history-mini-track" id="hist-mini-fault"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Events List -->
+                    <div class="history-events">
+                        <div class="history-events-header">
+                            <h4>Events</h4>
+                            <span class="history-events-count" id="hist-event-count">0 events</span>
+                        </div>
+                        <div class="history-events-list" id="hist-events-list">
+                            <div style="color:var(--text-dim);text-align:center;padding:40px;">Waiting for events...</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Details Panel -->
+                    <div class="history-details hidden" id="hist-details">
+                        <div class="history-details-header">
+                            <h4 id="hist-details-title">Event Details</h4>
+                            <button class="history-details-close" onclick="hideHistoryDetails()">×</button>
+                        </div>
+                        <div class="history-details-content">
+                            <div class="history-details-before">
+                                <h5>Before (5s)</h5>
+                                <div id="hist-details-before"></div>
+                            </div>
+                            <div class="history-details-after">
+                                <h5>After</h5>
+                                <div id="hist-details-after"></div>
+                            </div>
+                        </div>
+                        <div class="history-details-raw" id="hist-details-raw"></div>
+                        <div class="history-details-actions">
+                            <button onclick="copyHistoryEvent()">📋 Copy Event</button>
+                            <button onclick="copyHistoryRaw()">📋 Copy Raw</button>
+                            <button onclick="addMarkerAtEvent()">🚩 Add Marker Here</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Statistics -->
+                    <div class="history-stats">
+                        <div class="history-stats-row">
+                            <div class="history-stats-item"><span class="label">Duration:</span><span class="value" id="hist-stat-duration">00:00</span></div>
+                            <div class="history-stats-item"><span class="label">Changes:</span><span class="value" id="hist-stat-changes">0</span></div>
+                            <div class="history-stats-item"><span class="label">Faults:</span><span class="value" id="hist-stat-faults">0</span></div>
+                            <div class="history-stats-item"><span class="label">Commands:</span><span class="value" id="hist-stat-commands">0</span></div>
+                            <div class="history-stats-item"><span class="label">Markers:</span><span class="value" id="hist-stat-markers">0</span></div>
+                            <button class="history-stats-expand" onclick="toggleHistoryStats()">▼ Expand</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VIEW: Diagnostics (Enhanced) -->
+            <div id="view-diag" class="view">
+                <div class="diag-section">
+                    <h4>Fault Register</h4>
+                    <div class="fault-register">
+                        <div id="fault-hex">0x00000000</div>
+                        <div class="fault-bits" id="fault-bits"></div>
+                    </div>
+                    <div class="led-grid" id="fault-leds"></div>
+                </div>
+                
+                <div class="diag-section">
+                    <h4>Safety Status</h4>
+                    <div class="safety-grid">
+                        <div class="safety-item"><div id="saf-imd" class="safety-val good">---</div><div class="safety-label">IMD State</div></div>
+                        <div class="safety-item"><div id="saf-rcm" class="safety-val">---</div><div class="safety-label">RCM (mA)</div></div>
+                        <div class="safety-item"><div id="saf-prox" class="safety-val info">---</div><div class="safety-label">Proximity</div></div>
+                        <div class="safety-item"><div id="saf-lock" class="safety-val">---</div><div class="safety-label">Socket Lock</div></div>
+                        <div class="safety-item"><div id="saf-relay" class="safety-val">---</div><div class="safety-label">Contactors</div></div>
+                        <div class="safety-item"><div id="saf-pe" class="safety-val">---</div><div class="safety-label">PE/Ground</div></div>
+                    </div>
+                </div>
+                
+                <div class="diag-section">
+                    <h4>System Gauges</h4>
+                    <div class="diag-gauges">
+                        <div class="diag-gauge"><div class="diag-gauge-title">Supercap Voltage</div><div id="dg-sc" class="diag-gauge-chart"></div></div>
+                        <div class="diag-gauge"><div class="diag-gauge-title">Temperature 1</div><div id="dg-t1" class="diag-gauge-chart"></div></div>
+                        <div class="diag-gauge"><div class="diag-gauge-title">Temperature 2</div><div id="dg-t2" class="diag-gauge-chart"></div></div>
+                        <div class="diag-gauge"><div class="diag-gauge-title">Grid Frequency</div><div id="dg-freq" class="diag-gauge-chart"></div></div>
+                    </div>
+                </div>
+                
+                <div class="diag-section">
+                    <h4>Power Quality</h4>
+                    <div class="val-grid">
+                        <div class="val-item"><div class="val-label">Active Power</div><div id="pq-p" class="val-data">---</div></div>
+                        <div class="val-item"><div class="val-label">Reactive Power</div><div id="pq-q" class="val-data">---</div></div>
+                        <div class="val-item"><div class="val-label">Apparent Power</div><div id="pq-s" class="val-data">---</div></div>
+                        <div class="val-item"><div class="val-label">Power Factor</div><div id="pq-pf" class="val-data">---</div></div>
+                        <div class="val-item"><div class="val-label">Frequency</div><div id="pq-f" class="val-data">---</div></div>
+                        <div class="val-item"><div class="val-label">THD</div><div id="pq-thd" class="val-data">---</div></div>
+                    </div>
+                </div>
+                
+                <div class="diag-section">
+                    <h4>Raw Inputs/Outputs</h4>
+                    <div class="led-grid" id="io-leds"></div>
+                </div>
+            </div>
+            
+            <!-- VIEW: I/O Controller -->
+            <div id="view-ioctl" class="view">
+                <div class="io-connect-bar">
+                    <span style="font-weight: 600;">🎛️ Arduino Firmata Controller</span>
+                    <button id="io-connect-btn" class="io-connect-btn connect" onclick="ioConnect()">🔌 Connect Arduino</button>
+                    <span id="io-status" class="io-status offline">● Disconnected</span>
+                    <span id="io-port-info" style="color:var(--text-dim);font-size:0.85rem;margin-left:10px;"></span>
+                    <div style="flex:1;"></div>
+                    <span style="color:var(--text-dim);font-size:0.8rem;">Chrome/Edge required</span>
+                </div>
+                
+                <div id="io-not-supported" style="display:none;padding:40px;text-align:center;">
+                    <div style="font-size:3rem;margin-bottom:20px;">⚠️</div>
+                    <h2 style="color:var(--warning);margin-bottom:15px;">WebSerial Not Supported</h2>
+                    <p style="color:var(--text-dim);margin-bottom:20px;">Your browser doesn't support the WebSerial API required for Arduino communication.</p>
+                    <div style="background:var(--bg-card);padding:20px;border-radius:8px;display:inline-block;text-align:left;">
+                        <p style="margin-bottom:10px;"><strong>Supported browsers:</strong></p>
+                        <ul style="margin-left:20px;margin-top:5px;">
+                            <li>Google Chrome 89+</li>
+                            <li>Microsoft Edge 89+</li>
+                            <li>Opera 76+</li>
+                        </ul>
+                        <p style="margin-top:15px;color:var(--danger);"><strong>Not supported:</strong> Firefox, Safari</p>
+                    </div>
+                </div>
+            
+            <div class="io-controller" id="io-controller-main">
+                <!-- Left Column -->
+                <div style="display:flex;flex-direction:column;gap:20px;">
+                    <!-- Relays -->
+                    <div class="io-card">
+                        <h3>⚡ Relays (Outputs)</h3>
+                        <div class="relay-grid">
+                            <div class="relay-btn" id="relay-k1" onclick="ioToggleRelay(0)">
+                                <div class="relay-led"></div>
+                                <span class="relay-name">K1</span>
+                                <span class="relay-pin">D7</span>
+                            </div>
+                            <div class="relay-btn" id="relay-k2" onclick="ioToggleRelay(1)">
+                                <div class="relay-led"></div>
+                                <span class="relay-name">K2</span>
+                                <span class="relay-pin">D6</span>
+                            </div>
+                            <div class="relay-btn" id="relay-k3" onclick="ioToggleRelay(2)">
+                                <div class="relay-led"></div>
+                                <span class="relay-name">K3</span>
+                                <span class="relay-pin">D5</span>
+                            </div>
+                            <div class="relay-btn" id="relay-k4" onclick="ioToggleRelay(3)">
+                                <div class="relay-led"></div>
+                                <span class="relay-name">K4</span>
+                                <span class="relay-pin">D4</span>
+                            </div>
+                        </div>
+                        <div style="margin-top:15px;display:flex;gap:10px;">
+                            <button onclick="ioAllRelays(true)" style="flex:1;padding:8px;background:var(--success);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:#000;">All ON</button>
+                            <button onclick="ioAllRelays(false)" style="flex:1;padding:8px;background:var(--danger);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:#fff;">All OFF</button>
+                        </div>
+                        <div style="margin-top:12px;display:flex;align-items:center;gap:10px;padding:10px;background:rgba(255,255,255,0.03);border-radius:6px;">
+                            <label class="toggle-switch" style="margin:0;">
+                                <input type="checkbox" id="io-invert-toggle" checked onchange="ioToggleInvert()">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span style="font-size:0.85rem;color:var(--text-dim);">Invert Logic (Active LOW)</span>
+                            <span id="io-invert-label" style="font-size:0.75rem;color:var(--accent);margin-left:auto;">ON = LOW signal</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Digital Inputs -->
+                    <div class="io-card">
+                        <h3>📥 Digital Inputs</h3>
+                        <div class="input-grid">
+                            <div class="input-item"><div class="input-led" id="input-0"></div><span class="input-name">IN1 (D8)</span></div>
+                            <div class="input-item"><div class="input-led" id="input-1"></div><span class="input-name">IN2 (D9)</span></div>
+                            <div class="input-item"><div class="input-led" id="input-2"></div><span class="input-name">IN3 (D10)</span></div>
+                            <div class="input-item"><div class="input-led" id="input-3"></div><span class="input-name">IN4 (D11)</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Analog Inputs -->
+                    <div class="io-card">
+                        <h3>📊 Analog Inputs</h3>
+                        <div class="analog-grid">
+                            <div class="analog-item">
+                                <div class="analog-header">
+                                    <span class="analog-name">A0</span>
+                                    <span class="analog-value" id="analog-0">0.00V</span>
+                                </div>
+                                <div class="analog-bar"><div class="analog-fill" id="analog-bar-0" style="width:0%"></div></div>
+                            </div>
+                            <div class="analog-item">
+                                <div class="analog-header">
+                                    <span class="analog-name">A1</span>
+                                    <span class="analog-value" id="analog-1">0.00V</span>
+                                </div>
+                                <div class="analog-bar"><div class="analog-fill" id="analog-bar-1" style="width:0%"></div></div>
+                            </div>
+                            <div class="analog-item">
+                                <div class="analog-header">
+                                    <span class="analog-name">A2</span>
+                                    <span class="analog-value" id="analog-2">0.00V</span>
+                                </div>
+                                <div class="analog-bar"><div class="analog-fill" id="analog-bar-2" style="width:0%"></div></div>
+                            </div>
+                            <div class="analog-item">
+                                <div class="analog-header">
+                                    <span class="analog-name">A3</span>
+                                    <span class="analog-value" id="analog-3">0.00V</span>
+                                </div>
+                                <div class="analog-bar"><div class="analog-fill" id="analog-bar-3" style="width:0%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div style="display:flex;flex-direction:column;gap:20px;">
+                    <!-- Pulse Generator -->
+                    <div class="io-card">
+                        <h3>⏱️ Pulse Generator</h3>
+                        <div class="pulse-config">
+                            <div class="pulse-row">
+                                <label>Target Relay</label>
+                                <select id="pulse-target">
+                                    <option value="0">K1 (D7)</option>
+                                    <option value="1">K2 (D6)</option>
+                                    <option value="2">K3 (D5)</option>
+                                    <option value="3">K4 (D4)</option>
+                                    <option value="all">All Relays</option>
+                                </select>
+                            </div>
+                            <div class="pulse-row">
+                                <label>Mode</label>
+                                <select id="pulse-mode" onchange="ioPulseModeChange()">
+                                    <option value="single">Single Pulse</option>
+                                    <option value="repeat">Repeat</option>
+                                    <option value="toggle">Toggle</option>
+                                </select>
+                            </div>
+                            <div class="pulse-row">
+                                <label>ON Time</label>
+                                <input type="range" id="pulse-on" min="10" max="60000" value="500" oninput="ioUpdateTimeSlider('on')">
+                                <input type="number" id="pulse-on-input" min="10" max="60000" value="500" oninput="ioUpdateTimeInput('on')" style="width:70px;padding:4px 6px;background:var(--bg-dark);color:var(--accent);border:1px solid var(--border);border-radius:4px;font-family:monospace;">
+                                <span class="value">ms</span>
+                            </div>
+                            <div class="pulse-row">
+                                <label>OFF Time</label>
+                                <input type="range" id="pulse-off" min="10" max="60000" value="500" oninput="ioUpdateTimeSlider('off')">
+                                <input type="number" id="pulse-off-input" min="10" max="60000" value="500" oninput="ioUpdateTimeInput('off')" style="width:70px;padding:4px 6px;background:var(--bg-dark);color:var(--accent);border:1px solid var(--border);border-radius:4px;font-family:monospace;">
+                                <span class="value">ms</span>
+                            </div>
+                            <div class="pulse-row" style="margin-top:5px;">
+                                <label style="min-width:auto;font-size:0.7rem;color:var(--text-dim);">Presets:</label>
+                                <button type="button" onclick="ioSetPreset(100)" style="padding:3px 8px;font-size:0.7rem;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:3px;cursor:pointer;">100ms</button>
+                                <button type="button" onclick="ioSetPreset(500)" style="padding:3px 8px;font-size:0.7rem;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:3px;cursor:pointer;">500ms</button>
+                                <button type="button" onclick="ioSetPreset(1000)" style="padding:3px 8px;font-size:0.7rem;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:3px;cursor:pointer;">1s</button>
+                                <button type="button" onclick="ioSetPreset(5000)" style="padding:3px 8px;font-size:0.7rem;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:3px;cursor:pointer;">5s</button>
+                                <button type="button" onclick="ioSetPreset(30000)" style="padding:3px 8px;font-size:0.7rem;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:3px;cursor:pointer;">30s</button>
+                                <button type="button" onclick="ioSetPreset(60000)" style="padding:3px 8px;font-size:0.7rem;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:3px;cursor:pointer;">60s</button>
+                            </div>
+                            <div class="pulse-row" id="pulse-count-row">
+                                <label>Repeat Count</label>
+                                <input type="number" id="pulse-count" min="1" max="1000" value="5">
+                                <label style="min-width:auto;"><input type="checkbox" id="pulse-infinite" onchange="ioToggleInfinite()"> ∞</label>
+                            </div>
+                        </div>
+                        
+                        <div class="waveform-preview" id="waveform-preview"></div>
+                        
+                        <div class="pulse-progress" id="pulse-progress" style="display:none;">
+                            <div class="pulse-progress-bar"><div class="pulse-progress-fill" id="pulse-progress-fill" style="width:0%"></div></div>
+                            <div class="pulse-stats">
+                                <span>Pulse: <span id="pulse-current">0</span>/<span id="pulse-total">0</span></span>
+                                <span>State: <span id="pulse-state">OFF</span></span>
+                                <span>Elapsed: <span id="pulse-elapsed">0.0s</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="pulse-buttons">
+                            <button class="pulse-btn start" id="pulse-start-btn" onclick="ioStartPulse()">▶ Start</button>
+                            <button class="pulse-btn pause" id="pulse-pause-btn" onclick="ioPausePulse()" disabled>⏸ Pause</button>
+                            <button class="pulse-btn stop" id="pulse-stop-btn" onclick="ioStopPulse()" disabled>⏹ Stop</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Sequence Builder -->
+                    <div class="io-card">
+                        <h3>🔗 Sequence Builder</h3>
+                        <div class="sequence-timeline" id="seq-timeline">
+                            <div class="seq-step" data-type="relay" data-relay="0" data-action="on">
+                                <span class="seq-step-icon">⚡</span>
+                                <span class="seq-step-label">K1 ON</span>
+                            </div>
+                            <span class="seq-arrow">→</span>
+                            <div class="seq-step" data-type="delay" data-delay="500">
+                                <span class="seq-step-icon">⏱</span>
+                                <span class="seq-step-label">500ms</span>
+                            </div>
+                            <span class="seq-arrow">→</span>
+                            <div class="seq-step" data-type="relay" data-relay="1" data-action="on">
+                                <span class="seq-step-icon">⚡</span>
+                                <span class="seq-step-label">K2 ON</span>
+                            </div>
+                            <span class="seq-arrow">→</span>
+                            <div class="seq-step" data-type="delay" data-delay="1000">
+                                <span class="seq-step-icon">⏱</span>
+                                <span class="seq-step-label">1s</span>
+                            </div>
+                            <span class="seq-arrow">→</span>
+                            <div class="seq-step" data-type="alloff">
+                                <span class="seq-step-icon">🔴</span>
+                                <span class="seq-step-label">All OFF</span>
+                            </div>
+                            <button class="seq-add" onclick="ioAddSeqStep()">+</button>
+                        </div>
+                        <div style="margin-top:15px;display:flex;gap:10px;">
+                            <button onclick="ioRunSequence()" style="flex:1;padding:10px;background:var(--success);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:#000;">▶ Run</button>
+                            <button onclick="ioRunSequence(true)" style="flex:1;padding:10px;background:var(--accent);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:#fff;">🔁 Loop</button>
+                            <button onclick="ioStopSequence()" style="flex:1;padding:10px;background:var(--danger);border:none;border-radius:6px;cursor:pointer;font-weight:600;color:#fff;">⏹ Stop</button>
+                            <button onclick="ioClearSequence()" style="padding:10px 15px;background:var(--bg-dark);border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--text);">🗑</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Macros -->
+                    <div class="io-card">
+                        <h3>⚡ Quick Macros</h3>
+                        <div class="macro-grid">
+                            <button class="macro-btn" onclick="ioRunMacro('contactor')">
+                                <span class="icon">🔌</span>
+                                <div class="info">
+                                    <div class="name">Contactor Test</div>
+                                    <div class="desc">K1→K2 sequence with delays</div>
+                                </div>
+                            </button>
+                            <button class="macro-btn" onclick="ioRunMacro('lock')">
+                                <span class="icon">🔒</span>
+                                <div class="info">
+                                    <div class="name">Lock Cycle</div>
+                                    <div class="desc">K3 pulse 2s on/off</div>
+                                </div>
+                            </button>
+                            <button class="macro-btn" onclick="ioRunMacro('blink')">
+                                <span class="icon">💡</span>
+                                <div class="info">
+                                    <div class="name">Blink All</div>
+                                    <div class="desc">Flash all relays 5x</div>
+                                </div>
+                            </button>
+                            <button class="macro-btn" onclick="ioRunMacro('cascade')">
+                                <span class="icon">🌊</span>
+                                <div class="info">
+                                    <div class="name">Cascade</div>
+                                    <div class="desc">K1→K2→K3→K4 wave</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- VIEW: Debug Live -->
+        <div id="view-debug-live" class="view">
+            <div class="debug-container">
+                <!-- FSM STATE Section -->
+                <div class="debug-section" id="dbg-fsm">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-fsm')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title">FSM STATE</span>
+                        <span class="debug-section-time" id="dbg-fsm-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-fsm-box idle" id="dbg-fsm-box">INIT</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                            <div>
+                                <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">FSM Inputs</h4>
+                                <div class="debug-grid" id="dbg-fsm-inputs"></div>
+                            </div>
+                            <div>
+                                <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">FSM Outputs</h4>
+                                <div class="debug-grid" id="dbg-fsm-outputs"></div>
+                            </div>
+                        </div>
+                        <div style="margin-top:15px;">
+                            <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">Signals</h4>
+                            <div class="debug-grid" id="dbg-fsm-signals"></div>
+                        </div>
+                        <div style="margin-top:15px;">
+                            <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">State History</h4>
+                            <div class="fsm-history" id="dbg-fsm-history"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAULTS & ERRORS Section -->
+                <div class="debug-section" id="dbg-faults">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-faults')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title">FAULTS & ERRORS</span>
+                        <span class="debug-section-time" id="dbg-faults-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-bottom:15px;">
+                            <div>
+                                <h4 style="color:var(--danger);margin-bottom:8px;font-size:0.85rem;">Current Fault</h4>
+                                <div class="debug-grid" id="dbg-fault-current"></div>
+                            </div>
+                            <div>
+                                <h4 style="color:var(--warning);margin-bottom:8px;font-size:0.85rem;">IMD / RCM</h4>
+                                <div class="debug-grid" id="dbg-fault-imd"></div>
+                            </div>
+                            <div>
+                                <h4 style="color:var(--warning);margin-bottom:8px;font-size:0.85rem;">Relay Weld</h4>
+                                <div class="debug-grid" id="dbg-fault-weld"></div>
+                            </div>
+                        </div>
+                        <h4 style="color:var(--danger);margin-bottom:8px;font-size:0.85rem;">Fault Bits (raw: <span id="dbg-fault-raw">0x00000000</span>)</h4>
+                        <div class="fault-bits-grid" id="dbg-fault-bits"></div>
+                        <div style="margin-top:15px;">
+                            <h4 style="color:var(--text-dim);margin-bottom:8px;font-size:0.85rem;">CRC Status</h4>
+                            <div class="debug-grid" id="dbg-crc-status"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- METER VALUES Section -->
+                <div class="debug-section" id="dbg-meter">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-meter')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← METER VALUES</span>
+                        <span class="debug-section-time" id="dbg-meter-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:15px;">
+                            <div>
+                                <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">Voltage (V)</h4>
+                                <div class="debug-grid" id="dbg-meter-voltage"></div>
+                            </div>
+                            <div>
+                                <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">Current (A)</h4>
+                                <div class="debug-grid" id="dbg-meter-current"></div>
+                            </div>
+                            <div>
+                                <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">Active Power (W)</h4>
+                                <div class="debug-grid" id="dbg-meter-active"></div>
+                            </div>
+                            <div>
+                                <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">Reactive (VAR)</h4>
+                                <div class="debug-grid" id="dbg-meter-reactive"></div>
+                            </div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:15px;">
+                            <div>
+                                <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">Apparent (VA)</h4>
+                                <div class="debug-grid" id="dbg-meter-apparent"></div>
+                            </div>
+                            <div>
+                                <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">Power Factor</h4>
+                                <div class="debug-grid" id="dbg-meter-pf"></div>
+                            </div>
+                            <div>
+                                <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">Energy (kWh)</h4>
+                                <div class="debug-grid" id="dbg-meter-energy"></div>
+                            </div>
+                            <div>
+                                <h4 style="color:var(--accent);margin-bottom:8px;font-size:0.85rem;">Other</h4>
+                                <div class="debug-grid" id="dbg-meter-other"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TX COMMAND Section -->
+                <div class="debug-section" id="dbg-command">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-command')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title tx">TX→ COMMAND</span>
+                        <span class="debug-section-time" id="dbg-command-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-command-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- RX STATUS Section -->
+                <div class="debug-section" id="dbg-status">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-status')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← STATUS (all fields)</span>
+                        <span class="debug-section-time" id="dbg-status-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-status-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- RX TEMPERATURE Section -->
+                <div class="debug-section" id="dbg-temp">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-temp')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← TEMPERATURE</span>
+                        <span class="debug-section-time" id="dbg-temp-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-temp-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- RX VERSION Section -->
+                <div class="debug-section collapsed" id="dbg-version">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-version')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← VERSION</span>
+                        <span class="debug-section-time" id="dbg-version-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-version-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- RX METER_INFO Section -->
+                <div class="debug-section collapsed" id="dbg-meterinfo">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-meterinfo')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← METER_INFO</span>
+                        <span class="debug-section-time" id="dbg-meterinfo-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-meterinfo-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- RX METER_COEFS Section -->
+                <div class="debug-section collapsed" id="dbg-metercoefs">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-metercoefs')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← METER_COEFS</span>
+                        <span class="debug-section-time" id="dbg-metercoefs-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-metercoefs-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- RX DEBUG Section -->
+                <div class="debug-section collapsed" id="dbg-debug">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-debug')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← DEBUG</span>
+                        <span class="debug-section-time" id="dbg-debug-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-debug-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- RX RT_CONFIG Section -->
+                <div class="debug-section collapsed" id="dbg-rtconfig">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-rtconfig')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← RT_CONFIG</span>
+                        <span class="debug-section-time" id="dbg-rtconfig-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-rtconfig-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- RX NVM_INFO Section -->
+                <div class="debug-section collapsed" id="dbg-nvminfo">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-nvminfo')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← NVM_INFO</span>
+                        <span class="debug-section-time" id="dbg-nvminfo-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-nvminfo-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- RX PEN_INFO Section -->
+                <div class="debug-section collapsed" id="dbg-peninfo">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-peninfo')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← PEN_INFO</span>
+                        <span class="debug-section-time" id="dbg-peninfo-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-peninfo-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- RX TIC_DATA Section -->
+                <div class="debug-section collapsed" id="dbg-ticdata">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-ticdata')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← TIC_DATA</span>
+                        <span class="debug-section-time" id="dbg-ticdata-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-ticdata-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- CALIBRATION Section (grouped) -->
+                <div class="debug-section collapsed" id="dbg-calibration">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-calibration')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title">CALIBRATION (4 types)</span>
+                        <span class="debug-section-time" id="dbg-calibration-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <h4 style="color:#00d4ff;margin-bottom:8px;font-size:0.85rem;">TX→ CALIBRATION_COMMAND</h4>
+                        <div class="debug-grid" id="dbg-cal-cmd-fields"></div>
+                        <h4 style="color:#00ff88;margin:15px 0 8px;font-size:0.85rem;">RX← CALIBRATION_STATUS</h4>
+                        <div class="debug-grid" id="dbg-cal-status-fields"></div>
+                        <h4 style="color:#00ff88;margin:15px 0 8px;font-size:0.85rem;">RX← CALIBRATION_AVERAGE_DATA</h4>
+                        <div class="debug-grid" id="dbg-cal-avg-fields"></div>
+                        <h4 style="color:#00ff88;margin:15px 0 8px;font-size:0.85rem;">RX← CALIBRATION_SAVED_COEFS</h4>
+                        <div class="debug-grid" id="dbg-cal-coefs-fields"></div>
+                        <h4 style="color:#00d4ff;margin:15px 0 8px;font-size:0.85rem;">TX→ CALIBRATION_NEW_COEFS</h4>
+                        <div class="debug-grid" id="dbg-cal-new-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- GRIDCODES Section (grouped) -->
+                <div class="debug-section collapsed" id="dbg-gridcodes">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-gridcodes')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title rx">RX← GRIDCODES (2 types)</span>
+                        <span class="debug-section-time" id="dbg-gridcodes-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <h4 style="color:#00ff88;margin-bottom:8px;font-size:0.85rem;">GRIDCODES_PARAMETERS</h4>
+                        <div class="debug-grid" id="dbg-gridcodes-params-fields"></div>
+                        <h4 style="color:#00ff88;margin:15px 0 8px;font-size:0.85rem;">GRIDCODES_DISCONNECT</h4>
+                        <div class="debug-grid" id="dbg-gridcodes-disc-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- TX MB_WATCHDOG Section -->
+                <div class="debug-section collapsed" id="dbg-watchdog">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-watchdog')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title tx">TX→ MB_WATCHDOG</span>
+                        <span class="debug-section-time" id="dbg-watchdog-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-watchdog-fields"></div>
+                    </div>
+                </div>
+                
+                <!-- TX SERVICE_COMMAND Section -->
+                <div class="debug-section collapsed" id="dbg-service">
+                    <div class="debug-section-header" onclick="toggleDebugSection('dbg-service')">
+                        <span class="arrow">▼</span>
+                        <span class="debug-section-title tx">TX→ SERVICE_COMMAND</span>
+                        <span class="debug-section-time" id="dbg-service-time">--:--:--</span>
+                    </div>
+                    <div class="debug-section-content">
+                        <div class="debug-grid" id="dbg-service-fields"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- VIEW: Debug Raw -->
+        <div id="view-debug-raw" class="view">
+            <div class="debug-container">
+                <!-- Filters -->
+                <div class="debug-filters">
+                    <div class="debug-filter-group">
+                        <label>Direction:</label>
+                        <label class="debug-filter-cb"><input type="checkbox" id="dbg-filter-tx" checked onchange="updateDebugRawLog()">TX→</label>
+                        <label class="debug-filter-cb"><input type="checkbox" id="dbg-filter-rx" checked onchange="updateDebugRawLog()">RX←</label>
+                    </div>
+                    <div class="debug-filter-group">
+                        <label>Type:</label>
+                        <label class="debug-filter-cb"><input type="checkbox" id="dbg-filter-status" checked onchange="updateDebugRawLog()">STATUS</label>
+                        <label class="debug-filter-cb"><input type="checkbox" id="dbg-filter-command" checked onchange="updateDebugRawLog()">CMD</label>
+                        <label class="debug-filter-cb"><input type="checkbox" id="dbg-filter-meter" checked onchange="updateDebugRawLog()">METER</label>
+                        <label class="debug-filter-cb"><input type="checkbox" id="dbg-filter-temp" checked onchange="updateDebugRawLog()">TEMP</label>
+                        <label class="debug-filter-cb"><input type="checkbox" id="dbg-filter-other" checked onchange="updateDebugRawLog()">OTHER</label>
+                    </div>
+                    <div class="debug-actions">
+                        <button onclick="copyDebugRawLog()">📋 Copy All</button>
+                        <button onclick="exportDebugJSON()">📄 Export JSON</button>
+                        <button onclick="exportDebugCSV()">📊 Export CSV</button>
+                        <button onclick="clearDebugRawLog()">🗑 Clear</button>
+                    </div>
+                </div>
+                
+                <!-- Raw Message Log -->
+                <div class="debug-raw-log" id="dbg-raw-log">
+                    <div style="color:#666;text-align:center;padding:40px;">Waiting for messages...</div>
+                </div>
+                
+                <!-- Stats -->
+                <div style="display:flex;gap:20px;margin-top:15px;padding:15px;background:var(--bg-card);border-radius:8px;">
+                    <div><span style="color:var(--text-dim);">Total:</span> <span id="dbg-raw-total">0</span></div>
+                    <div><span style="color:var(--text-dim);">TX→:</span> <span id="dbg-raw-tx" style="color:#00d4ff;">0</span></div>
+                    <div><span style="color:var(--text-dim);">RX←:</span> <span id="dbg-raw-rx" style="color:#00ff88;">0</span></div>
+                    <div><span style="color:var(--text-dim);">CRC Errors:</span> <span id="dbg-raw-crc-err" style="color:var(--danger);">0</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- VIEW: Analyzer -->
+        %%AZ_HTML%%
+        
+        <!-- VIEW: Help & Documentation -->
+        <div id="view-help" class="view">
+            <div class="help-container">
+                <!-- Sidebar Navigation -->
+                <div class="help-sidebar">
+                    <div class="help-sidebar-title">Getting Started</div>
+                    <a class="help-nav-item active" onclick="showHelpSection('overview')"><span class="icon">🏠</span>Overview</a>
+                    <a class="help-nav-item" onclick="showHelpSection('quickstart')"><span class="icon">🚀</span>Quick Start</a>
+                    <a class="help-nav-item" onclick="showHelpSection('installation')"><span class="icon">📦</span>Installation</a>
+                    
+                    <div class="help-sidebar-title">Dashboard</div>
+                    <a class="help-nav-item" onclick="showHelpSection('dashboard-tabs')"><span class="icon">📊</span>Dashboard Tabs</a>
+                    <a class="help-nav-item" onclick="showHelpSection('status-leds')"><span class="icon">💡</span>Status LEDs</a>
+                    <a class="help-nav-item" onclick="showHelpSection('charts')"><span class="icon">📈</span>Charts & Data</a>
+                    
+                    <div class="help-sidebar-title">I/O Controller</div>
+                    <a class="help-nav-item" onclick="showHelpSection('io-setup')"><span class="icon">🔧</span>Arduino Setup</a>
+                    <a class="help-nav-item" onclick="showHelpSection('firmata')"><span class="icon">🔲</span>Firmata Protocol</a>
+                    <a class="help-nav-item" onclick="showHelpSection('io-wiring')"><span class="icon">🔌</span>Wiring Diagrams</a>
+                    <a class="help-nav-item" onclick="showHelpSection('io-relays')"><span class="icon">⚡</span>Relay Control</a>
+                    <a class="help-nav-item" onclick="showHelpSection('io-pulse')"><span class="icon">⏱️</span>Pulse Generator</a>
+                    <a class="help-nav-item" onclick="showHelpSection('io-sequence')"><span class="icon">🔗</span>Sequences</a>
+                    
+                    <div class="help-sidebar-title">Protocol</div>
+                    <a class="help-nav-item" onclick="showHelpSection('message-types')"><span class="icon">📨</span>Message Types</a>
+                    <a class="help-nav-item" onclick="showHelpSection('slip-protocol')"><span class="icon">🔌</span>SLIP Protocol</a>
+                    <a class="help-nav-item" onclick="showHelpSection('raw-io')"><span class="icon">📥</span>Raw I/O Signals</a>
+                    
+                    <div class="help-sidebar-title">Reference</div>
+                    <a class="help-nav-item" onclick="showHelpSection('fsm-states')"><span class="icon">🔄</span>FSM States</a>
+                    <a class="help-nav-item" onclick="showHelpSection('fault-codes')"><span class="icon">⚠️</span>Fault Codes</a>
+                    <a class="help-nav-item" onclick="showHelpSection('shortcuts')"><span class="icon">⌨️</span>Keyboard Shortcuts</a>
+                    <a class="help-nav-item" onclick="showHelpSection('troubleshooting')"><span class="icon">🔧</span>Troubleshooting</a>
+                </div>
+                
+                <!-- Content Area -->
+                <div class="help-content" id="help-content">
+                    <!-- Overview (default) -->
+                    <div id="help-overview" class="help-section">
+                        <h1>📚 PowerBox Sniffer Documentation</h1>
+                        <p>Welcome to the PowerBox Diagnostic Sniffer v20.3 help system. This tool captures and decodes EVIC ↔ Power Board communication for IoTecha Level 2 AC EV chargers.</p>
+                        
+                        <div class="help-grid">
+                            <div class="help-grid-item" onclick="showHelpSection('quickstart')">
+                                <div class="icon">🚀</div>
+                                <div class="title">Quick Start</div>
+                                <div class="desc">Get up and running in minutes</div>
+                            </div>
+                            <div class="help-grid-item" onclick="showHelpSection('dashboard-tabs')">
+                                <div class="icon">📊</div>
+                                <div class="title">Dashboard Guide</div>
+                                <div class="desc">Learn the 6 dashboard views</div>
+                            </div>
+                            <div class="help-grid-item" onclick="showHelpSection('io-setup')">
+                                <div class="icon">🎛️</div>
+                                <div class="title">I/O Controller</div>
+                                <div class="desc">Arduino Firmata relay control</div>
+                            </div>
+                            <div class="help-grid-item" onclick="showHelpSection('message-types')">
+                                <div class="icon">📨</div>
+                                <div class="title">Protocol Reference</div>
+                                <div class="desc">All 21 message types explained</div>
+                            </div>
+                            <div class="help-grid-item" onclick="showHelpSection('fault-codes')">
+                                <div class="icon">⚠️</div>
+                                <div class="title">Fault Codes</div>
+                                <div class="desc">Diagnose charging issues</div>
+                            </div>
+                            <div class="help-grid-item" onclick="showHelpSection('troubleshooting')">
+                                <div class="icon">🔧</div>
+                                <div class="title">Troubleshooting</div>
+                                <div class="desc">Common problems & solutions</div>
+                            </div>
+                        </div>
+                        
+                        <h2>Features</h2>
+                        <ul>
+                            <li><strong>Complete Message Decoding</strong> - All 21 TLV message types with full field extraction</li>
+                            <li><strong>Real-Time Dashboard</strong> - 6 view modes with live data visualization</li>
+                            <li><strong>I/O Controller</strong> - Arduino Firmata relay control, pulse generator, sequences</li>
+                            <li><strong>PiP Camera</strong> - USB camera surveillance overlay</li>
+                            <li><strong>Simulation Mode</strong> - 10 pre-built scenarios for testing</li>
+                            <li><strong>Log Analysis</strong> - Post-mortem analysis with anomaly detection</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Quick Start -->
+                    <div id="help-quickstart" class="help-section" style="display:none">
+                        <h1>🚀 Quick Start</h1>
+                        
+                        <h2>1. Installation</h2>
+                        <pre><code>pip install flask pyserial websockets</code></pre>
+                        
+                        <h2>2. Launch Options</h2>
+                        <div class="help-card info">
+                            <div class="help-card-title">💡 Recommended: Web Launcher</div>
+                            <pre><code>python launcher_server.py</code></pre>
+                            <p>Opens a web interface at <code>http://localhost:8080</code></p>
+                        </div>
+                        
+                        <h3>Alternative: Terminal Menu</h3>
+                        <pre><code>./launcher.sh</code></pre>
+                        
+                        <h3>Alternative: Direct Command</h3>
+                        <pre><code>python sniffer.py --simulate --websocket
+# Open: http://localhost:8766</code></pre>
+                        
+                        <h2>3. Dashboard Tabs</h2>
+                        <table>
+                            <tr><th>Tab</th><th>Purpose</th></tr>
+                            <tr><td>Overview</td><td>Summary cards with key metrics</td></tr>
+                            <tr><td>Charts</td><td>Real-time voltage, current, power graphs</td></tr>
+                            <tr><td>3-Phase</td><td>Phase balance visualization</td></tr>
+                            <tr><td>Timeline</td><td>Event log with FSM transitions</td></tr>
+                            <tr><td>Diagnostics</td><td>Faults, safety status, raw I/O</td></tr>
+                            <tr><td>I/O Control</td><td>Arduino relay control & pulse generator</td></tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Installation -->
+                    <div id="help-installation" class="help-section" style="display:none">
+                        <h1>📦 Installation</h1>
+                        
+                        <h2>Requirements</h2>
+                        <ul>
+                            <li>Python 3.8+</li>
+                            <li>Chrome or Edge browser (for I/O Controller WebSerial)</li>
+                            <li>Arduino Mega (optional, for I/O Controller)</li>
+                        </ul>
+                        
+                        <h2>Python Dependencies</h2>
+                        <pre><code>pip install flask pyserial websockets</code></pre>
+                        
+                        <h2>Serial Port Access (Linux)</h2>
+                        <pre><code>sudo usermod -a -G dialout $USER
+# Log out and back in</code></pre>
+                        
+                        <h2>Files</h2>
+                        <table>
+                            <tr><th>File</th><th>Purpose</th></tr>
+                            <tr><td><code>sniffer.py</code></td><td>Main application</td></tr>
+                            <tr><td><code>launcher_server.py</code></td><td>Web launcher (Flask)</td></tr>
+                            <tr><td><code>launcher.sh</code></td><td>Terminal menu</td></tr>
+                            <tr><td><code>dashboard_html.py</code></td><td>Dashboard generator</td></tr>
+                            <tr><td><code>log_analyzer.py</code></td><td>Log analysis tool</td></tr>
+                            <tr><td><code>log_compare.py</code></td><td>Log comparison tool</td></tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Dashboard Tabs -->
+                    <div id="help-dashboard-tabs" class="help-section" style="display:none">
+                        <h1>📊 Dashboard Tabs</h1>
+                        
+                        <h2>Overview Tab</h2>
+                        <p>High-level summary with key metrics:</p>
+                        <ul>
+                            <li>FSM State and charging status</li>
+                            <li>Voltage/Current/Power readings</li>
+                            <li>Temperature gauges</li>
+                            <li>Session statistics</li>
+                        </ul>
+                        
+                        <h2>Charts Tab</h2>
+                        <p>Real-time graphs with zoom controls:</p>
+                        <ul>
+                            <li>L1/L2/L3 Voltage</li>
+                            <li>L1/L2/L3 Current</li>
+                            <li>Active/Reactive Power</li>
+                            <li>Frequency</li>
+                            <li>Temperature</li>
+                        </ul>
+                        <div class="help-card info">
+                            <div class="help-card-title">💡 Tip: Zoom Controls</div>
+                            <p>Use <kbd class="kbd">+</kbd> <kbd class="kbd">−</kbd> <kbd class="kbd">⟲</kbd> buttons to zoom charts</p>
+                        </div>
+                        
+                        <h2>3-Phase Tab</h2>
+                        <p>Phase balance visualization:</p>
+                        <ul>
+                            <li>Per-phase voltage bars</li>
+                            <li>Per-phase current bars</li>
+                            <li>Phase angle display</li>
+                            <li>Imbalance indicators</li>
+                        </ul>
+                        
+                        <h2>Timeline Tab</h2>
+                        <p>Event log showing:</p>
+                        <ul>
+                            <li>FSM state transitions</li>
+                            <li>Fault events</li>
+                            <li>Contactor changes</li>
+                            <li>Timestamped messages</li>
+                        </ul>
+                        
+                        <h2>Diagnostics Tab</h2>
+                        <p>Detailed diagnostic information:</p>
+                        <ul>
+                            <li>Fault code and bit flags</li>
+                            <li>Safety system status</li>
+                            <li>Contactor state</li>
+                            <li>Raw I/O signals</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Status LEDs -->
+                    <div id="help-status-leds" class="help-section" style="display:none">
+                        <h1>💡 Status LEDs</h1>
+                        <p>The status LEDs panel shows at-a-glance system health:</p>
+                        
+                        <h2>LED Colors</h2>
+                        <table>
+                            <tr><th>Color</th><th>Meaning</th></tr>
+                            <tr><td>🟢 Green</td><td>OK / Active</td></tr>
+                            <tr><td>🟡 Yellow</td><td>Warning / Caution</td></tr>
+                            <tr><td>🔴 Red</td><td>Fault / Error</td></tr>
+                            <tr><td>⚫ Off</td><td>Inactive / Not applicable</td></tr>
+                        </table>
+                        
+                        <h2>LED Meanings</h2>
+                        <table>
+                            <tr><th>LED</th><th>Source</th><th>Description</th></tr>
+                            <tr><td>Charging</td><td>FSM State</td><td>Charging in progress</td></tr>
+                            <tr><td>Ready</td><td>FSM State</td><td>Ready to charge</td></tr>
+                            <tr><td>Connected</td><td>FSM State</td><td>Vehicle connected</td></tr>
+                            <tr><td>Fault</td><td>Fault Code</td><td>Active fault</td></tr>
+                            <tr><td>Cont L1</td><td>Outputs</td><td>L1/N contactor closed</td></tr>
+                            <tr><td>Cont L2</td><td>Outputs</td><td>L2/L3 contactor closed</td></tr>
+                            <tr><td>Locked</td><td>Socket State</td><td>Cable locked</td></tr>
+                            <tr><td>Grid OK</td><td>Voltage</td><td>Grid voltage in range</td></tr>
+                            <tr><td>IMD OK</td><td>IMD State</td><td>Insulation OK</td></tr>
+                            <tr><td>Temp OK</td><td>Temperature</td><td>Temperature in range</td></tr>
+                            <tr><td>Supercap</td><td>Supercap V</td><td>Backup power OK (>18V)</td></tr>
+                            <tr><td>CRC OK</td><td>CRC Errors</td><td>No communication errors</td></tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Charts -->
+                    <div id="help-charts" class="help-section" style="display:none">
+                        <h1>📈 Charts & Data</h1>
+                        
+                        <h2>Chart Controls</h2>
+                        <table>
+                            <tr><th>Control</th><th>Action</th></tr>
+                            <tr><td><kbd class="kbd">+</kbd></td><td>Zoom in (show more detail)</td></tr>
+                            <tr><td><kbd class="kbd">−</kbd></td><td>Zoom out (show more history)</td></tr>
+                            <tr><td><kbd class="kbd">⟲</kbd></td><td>Reset zoom</td></tr>
+                            <tr><td><kbd class="kbd">⏱</kbd> slider</td><td>Update interval (100-2000ms)</td></tr>
+                            <tr><td><kbd class="kbd">▶/⏸</kbd></td><td>Pause/Resume updates</td></tr>
+                            <tr><td><kbd class="kbd">🗑</kbd></td><td>Clear all data</td></tr>
+                        </table>
+                        
+                        <h2>Field Selector</h2>
+                        <p>Click <kbd class="kbd">⚙</kbd> to customize which fields appear in:</p>
+                        <ul>
+                            <li>Sidebar data fields</li>
+                            <li>Chart traces</li>
+                            <li>Diagnostics panel</li>
+                        </ul>
+                        
+                        <h2>Data Sources</h2>
+                        <table>
+                            <tr><th>Data</th><th>Message</th><th>Update Rate</th></tr>
+                            <tr><td>Voltage, Current, Power</td><td>METER_LIVE_DATA</td><td>~100ms</td></tr>
+                            <tr><td>FSM State, Faults</td><td>STATUS</td><td>~100ms</td></tr>
+                            <tr><td>Temperature</td><td>TEMPERATURE</td><td>~1s</td></tr>
+                            <tr><td>Supercap Voltage</td><td>STATUS</td><td>~100ms</td></tr>
+                        </table>
+                    </div>
+                    
+                    <!-- I/O Setup -->
+                    <div id="help-io-setup" class="help-section" style="display:none">
+                        <h1>🔧 Arduino I/O Setup</h1>
+                        
+                        <h2>Requirements</h2>
+                        <ul>
+                            <li><strong>Browser:</strong> Chrome 89+ or Edge 89+ (WebSerial API)</li>
+                            <li><strong>Arduino:</strong> Mega (or Uno) with StandardFirmata</li>
+                        </ul>
+                        
+                        <h2>Step 1: Upload Firmata</h2>
+                        <pre><code>Arduino IDE → File → Examples → Firmata → StandardFirmata → Upload</code></pre>
+                        
+                        <h2>Step 2: Wiring</h2>
+                        <pre><code>RELAYS (Outputs)          DIGITAL INPUTS        ANALOG INPUTS
+┌─────────────────┐       ┌─────────────┐       ┌───────────┐
+│ D7 → Relay K1   │       │ D8  ← IN1   │       │ A0 ← 0-5V │
+│ D6 → Relay K2   │       │ D9  ← IN2   │       │ A1 ← 0-5V │
+│ D5 → Relay K3   │       │ D10 ← IN3   │       │ A2 ← 0-5V │
+│ D4 → Relay K4   │       │ D11 ← IN4   │       │ A3 ← 0-5V │
+└─────────────────┘       └─────────────┘       └───────────┘</code></pre>
+                        
+                        <h2>Step 3: Connect</h2>
+                        <ol>
+                            <li>Open Dashboard in Chrome/Edge</li>
+                            <li>Go to <strong>🎛️ I/O Control</strong> tab</li>
+                            <li>Click <strong>🔌 Connect</strong></li>
+                            <li>Select Arduino port from browser dialog</li>
+                            <li>Status shows <strong>● Connected</strong></li>
+                        </ol>
+                        
+                        <div class="help-card warning">
+                            <div class="help-card-title">⚠️ WebSerial Requirement</div>
+                            <p>Firefox and Safari do not support WebSerial. Use Chrome or Edge.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Firmata Protocol -->
+                    <div id="help-firmata" class="help-section" style="display:none">
+                        <h1>🔲 Firmata Protocol</h1>
+                        <p>Firmata is a protocol for communicating with microcontrollers from software on a computer. The dashboard uses StandardFirmata over WebSerial.</p>
+                        
+                        <h2>What is Firmata?</h2>
+                        <ul>
+                            <li>Generic protocol for controlling Arduino from a host computer</li>
+                            <li>Runs at 57600 baud (default)</li>
+                            <li>Supports digital I/O, analog input, PWM, I2C, servo control</li>
+                            <li>No custom Arduino code needed - just upload StandardFirmata</li>
+                        </ul>
+                        
+                        <h2>StandardFirmata Installation</h2>
+                        <div class="help-card success">
+                            <div class="help-card-title">📥 Upload StandardFirmata</div>
+                            <ol>
+                                <li>Open Arduino IDE</li>
+                                <li>Go to <code>File → Examples → Firmata → StandardFirmata</code></li>
+                                <li>Select your board: <code>Tools → Board → Arduino Mega 2560</code></li>
+                                <li>Select port: <code>Tools → Port → /dev/ttyUSB0</code> (or COM port on Windows)</li>
+                                <li>Click <strong>Upload</strong> button</li>
+                            </ol>
+                        </div>
+                        
+                        <h2>Firmata Message Format</h2>
+                        <pre><code>MIDI-based protocol with command bytes:
+
+Digital Output:  0x90 | port    LSB  MSB     (port = pin/8)
+Digital Input:   0xD0 | port    enable
+Analog Report:   0xC0 | pin     enable
+Analog Value:    0xE0 | pin     LSB  MSB     (10-bit value)
+Pin Mode:        0xF4  pin      mode
+Set Pin Value:   0xF5  pin      value
+
+Pin Modes:
+  0x00 = INPUT
+  0x01 = OUTPUT  
+  0x02 = ANALOG
+  0x03 = PWM
+  0x04 = SERVO
+  0x0B = INPUT_PULLUP</code></pre>
+                        
+                        <h2>WebSerial API</h2>
+                        <p>The dashboard uses the browser's WebSerial API to communicate with Arduino:</p>
+                        <pre><code>// Request port access
+const port = await navigator.serial.requestPort();
+
+// Open connection at 57600 baud
+await port.open({ baudRate: 57600 });
+
+// Get writer for sending commands
+const writer = port.writable.getWriter();
+
+// Send Firmata command (set pin 2 HIGH)
+await writer.write(new Uint8Array([0xF5, 2, 1]));</code></pre>
+                        
+                        <h2>Supported Features</h2>
+                        <table>
+                            <tr><th>Feature</th><th>Firmata Command</th><th>Dashboard Use</th></tr>
+                            <tr><td>Digital Output</td><td>SET_DIGITAL_PIN_VALUE (0xF5)</td><td>Relay control K1-K4</td></tr>
+                            <tr><td>Digital Input</td><td>REPORT_DIGITAL (0xD0)</td><td>Input monitoring IN1-IN4</td></tr>
+                            <tr><td>Analog Input</td><td>REPORT_ANALOG (0xC0)</td><td>Voltage monitoring A0-A3</td></tr>
+                            <tr><td>Pin Mode</td><td>SET_PIN_MODE (0xF4)</td><td>Configure pins on connect</td></tr>
+                        </table>
+                        
+                        <h2>Timing</h2>
+                        <table>
+                            <tr><th>Parameter</th><th>Value</th></tr>
+                            <tr><td>Baud Rate</td><td>57600</td></tr>
+                            <tr><td>Analog Sample Rate</td><td>~19ms per enabled channel</td></tr>
+                            <tr><td>Digital Report Rate</td><td>On change</td></tr>
+                            <tr><td>Command Latency</td><td>&lt;5ms typical</td></tr>
+                        </table>
+                        
+                        <div class="help-card info">
+                            <div class="help-card-title">💡 Alternative: ConfigurableFirmata</div>
+                            <p>For advanced features like I2C, OneWire, or Stepper motors, use ConfigurableFirmata instead of StandardFirmata.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Wiring Diagrams -->
+                    <div id="help-io-wiring" class="help-section" style="display:none">
+                        <h1>🔌 Wiring Diagrams</h1>
+                        
+                        <h2>Complete Wiring Overview</h2>
+                        <pre><code>
+                          ARDUINO MEGA 2560
+    ┌────────────────────────────────────────────────────────┐
+    │                         USB                            │
+    │                          ║                             │
+    │  ┌─────────────────────────────────────────────────┐   │
+    │  │                                                 │   │
+    │  │   D7  D6  D5  D4        D8  D9  D10 D11        │   │
+    │  │    │   │   │   │         │   │   │   │         │   │
+    │  └────┼───┼───┼───┼─────────┼───┼───┼───┼─────────┘   │
+    │       │   │   │   │         │   │   │   │             │
+    └───────┼───┼───┼───┼─────────┼───┼───┼───┼─────────────┘
+            │   │   │   │         │   │   │   │
+            ▼   ▼   ▼   ▼         ▼   ▼   ▼   ▼
+          ┌───────────────┐     ┌───────────────┐
+          │  RELAY MODULE │     │    INPUTS     │
+          │ K1 K2 K3 K4   │     │ IN1 IN2 IN3 IN4│
+          │ ○  ○  ○  ○    │     │  ●   ●   ●   ● │
+          └───────────────┘     └───────────────┘
+               │   │   │   │
+               ▼   ▼   ▼   ▼
+            CONTACTORS / LOADS</code></pre>
+                        
+                        <h2>Relay Module Wiring</h2>
+                        <pre><code>
+    Arduino                    4-Channel Relay Module
+    ───────                    ────────────────────
+                               ┌──────────────────┐
+    D7  ──────────────────────►│ IN1    ┌────┐   │
+    D6  ──────────────────────►│ IN2    │ K1 │   │───► Load 1
+    D5  ──────────────────────►│ IN3    │ K2 │   │───► Load 2  
+    D4  ──────────────────────►│ IN4    │ K3 │   │───► Load 3
+                               │        │ K4 │   │───► Load 4
+    5V  ──────────────────────►│ VCC    └────┘   │
+    GND ──────────────────────►│ GND             │
+                               └──────────────────┘
+
+    Note: Most relay modules are ACTIVE LOW
+    - Arduino HIGH (5V) = Relay OFF
+    - Arduino LOW (0V) = Relay ON
+    - Use "Invert Logic" toggle in I/O Controller</code></pre>
+                        
+                        <h2>Input Wiring (with Pull-ups)</h2>
+                        <pre><code>
+    Arduino                    Switch/Sensor Input
+    ───────                    ───────────────────
+    
+    D8  ────────┬──────────────┤ Switch/Sensor
+                │              │
+               10K             │
+                │              │
+    GND ────────┴──────────────┘
+    
+    With Internal Pull-up (no external resistor needed):
+    
+    D8  ─────────────┬─────────┤ Switch (NO)
+                     │         │
+    (internal 20K)   │         │
+                     │         │
+    GND ─────────────┴─────────┘
+    
+    Switch Open  = D8 reads HIGH (pull-up)
+    Switch Closed = D8 reads LOW (grounded)</code></pre>
+                        
+                        <h2>Analog Input Wiring</h2>
+                        <pre><code>
+    Voltage Divider for >5V signals:
+    
+    Input (0-12V)                Arduino
+    ─────────────                ───────
+         │
+         ├────┤ R1=10K ├────┬───► A0 (0-5V)
+         │                  │
+         └────┤ R2=10K ├────┴───► GND
+    
+    Vout = Vin × R2/(R1+R2) = Vin × 0.5
+    
+    For 0-24V input: Use R1=33K, R2=10K
+    Vout = Vin × 10/(33+10) = Vin × 0.23
+    
+    ─────────────────────────────────────
+    
+    Direct connection (0-5V sensors):
+    
+    Sensor (0-5V)               Arduino
+    ─────────────               ───────
+         │
+         └─────────────────────► A0
+    
+    GND ───────────────────────► GND</code></pre>
+                        
+                        <h2>PowerBox Test Harness</h2>
+                        <pre><code>
+    Arduino Mega                    PowerBox / Test Points
+    ────────────                    ──────────────────────
+    
+    RELAY OUTPUTS (Active LOW)
+    D7 (K1) ──────────────────────► MAIN_RELAY_ENABLE (simulate EVIC)
+    D6 (K2) ──────────────────────► AUX_RELAY_ENABLE
+    D5 (K3) ──────────────────────► SOCKET_LOCK_CMD
+    D4 (K4) ──────────────────────► FAULT_RESET
+    
+    DIGITAL INPUTS (Monitor signals)
+    D8 (IN1) ◄────────────────────── POWER_GOOD
+    D9 (IN2) ◄────────────────────── CONTACTOR_L1_FDBK
+    D10(IN3) ◄────────────────────── CONTACTOR_L2_FDBK
+    D11(IN4) ◄────────────────────── LOCK_SENSE
+    
+    ANALOG INPUTS (Monitor voltages)
+    A0 ◄──────────────────────────── CP_VOLTAGE (via divider)
+    A1 ◄──────────────────────────── SUPERCAP_VOLTAGE (via divider)
+    A2 ◄──────────────────────────── PILOT_VOLTAGE
+    A3 ◄──────────────────────────── SPARE
+    
+    GROUND
+    GND ──────────────────────────── PowerBox GND</code></pre>
+                        
+                        <h2>Pin Reference Table</h2>
+                        <table>
+                            <tr><th>Arduino Pin</th><th>Dashboard</th><th>Direction</th><th>Suggested Use</th></tr>
+                            <tr><td>D7</td><td>K1</td><td>OUTPUT</td><td>Main Contactor Enable</td></tr>
+                            <tr><td>D6</td><td>K2</td><td>OUTPUT</td><td>Aux Contactor Enable</td></tr>
+                            <tr><td>D5</td><td>K3</td><td>OUTPUT</td><td>Socket Lock Control</td></tr>
+                            <tr><td>D4</td><td>K4</td><td>OUTPUT</td><td>Fault Reset / Spare</td></tr>
+                            <tr><td>D8</td><td>IN1</td><td>INPUT_PULLUP</td><td>Power Good Monitor</td></tr>
+                            <tr><td>D9</td><td>IN2</td><td>INPUT_PULLUP</td><td>L1 Contactor Feedback</td></tr>
+                            <tr><td>D10</td><td>IN3</td><td>INPUT_PULLUP</td><td>L2 Contactor Feedback</td></tr>
+                            <tr><td>D11</td><td>IN4</td><td>INPUT_PULLUP</td><td>Lock Sense</td></tr>
+                            <tr><td>A0</td><td>A0</td><td>ANALOG</td><td>CP Voltage (0-5V)</td></tr>
+                            <tr><td>A1</td><td>A1</td><td>ANALOG</td><td>Supercap Voltage</td></tr>
+                            <tr><td>A2</td><td>A2</td><td>ANALOG</td><td>Pilot Voltage</td></tr>
+                            <tr><td>A3</td><td>A3</td><td>ANALOG</td><td>Spare</td></tr>
+                        </table>
+                        
+                        <div class="help-card danger">
+                            <div class="help-card-title">⚠️ Voltage Warning</div>
+                            <p><strong>Never connect voltages &gt;5V directly to Arduino pins!</strong> Use voltage dividers for higher voltage signals. Connecting 12V or 24V directly will damage the Arduino.</p>
+                        </div>
+                        
+                        <div class="help-card info">
+                            <div class="help-card-title">💡 Isolation Tip</div>
+                            <p>For production use, consider optocouplers between Arduino and PowerBox signals for electrical isolation and protection.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- I/O Relays -->
+                    <div id="help-io-relays" class="help-section" style="display:none">
+                        <h1>⚡ Relay Control</h1>
+                        
+                        <h2>Pin Mapping</h2>
+                        <table>
+                            <tr><th>Button</th><th>Arduino Pin</th><th>Function</th></tr>
+                            <tr><td>K1</td><td>D7</td><td>Relay 1 (e.g., L1/N contactor)</td></tr>
+                            <tr><td>K2</td><td>D6</td><td>Relay 2 (e.g., L2/L3 contactor)</td></tr>
+                            <tr><td>K3</td><td>D5</td><td>Relay 3 (e.g., Socket lock)</td></tr>
+                            <tr><td>K4</td><td>D4</td><td>Relay 4 (e.g., Aux relay)</td></tr>
+                        </table>
+                        
+                        <h2>Controls</h2>
+                        <ul>
+                            <li><strong>Click relay button</strong> - Toggle ON/OFF</li>
+                            <li><strong>All ON</strong> - Turn all relays ON</li>
+                            <li><strong>All OFF</strong> - Turn all relays OFF</li>
+                        </ul>
+                        
+                        <h2>Visual Feedback</h2>
+                        <ul>
+                            <li>🟢 Green glow = Relay ON</li>
+                            <li>⚫ Dark = Relay OFF</li>
+                        </ul>
+                        
+                        <div class="help-card info">
+                            <div class="help-card-title">💡 Relay Modules</div>
+                            <p>Most relay modules are active-LOW. If relays work inverted, this is normal.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- I/O Pulse -->
+                    <div id="help-io-pulse" class="help-section" style="display:none">
+                        <h1>⏱️ Pulse Generator</h1>
+                        
+                        <h2>Modes</h2>
+                        <table>
+                            <tr><th>Mode</th><th>Description</th></tr>
+                            <tr><td><strong>Single</strong></td><td>One ON→OFF pulse</td></tr>
+                            <tr><td><strong>Repeat</strong></td><td>Multiple pulses with count</td></tr>
+                            <tr><td><strong>Toggle</strong></td><td>Flip current state</td></tr>
+                        </table>
+                        
+                        <h2>Parameters</h2>
+                        <table>
+                            <tr><th>Parameter</th><th>Range</th></tr>
+                            <tr><td>Target</td><td>K1, K2, K3, K4, or All</td></tr>
+                            <tr><td>ON Time</td><td>10ms - 60s (1 minute)</td></tr>
+                            <tr><td>OFF Time</td><td>10ms - 60s (1 minute)</td></tr>
+                            <tr><td>Count</td><td>1-1000 or ∞</td></tr>
+                        </table>
+                        
+                        <h2>Controls</h2>
+                        <ul>
+                            <li><kbd class="kbd">▶ Start</kbd> - Begin pulse sequence</li>
+                            <li><kbd class="kbd">⏸ Pause</kbd> - Pause/Resume</li>
+                            <li><kbd class="kbd">⏹ Stop</kbd> - Stop and turn OFF</li>
+                        </ul>
+                        
+                        <h2>Waveform Preview</h2>
+                        <p>Shows visual representation of pulse timing:</p>
+                        <pre><code>ON=500ms OFF=500ms
+    ┌───┐   ┌───┐   ┌───┐
+    │   │   │   │   │   │
+────┘   └───┘   └───┘   └───</code></pre>
+                    </div>
+                    
+                    <!-- I/O Sequence -->
+                    <div id="help-io-sequence" class="help-section" style="display:none">
+                        <h1>🔗 Sequence Builder</h1>
+                        
+                        <h2>Step Types</h2>
+                        <table>
+                            <tr><th>Type</th><th>Icon</th><th>Description</th></tr>
+                            <tr><td><code>relay</code></td><td>⚡</td><td>Turn relay ON or OFF</td></tr>
+                            <tr><td><code>delay</code></td><td>⏱</td><td>Wait milliseconds</td></tr>
+                            <tr><td><code>alloff</code></td><td>🔴</td><td>All relays OFF</td></tr>
+                            <tr><td><code>allon</code></td><td>🟢</td><td>All relays ON</td></tr>
+                        </table>
+                        
+                        <h2>Controls</h2>
+                        <ul>
+                            <li><kbd class="kbd">▶ Run</kbd> - Execute sequence once</li>
+                            <li><kbd class="kbd">🔁 Loop</kbd> - Repeat forever</li>
+                            <li><kbd class="kbd">⏹ Stop</kbd> - Abort sequence</li>
+                            <li><kbd class="kbd">🗑</kbd> - Clear all steps</li>
+                            <li><kbd class="kbd">+</kbd> - Add new step</li>
+                        </ul>
+                        
+                        <h2>Quick Macros</h2>
+                        <table>
+                            <tr><th>Macro</th><th>Sequence</th></tr>
+                            <tr><td>🔌 Contactor Test</td><td>K1 ON → 500ms → K2 ON → 1s → All OFF</td></tr>
+                            <tr><td>🔒 Lock Cycle</td><td>K3 ON → 2s → K3 OFF</td></tr>
+                            <tr><td>💡 Blink All</td><td>All ON/OFF × 5</td></tr>
+                            <tr><td>🌊 Cascade</td><td>K1→K2→K3→K4 wave</td></tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Message Types -->
+                    <div id="help-message-types" class="help-section" style="display:none">
+                        <h1>📨 Message Types</h1>
+                        <p>The PowerBox protocol uses 21 TLV (Type-Length-Value) message types:</p>
+                        
+                        <h2>PB → EVIC Messages</h2>
+                        <table>
+                            <tr><th>ID</th><th>Type</th><th>Description</th></tr>
+                            <tr><td>0</td><td>VERSION</td><td>Firmware version, serial number</td></tr>
+                            <tr><td>1</td><td>STATUS</td><td>FSM state, faults, contactors</td></tr>
+                            <tr><td>2</td><td>METER_INFO</td><td>Meter type and configuration</td></tr>
+                            <tr><td>3</td><td>METER_COEFS</td><td>Calibration coefficients</td></tr>
+                            <tr><td>4</td><td>METER_LIVE_DATA</td><td>Real-time electrical measurements</td></tr>
+                            <tr><td>5</td><td>TEMPERATURE</td><td>NTC temperature sensors</td></tr>
+                            <tr><td>6</td><td>DEBUG</td><td>Debug messages</td></tr>
+                            <tr><td>10</td><td>PEN_INFO</td><td>Protective Earth Neutral info</td></tr>
+                            <tr><td>11</td><td>TIC_DATA</td><td>French Linky meter data</td></tr>
+                        </table>
+                        
+                        <h2>EVIC → PB Messages</h2>
+                        <table>
+                            <tr><th>ID</th><th>Type</th><th>Description</th></tr>
+                            <tr><td>7</td><td>COMMAND</td><td>Control commands (contactors, lock)</td></tr>
+                            <tr><td>8</td><td>RT_CONFIG</td><td>Runtime configuration</td></tr>
+                            <tr><td>15</td><td>CALIBRATION_CMD</td><td>Calibration commands</td></tr>
+                            <tr><td>16</td><td>CALIBRATION_NEW_COEFS</td><td>New calibration coefficients</td></tr>
+                            <tr><td>19</td><td>MB_WATCHDOG</td><td>Modbus watchdog</td></tr>
+                            <tr><td>20</td><td>SERVICE_CMD</td><td>Service commands</td></tr>
+                        </table>
+                    </div>
+                    
+                    <!-- SLIP Protocol -->
+                    <div id="help-slip-protocol" class="help-section" style="display:none">
+                        <h1>🔌 SLIP Protocol</h1>
+                        <p>PowerBox uses SLIP (Serial Line Internet Protocol) framing:</p>
+                        
+                        <h2>Frame Format</h2>
+                        <pre><code>┌─────┬──────────────────────────┬──────┬─────┐
+│ END │    TLV Payload           │ CRC8 │ END │
+│0xC0 │ Type(1) Len(1) Value(N)  │      │0xC0 │
+└─────┴──────────────────────────┴──────┴─────┘</code></pre>
+                        
+                        <h2>Special Characters</h2>
+                        <table>
+                            <tr><th>Byte</th><th>Name</th><th>Purpose</th></tr>
+                            <tr><td><code>0xC0</code></td><td>END</td><td>Frame delimiter</td></tr>
+                            <tr><td><code>0xDB</code></td><td>ESC</td><td>Escape character</td></tr>
+                            <tr><td><code>0xDC</code></td><td>ESC_END</td><td>Escaped END (0xC0 in data)</td></tr>
+                            <tr><td><code>0xDD</code></td><td>ESC_ESC</td><td>Escaped ESC (0xDB in data)</td></tr>
+                        </table>
+                        
+                        <h2>CRC-8</h2>
+                        <ul>
+                            <li><strong>Polynomial:</strong> 0x07</li>
+                            <li><strong>Initial Value:</strong> 0x00</li>
+                            <li><strong>Scope:</strong> All payload bytes</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Raw I/O -->
+                    <div id="help-raw-io" class="help-section" style="display:none">
+                        <h1>📥 Raw I/O Signals</h1>
+                        <p>Digital signals between MC1/MC2 microcontrollers:</p>
+                        
+                        <h2>Key Inputs</h2>
+                        <table>
+                            <tr><th>Signal</th><th>Description</th></tr>
+                            <tr><td>POWER_GOOD</td><td>AC mains present</td></tr>
+                            <tr><td>ISLAND_FAULT</td><td>Anti-islanding detection</td></tr>
+                            <tr><td>BENDER_ERROR</td><td>IMD general error</td></tr>
+                            <tr><td>BENDER_X6_FAULT</td><td>DC 6mA leakage fault</td></tr>
+                            <tr><td>BENDER_X30_FAULT</td><td>AC 30mA leakage fault</td></tr>
+                            <tr><td>RELAY_WELD_L1_N</td><td>L1/N contactor feedback</td></tr>
+                            <tr><td>RELAY_WELD_L2_L3</td><td>L2/L3 contactor feedback</td></tr>
+                            <tr><td>LOCK_SENSE_STATE</td><td>Socket lock position</td></tr>
+                        </table>
+                        
+                        <h2>Key Outputs</h2>
+                        <table>
+                            <tr><th>Signal</th><th>Description</th></tr>
+                            <tr><td>MAIN_RELAY_L1N_ENABLE</td><td>L1/N contactor drive</td></tr>
+                            <tr><td>MAIN_RELAY_L2L3_ENABLE</td><td>L2/L3 contactor drive</td></tr>
+                            <tr><td>PB_FAULT</td><td>PowerBoard fault signal</td></tr>
+                            <tr><td>BENDER_nEN</td><td>IMD power enable</td></tr>
+                            <tr><td>ACT_ENABLE</td><td>Lock actuator enable</td></tr>
+                        </table>
+                    </div>
+                    
+                    <!-- FSM States -->
+                    <div id="help-fsm-states" class="help-section" style="display:none">
+                        <h1>🔄 FSM States</h1>
+                        <p>Finite State Machine states for the charging controller:</p>
+                        
+                        <table>
+                            <tr><th>ID</th><th>State</th><th>Description</th></tr>
+                            <tr><td>1</td><td>IDLE</td><td>No vehicle, waiting</td></tr>
+                            <tr><td>2</td><td>CONNECTED</td><td>Vehicle connected, not ready</td></tr>
+                            <tr><td>3</td><td>READY</td><td>Ready to charge</td></tr>
+                            <tr><td>4</td><td>CHARGING_PREPARE</td><td>Preparing to charge</td></tr>
+                            <tr><td>5</td><td>CHARGING_MAIN</td><td>Charging via main contactors</td></tr>
+                            <tr><td>6</td><td>CHARGING_AUX</td><td>Charging via aux contactors</td></tr>
+                            <tr><td>7</td><td>STOPPING</td><td>Stopping charge session</td></tr>
+                            <tr><td>8</td><td>FAULT</td><td>Fault condition active</td></tr>
+                            <tr><td>9</td><td>FAULT_WAIT</td><td>Waiting after fault</td></tr>
+                        </table>
+                        
+                        <h2>Normal Flow</h2>
+                        <pre><code>IDLE → CONNECTED → READY → CHARGING_PREPARE → CHARGING_MAIN → STOPPING → IDLE</code></pre>
+                    </div>
+                    
+                    <!-- Fault Codes -->
+                    <div id="help-fault-codes" class="help-section" style="display:none">
+                        <h1>⚠️ Fault Codes</h1>
+                        
+                        <h2>Fault Code Register</h2>
+                        <table>
+                            <tr><th>Code</th><th>Name</th><th>Description</th></tr>
+                            <tr><td>0</td><td>NO_FAULT</td><td>No fault</td></tr>
+                            <tr><td>1</td><td>RCM_ERROR</td><td>IMD/Bender error</td></tr>
+                            <tr><td>2</td><td>RCM_FAULT_DC</td><td>DC leakage >6mA</td></tr>
+                            <tr><td>3</td><td>RCM_FAULT_AC</td><td>AC leakage >30mA</td></tr>
+                            <tr><td>4</td><td>METER_FAULT</td><td>Power meter malfunction</td></tr>
+                            <tr><td>5</td><td>UNDERVOLTAGE</td><td>Grid voltage too low</td></tr>
+                            <tr><td>6</td><td>OVERVOLTAGE</td><td>Grid voltage too high</td></tr>
+                            <tr><td>7</td><td>OVERCURRENT</td><td>Current limit exceeded</td></tr>
+                            <tr><td>8</td><td>OVERTEMPERATURE</td><td>Temperature too high</td></tr>
+                            <tr><td>9</td><td>EARTH_FAULT</td><td>Protective earth fault</td></tr>
+                            <tr><td>10</td><td>CONTACTOR_WELD</td><td>Welded contactor detected</td></tr>
+                            <tr><td>11</td><td>POWER_FAIL</td><td>Power supply failure</td></tr>
+                        </table>
+                        
+                        <h2>Fault Bits (32-bit register)</h2>
+                        <p>Individual fault flags in the <code>faults</code> field:</p>
+                        <ul>
+                            <li>Bit 0: rcm_error</li>
+                            <li>Bit 1: rcm_fault_1 (DC)</li>
+                            <li>Bit 2: rcm_fault_2 (AC)</li>
+                            <li>Bit 4: meter_fault</li>
+                            <li>Bit 5: meter_undervoltage</li>
+                            <li>Bit 6: meter_overvoltage</li>
+                            <li>Bit 7: meter_overcurrent</li>
+                            <li>Bit 16: overtemperature1</li>
+                            <li>Bit 17: overtemperature2</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Shortcuts -->
+                    <div id="help-shortcuts" class="help-section" style="display:none">
+                        <h1>⌨️ Keyboard Shortcuts</h1>
+                        
+                        <h2>Sniffer Console</h2>
+                        <table>
+                            <tr><th>Key</th><th>Action</th></tr>
+                            <tr><td><kbd class="kbd">Q</kbd></td><td>Quit the sniffer</td></tr>
+                            <tr><td><kbd class="kbd">S</kbd></td><td>Show statistics summary</td></tr>
+                            <tr><td><kbd class="kbd">R</kbd></td><td>Generate HTML report</td></tr>
+                            <tr><td><kbd class="kbd">V</kbd></td><td>Toggle verbosity level</td></tr>
+                            <tr><td><kbd class="kbd">C</kbd></td><td>Clear screen</td></tr>
+                            <tr><td><kbd class="kbd">H</kbd></td><td>Show help</td></tr>
+                        </table>
+                        
+                        <h2>Dashboard</h2>
+                        <table>
+                            <tr><th>Control</th><th>Action</th></tr>
+                            <tr><td>Tab buttons</td><td>Switch views</td></tr>
+                            <tr><td><kbd class="kbd">+</kbd> <kbd class="kbd">−</kbd></td><td>Zoom charts</td></tr>
+                            <tr><td><kbd class="kbd">⟲</kbd></td><td>Reset zoom</td></tr>
+                            <tr><td><kbd class="kbd">▶/⏸</kbd></td><td>Pause/Resume</td></tr>
+                            <tr><td><kbd class="kbd">🗑</kbd></td><td>Clear data</td></tr>
+                            <tr><td><kbd class="kbd">⚙</kbd></td><td>Field selector</td></tr>
+                            <tr><td><kbd class="kbd">📷</kbd></td><td>Toggle camera PiP</td></tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Troubleshooting -->
+                    <div id="help-troubleshooting" class="help-section" style="display:none">
+                        <h1>🔧 Troubleshooting</h1>
+                        
+                        <h2>Connection Issues</h2>
+                        <div class="help-card warning">
+                            <div class="help-card-title">Serial Port Permission Denied</div>
+                            <pre><code>sudo usermod -a -G dialout $USER
+# Log out and back in</code></pre>
+                        </div>
+                        
+                        <div class="help-card warning">
+                            <div class="help-card-title">WebSocket Connection Failed</div>
+                            <ul>
+                                <li>Check sniffer is running with <code>--websocket</code></li>
+                                <li>Verify ports 8765/8766 are free</li>
+                                <li>Try different browser / disable ad-blockers</li>
+                            </ul>
+                        </div>
+                        
+                        <h2>I/O Controller Issues</h2>
+                        <div class="help-card warning">
+                            <div class="help-card-title">No Connect Button</div>
+                            <p>WebSerial requires Chrome 89+ or Edge 89+. Firefox/Safari not supported.</p>
+                        </div>
+                        
+                        <div class="help-card warning">
+                            <div class="help-card-title">Arduino Not Responding</div>
+                            <ul>
+                                <li>Verify StandardFirmata is uploaded</li>
+                                <li>Check USB cable connection</li>
+                                <li>Close Arduino IDE Serial Monitor</li>
+                            </ul>
+                        </div>
+                        
+                        <h2>Dashboard Issues</h2>
+                        <div class="help-card warning">
+                            <div class="help-card-title">No Data Appearing</div>
+                            <ul>
+                                <li>Check WebSocket status (green badge)</li>
+                                <li>Verify sniffer console shows messages</li>
+                                <li>Try refreshing the browser</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="help-card warning">
+                            <div class="help-card-title">Charts Sluggish</div>
+                            <ul>
+                                <li>Increase update interval (⏱ slider)</li>
+                                <li>Click 🗑 to clear old data</li>
+                                <li>Hide unused fields in ⚙ settings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end view-help -->
+        </div>
+        <!-- end main -->
+    </div>
+    <!-- end container -->
+    
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal">
+            <h2>⚙ Settings</h2>
+            <div class="modal-section">
+                <h4>Theme</h4>
+                <div class="theme-picker" id="theme-picker">
+                    <div class="theme-swatch active" data-theme="" onclick="applyTheme('')" title="GitHub Dark">
+                        <div class="theme-swatch-preview"><span style="background:#0d1117"></span><span style="background:#161b22"></span><span style="background:#58a6ff"></span><span style="background:#3fb950"></span></div>
+                        <div class="theme-swatch-name">GitHub Dark</div>
+                    </div>
+                    <div class="theme-swatch" data-theme="slate" onclick="applyTheme('slate')" title="Slate Pro">
+                        <div class="theme-swatch-preview"><span style="background:#1e2430"></span><span style="background:#262d3a"></span><span style="background:#60a5fa"></span><span style="background:#4ade80"></span></div>
+                        <div class="theme-swatch-name">Slate Pro</div>
+                    </div>
+                    <div class="theme-swatch" data-theme="industrial" onclick="applyTheme('industrial')" title="Industrial">
+                        <div class="theme-swatch-preview"><span style="background:#1f1d1a"></span><span style="background:#2a2724"></span><span style="background:#f59e0b"></span><span style="background:#84cc16"></span></div>
+                        <div class="theme-swatch-name">Industrial</div>
+                    </div>
+                    <div class="theme-swatch" data-theme="arctic" onclick="applyTheme('arctic')" title="Arctic">
+                        <div class="theme-swatch-preview"><span style="background:#2a3142"></span><span style="background:#323b4e"></span><span style="background:#4fc3f7"></span><span style="background:#2dd4bf"></span></div>
+                        <div class="theme-swatch-name">Arctic</div>
+                    </div>
+                    <div class="theme-swatch" data-theme="light" onclick="applyTheme('light')" title="Light">
+                        <div class="theme-swatch-preview"><span style="background:#f1f5f9"></span><span style="background:#ffffff"></span><span style="background:#2563eb"></span><span style="background:#16a34a"></span></div>
+                        <div class="theme-swatch-name">Light</div>
+                    </div>
+                    <div class="theme-swatch" data-theme="midnight" onclick="applyTheme('midnight')" title="Midnight Cyan">
+                        <div class="theme-swatch-preview"><span style="background:#0a0f1a"></span><span style="background:#111827"></span><span style="background:#22d3ee"></span><span style="background:#34d399"></span></div>
+                        <div class="theme-swatch-name">Midnight</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Chart Options</h4>
+                <div class="field-grid">
+                    <label class="field-check"><input type="checkbox" id="opt-show-zero" checked onchange="saveChartOptions()"> Show 0 reference (V/I/P)</label>
+                    <label class="field-check"><input type="checkbox" id="opt-auto-scale" checked onchange="saveChartOptions()"> Auto-scale Y axis</label>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Cache</h4>
+                <div class="field-grid">
+                    <button class="modal-btn danger" onclick="clearCacheReload()" style="margin:0;">🔄 Clear Cache &amp; Reload</button>
+                </div>
+            </div>
+            <div class="modal-section">
+                <h4>Sidebar Fields <span class="field-btns"><button onclick="selectAllFields('sidebar')">All</button><button onclick="clearAllFields('sidebar')">None</button></span></h4>
+                <div class="field-grid" id="fields-sidebar"></div>
+            </div>
+            <div class="modal-section">
+                <h4>Chart Data <span class="field-btns"><button onclick="selectAllFields('charts')">All</button><button onclick="clearAllFields('charts')">None</button></span></h4>
+                <div class="field-grid" id="fields-charts"></div>
+            </div>
+            <div class="modal-section">
+                <h4>Diagnostics Fields <span class="field-btns"><button onclick="selectAllFields('diag')">All</button><button onclick="clearAllFields('diag')">None</button></span></h4>
+                <div class="field-grid" id="fields-diag"></div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn danger" onclick="clearAllFields('sidebar');clearAllFields('charts');clearAllFields('diag')">Clear All</button>
+                <button class="modal-btn success" onclick="selectAllFields('sidebar');selectAllFields('charts');selectAllFields('diag')">Select All</button>
+                <button class="modal-btn primary" onclick="hideSettings()">Apply & Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Measurement Module HTML -->
+    %%MT_HTML%%
+    
+    <script>
+%%MAIN_JS%%    </script>
+    
+    <!-- PiP Camera Widget -->
+    <div id="pip-camera" class="pip-camera">
+        <div class="pip-minimized-icon" onclick="minimizePip()">📷</div>
+        <div class="pip-header" id="pip-header">
+            <div class="pip-title">
+                <span class="pip-title-icon">📷</span>
+                <span>Camera</span>
+                <select class="pip-cam-select" id="pip-cam-select"></select>
+            </div>
+            <div class="pip-header-btns">
+                <button class="pip-header-btn" onclick="minimizePip()" title="Minimize">─</button>
+                <button class="pip-header-btn" onclick="toggleFullscreen()" title="Fullscreen">□</button>
+                <button class="pip-header-btn close" onclick="closePip()" title="Close">✕</button>
+            </div>
+        </div>
+        <div class="pip-video-container">
+            <div class="pip-status" id="pip-status">● READY</div>
+            <video id="pip-video" class="pip-video" autoplay playsinline muted></video>
+            <div id="pip-placeholder" class="pip-placeholder">
+                <div class="pip-placeholder-icon">📷</div>
+                <div class="pip-placeholder-text" id="pip-placeholder-text">Click to start camera</div>
+                <button class="pip-placeholder-btn" onclick="enumerateCameras()">Start Camera</button>
+            </div>
+        </div>
+        <div class="pip-controls">
+            <button class="pip-ctrl-btn" onclick="takeSnapshot()" title="Take Snapshot">📸</button>
+            <button class="pip-ctrl-btn" id="pip-rec-btn" onclick="toggleRecording()" title="Record">⏺</button>
+            <button class="pip-ctrl-btn" onclick="flipCameraH()" title="Flip Horizontal">↔</button>
+            <button class="pip-ctrl-btn" onclick="flipCameraV()" title="Flip Vertical">↕</button>
+        </div>
+    </div>

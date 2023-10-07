@@ -1,0 +1,3478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerBox Diagnostic Sniffer v20.3 — Documentation</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            line-height: 1.6;
+            color: #1e293b;
+            background: #fff;
+        }
+        @media (prefers-color-scheme: dark) {
+            body { color: #e2e8f0; background: #0f172a; }
+            a { color: #60a5fa; }
+            code { background: #1e293b; }
+            pre { background: #1e293b !important; }
+            table { border-color: #334155; }
+            th { background: #1e293b; }
+            td { border-color: #334155; }
+            hr { border-color: #334155; }
+        }
+        h1 { border-bottom: 2px solid #3b82f6; padding-bottom: 8px; }
+        h2 { border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-top: 2em; }
+        h3 { margin-top: 1.5em; }
+        pre { background: #f1f5f9; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre code { background: transparent; padding: 0; }
+        table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+        th, td { border: 1px solid #e2e8f0; padding: 8px 12px; text-align: left; }
+        th { background: #f1f5f9; font-weight: 600; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        hr { border: none; border-top: 1px solid #e2e8f0; margin: 2em 0; }
+        blockquote { border-left: 4px solid #3b82f6; margin: 16px 0; padding: 8px 16px; background: #f8fafc; }
+    </style>
+</head>
+<body>
+<h1 id="powerbox-diagnostic-sniffer-v313">PowerBox Diagnostic Sniffer
+v20.3</h1>
+<h2 id="evic--power-board-communication-analyzer">EVIC ↔︎ Power Board
+Communication Analyzer</h2>
+<p>Professional diagnostic tool for real-time capture and decoding of
+<strong>ALL 21 message types</strong> in IoTecha PowerBox Level 2 AC EV
+chargers (firmware git-356169a4a45b).</p>
+<hr />
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>Complete Message Decoding</strong>: All 21 TLV message types
+with full field extraction</li>
+<li><strong>Real-Time HTML Dashboard</strong>: 10 view modes, grouped
+tabs, status footer</li>
+<li><strong>🔬 Analyzer Tab</strong>: Synchronized strip charts with
+field correlation, markers, delta measurement, triggers, export</li>
+<li><strong>History Tab</strong>: Track ALL 80+ field changes with
+visual duration bars</li>
+<li><strong>I/O Controller</strong>: Arduino Firmata-based relay
+control, pulse generator, sequences</li>
+<li><strong>PiP Camera</strong>: Picture-in-Picture USB camera for
+charging surveillance</li>
+<li><strong>Toast Notifications</strong>: Real-time alerts for faults,
+disconnects, and events (with browser notifications)</li>
+<li><strong>Chart Data Export</strong>: CSV export from main Charts view
+(voltage, current, power, temperature)</li>
+<li><strong>Interactive Menu Launcher</strong>: Easy-to-use bash menu
+for all operations</li>
+<li><strong>Simulation Mode</strong>: Test without hardware using
+realistic scenarios</li>
+<li><strong>10 Pre-built Scenarios</strong>: Power failure, ground
+fault, overcurrent, and more</li>
+<li><strong>Real-Time Console</strong>: Colored output, change
+detection, trend indicators</li>
+<li><strong>Comprehensive Logging</strong>: .log (human-readable) + .csv
+(machine-parseable)</li>
+<li><strong>HTML Reports</strong>: Interactive Plotly.js charts, fault
+timeline, health score</li>
+<li><strong>Statistics Engine</strong>: Message rates, fault tracking,
+anomaly detection</li>
+<li><strong>Log Analyzer</strong>: Post-mortem analysis with anomaly
+detection &amp; charging session detection</li>
+<li><strong>Log Comparison Tool</strong>: Compare two sessions
+side-by-side</li>
+<li><strong>Thread-Safe Processing</strong>: Lock-protected data
+pipeline with O(1) deque buffers</li>
+<li><strong>Memory-Bounded Buffers</strong>: Automatic trimming prevents
+unbounded growth</li>
+<li><strong>Accessibility</strong>: Keyboard navigation (1-5, A, H),
+ARIA landmarks, focus indicators, skip link</li>
+<li><strong>Modular Architecture</strong>: CSS, HTML, JS split into
+separate files — safe to edit, diff, and lint</li>
+<li><strong>Light Theme Polish</strong>: Properly themed LEDs, fault
+bits, cards, and debug panels</li>
+</ul>
+<hr />
+<h2 id="project-structure">Project Structure</h2>
+<pre><code>powerbox_sniffer/
+├── core/                    # Core sniffer modules
+│   ├── sniffer.py           # Main application
+│   ├── message_decoder.py   # Protocol decoder (21 message types)
+│   ├── slip_decoder.py      # SLIP framing &amp; CRC
+│   ├── constants.py         # Protocol constants &amp; enums
+│   └── statistics_engine.py # Statistics collection
+│
+├── ui/                      # User interface modules
+│   ├── dashboard_html.py    # Assembler — reads components, returns HTML
+│   ├── styles/
+│   │   └── dashboard.css    # All dashboard CSS (2,700 lines)
+│   ├── templates/
+│   │   ├── shell.html       # HTML skeleton with placeholders
+│   │   └── body.html        # Header, views, PiP camera HTML
+│   ├── scripts/
+│   │   └── dashboard.js     # All dashboard JavaScript (4,000 lines)
+│   ├── analyzer_module.py   # Analyzer tab (strip charts, correlation)
+│   ├── console_logger.py    # Console output &amp; file logging
+│   └── websocket_server.py  # Real-time data streaming
+│
+├── tools/                   # Analysis tools
+│   ├── log_analyzer.py      # CSV log analysis
+│   ├── log_compare.py       # Compare two logs
+│   ├── report_generator.py  # HTML report generation
+│   └── scenarios.py         # Test scenarios (10 built-in)
+│
+├── hardware/                # Hardware interfaces
+│   └── arduino_bridge.py    # Arduino I/O controller
+│
+├── docs/                    # Documentation (HTML)
+├── logs/                    # Log files (auto-created)
+├── reports/                 # Generated reports (auto-created)
+│
+├── launcher.sh              # Terminal menu launcher
+├── launcher_server.py       # Web launcher
+├── requirements.txt         # Python dependencies
+└── README.md                # This file</code></pre>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#quick-start">Quick Start</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#interactive-launcher">Interactive Launcher</a></li>
+<li><a href="#log-analysis-tools">Log Analysis Tools</a></li>
+<li><a href="#command-line-options">Command Line Options</a></li>
+<li><a href="#real-time-html-dashboard-v313">Real-Time
+Dashboard</a></li>
+<li><a href="#-analyzer-tab">🔬 Analyzer Tab</a></li>
+<li><a href="#history-tab">History Tab</a></li>
+<li><a href="#io-controller">I/O Controller</a></li>
+<li><a href="#pip-camera">PiP Camera</a></li>
+<li><a href="#simulation-mode">Simulation Mode</a></li>
+<li><a href="#scenarios">Scenarios</a></li>
+<li><a href="#how-the-simulator-works">How the Simulator Works</a></li>
+<li><a href="#generated-files">Generated Files</a></li>
+<li><a href="#message-types-21-total">Message Types</a></li>
+<li><a href="#keyboard-shortcuts">Keyboard Shortcuts</a></li>
+<li><a href="#bug-fixes-in-v311">Bug Fixes in v3.11</a></li>
+<li><a href="#fixes-in-v313">Fixes in v3.13</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#files-reference">Files Reference</a></li>
+</ol>
+<hr />
+<h2 id="quick-start">Quick Start</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract and install</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> powerbox_sniffer.zip</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> powerbox_sniffer</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install flask pyserial websockets</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Option 1: Web Launcher (Recommended)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> launcher_server.py</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Opens http://localhost:8080 automatically</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Option 2: Terminal Menu</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">./launcher.sh</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Option 3: Command Line</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> core/sniffer.py <span class="at">--simulate</span> <span class="at">--websocket</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Open: http://localhost:8766</span></span></code></pre></div>
+<hr />
+<h2 id="interactive-launcher">Interactive Launcher</h2>
+<p>Two launcher options are available:</p>
+<h3 id="option-1-web-launcher-recommended">Option 1: Web Launcher
+(Recommended)</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> launcher_server.py</span></code></pre></div>
+<p>Opens a modern web interface at <code>http://localhost:8080</code>
+with:</p>
+<ul>
+<li><strong>Live Sniffer Control</strong> - Start/stop simulation or
+hardware mode</li>
+<li><strong>Log Analysis</strong> - Visual file browser, one-click
+analysis</li>
+<li><strong>Log Comparison</strong> - Side-by-side file selection</li>
+<li><strong>Embedded Dashboard</strong> - View real-time data in same
+window</li>
+<li><strong>Results Viewer</strong> - Tabbed HTML report viewer</li>
+<li><strong>Settings</strong> - Persistent configuration</li>
+</ul>
+<h3 id="option-2-terminal-menu">Option 2: Terminal Menu</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./launcher.sh</span></span></code></pre></div>
+<h3 id="main-menu-terminal">Main Menu (Terminal)</h3>
+<pre><code>╔═══════════════════════════════════════════════════════════════════╗
+║              ⚡ PowerBox Diagnostic Sniffer v3.9.0 ⚡              ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+  Live Sniffing:
+  1) Run Simulation
+  2) Run Scenario          → Select from 10 scenarios
+  3) Run with Hardware
+  4) Launch Dashboard Only
+
+  Log Analysis:
+  5) Analyze Log File      → Full analysis + HTML report
+  6) Compare Two Logs      → Side-by-side comparison
+
+  7) Settings              → Serial ports, verbosity
+  8) View Documentation    → README, message types, shortcuts
+  9) View Log Files        → Recent logs, reports, cleanup
+  i) Install Dependencies
+
+  0) Exit</code></pre>
+<h3 id="run-options">Run Options</h3>
+<p>When selecting simulation or scenario, you can choose:</p>
+<ul>
+<li><strong>Console only</strong>: No dashboard</li>
+<li><strong>With Dashboard</strong>: Start WebSocket server</li>
+<li><strong>Dashboard + Browser</strong>: Auto-open browser</li>
+</ul>
+<hr />
+<h2 id="log-analysis-tools">Log Analysis Tools</h2>
+<h3 id="log-analyzer-log_analyzerpy">Log Analyzer
+(<code>log_analyzer.py</code>)</h3>
+<p>Analyze a single CSV log file with full statistics, anomaly
+detection, and charging session detection.</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Full summary to console</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_analyzer.py session.csv</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate interactive HTML report</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_analyzer.py session.csv <span class="at">--html</span> report.html</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Find specific events</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_analyzer.py session.csv <span class="at">--find</span> faults</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_analyzer.py session.csv <span class="at">--find</span> state-changes</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_analyzer.py session.csv <span class="at">--find</span> crc-errors</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_analyzer.py session.csv <span class="at">--find</span> anomalies</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_analyzer.py session.csv <span class="at">--find</span> sessions</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick stats only</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_analyzer.py session.csv <span class="at">--stats-only</span></span></code></pre></div>
+<h4 id="analysis-features">Analysis Features</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Session Overview</strong></td>
+<td>Duration, message count, rate</td>
+</tr>
+<tr class="even">
+<td><strong>Message Breakdown</strong></td>
+<td>Count by type, percentage</td>
+</tr>
+<tr class="odd">
+<td><strong>CRC Status</strong></td>
+<td>Valid/errors, error rate</td>
+</tr>
+<tr class="even">
+<td><strong>FSM States</strong></td>
+<td>Transitions, time in each state</td>
+</tr>
+<tr class="odd">
+<td><strong>Fault Analysis</strong></td>
+<td>Fault counts, timeline</td>
+</tr>
+<tr class="even">
+<td><strong>Electrical Stats</strong></td>
+<td>Min/max/avg/σ for V, I, P, f</td>
+</tr>
+<tr class="odd">
+<td><strong>Temperature</strong></td>
+<td>Min/max/avg for sensors</td>
+</tr>
+<tr class="even">
+<td><strong>Anomaly Detection</strong></td>
+<td>Gaps, out-of-range values, CRC bursts</td>
+</tr>
+<tr class="odd">
+<td><strong>Charging Sessions</strong></td>
+<td>Auto-detect sessions, energy delivered</td>
+</tr>
+</tbody>
+</table>
+<h4 id="anomaly-detection">Anomaly Detection</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Anomaly Type</th>
+<th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DATA_GAP</code></td>
+<td>Time between messages &gt; 500ms</td>
+</tr>
+<tr class="even">
+<td><code>VOLTAGE_ANOMALY</code></td>
+<td>Voltage outside 200-260V</td>
+</tr>
+<tr class="odd">
+<td><code>FREQUENCY_ANOMALY</code></td>
+<td>Frequency outside 49-51Hz</td>
+</tr>
+<tr class="even">
+<td><code>TEMP_ANOMALY</code></td>
+<td>Temperature outside 0-80°C</td>
+</tr>
+<tr class="odd">
+<td><code>CRC_BURST</code></td>
+<td>3+ CRC errors within 5 seconds</td>
+</tr>
+<tr class="even">
+<td><code>RAPID_STATE_CHANGE</code></td>
+<td>5+ FSM changes in 10 seconds</td>
+</tr>
+</tbody>
+</table>
+<h4 id="charging-session-detection">Charging Session Detection</h4>
+<p>Automatically detects charging sessions by FSM state transitions:</p>
+<ul>
+<li><strong>Start</strong>: NORM → CHARGING_MAIN or CHARGING_AUX</li>
+<li><strong>End</strong>: CHARGING_* → NORM, FAULT, or log end</li>
+</ul>
+<p>Per session reports:</p>
+<ul>
+<li>Start/end time and duration</li>
+<li>Peak current and power</li>
+<li>Energy delivered (Wh/kWh)</li>
+<li>End reason (normal/fault/log_end)</li>
+</ul>
+<hr />
+<h3 id="log-comparison-log_comparepy">Log Comparison
+(<code>log_compare.py</code>)</h3>
+<p>Compare two CSV log files side-by-side with tolerance checking.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic comparison</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_compare.py baseline.csv test.csv</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate HTML comparison report</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_compare.py baseline.csv test.csv <span class="at">--html</span> comparison.html</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Custom tolerances</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> log_compare.py v1.csv v2.csv <span class="at">-t</span> voltage=2.0 <span class="at">-t</span> current=0.5 <span class="at">-t</span> power=50</span></code></pre></div>
+<h4 id="comparison-features">Comparison Features</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Session Overview</strong></td>
+<td>Duration, messages, CRC errors</td>
+</tr>
+<tr class="even">
+<td><strong>FSM Comparison</strong></td>
+<td>State durations, missing states</td>
+</tr>
+<tr class="odd">
+<td><strong>Fault Comparison</strong></td>
+<td>Faults only in A, only in B</td>
+</tr>
+<tr class="even">
+<td><strong>Electrical Comparison</strong></td>
+<td>Averages with tolerance check</td>
+</tr>
+<tr class="odd">
+<td><strong>Overlaid Charts</strong></td>
+<td>Visual comparison in HTML report</td>
+</tr>
+</tbody>
+</table>
+<h4 id="default-tolerances">Default Tolerances</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Tolerance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Voltage</td>
+<td>±5.0V</td>
+</tr>
+<tr class="even">
+<td>Current</td>
+<td>±1.0A</td>
+</tr>
+<tr class="odd">
+<td>Power</td>
+<td>±100W</td>
+</tr>
+<tr class="even">
+<td>Frequency</td>
+<td>±0.1Hz</td>
+</tr>
+<tr class="odd">
+<td>Temperature</td>
+<td>±5.0°C</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="installation">Installation</h2>
+<h3 id="using-shell-script-recommended">Using Shell Script
+(Recommended)</h3>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./powerbox_sniffer.sh</span> install</span></code></pre></div>
+<p>This will:</p>
+<ul>
+<li>Install Python dependencies (pyserial, websockets)</li>
+<li>Add user to <code>dialout</code> group for serial port access</li>
+<li>Create necessary directories</li>
+</ul>
+<h3 id="manual-installation">Manual Installation</h3>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install pyserial websockets</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> usermod <span class="at">-a</span> <span class="at">-G</span> dialout <span class="va">$USER</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Log out and back in for group change</span></span></code></pre></div>
+<hr />
+<h2 id="command-line-options">Command Line Options</h2>
+<h3 id="main-script-snifferpy">Main Script (sniffer.py)</h3>
+<pre><code>usage: sniffer.py [options]
+
+PowerBox Diagnostic Sniffer - EVIC ↔ Power Board Communication Monitor
+
+options:
+  -h, --help            Show help message and exit
+  
+Serial Ports:
+  --pb-port, -p PORT    Serial port for Power Board TX line (PB → EVIC)
+  --evic-port, -e PORT  Serial port for EVIC TX line (EVIC → PB)
+
+Simulation:
+  --simulate, -s        Run in simulation mode with fake data
+  --scenario, -c NAME   Use specific simulation scenario
+  --list-scenarios      List available scenarios and exit
+
+Output:
+  --verbosity, -v {0,1,2,3}
+                        Verbosity level:
+                        0 = quiet (faults only)
+                        1 = normal (changes + faults)
+                        2 = verbose (all messages)
+                        3 = debug (raw hex)
+  --log-path, -l PATH   Base path for log files (default: auto-generated)
+
+Dashboard:
+  --websocket, -w       Enable WebSocket server for real-time HTML dashboard
+  --ws-port PORT        WebSocket server port (default: 8765)</code></pre>
+<h3 id="examples">Examples</h3>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulation with verbose output</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sniffer.py <span class="at">--simulate</span> <span class="at">-v</span> 2</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulation with specific scenario</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sniffer.py <span class="at">--simulate</span> <span class="at">--scenario</span> ground_fault</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulation with dashboard</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sniffer.py <span class="at">--simulate</span> <span class="at">--scenario</span> normal <span class="at">--websocket</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Hardware with dashboard</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sniffer.py <span class="at">-p</span> /dev/ttyUSB0 <span class="at">-e</span> /dev/ttyUSB1 <span class="at">--websocket</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="co"># List scenarios</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sniffer.py <span class="at">--list-scenarios</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Custom log path</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sniffer.py <span class="at">--simulate</span> <span class="at">-l</span> /home/user/logs/powerbox</span></code></pre></div>
+<h3 id="shell-script-powerbox_sniffersh">Shell Script
+(powerbox_sniffer.sh)</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./powerbox_sniffer.sh</span> <span class="op">&lt;</span>command<span class="op">&gt;</span> <span class="pp">[</span><span class="ss">options</span><span class="pp">]</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Commands:</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">install</span>     Install dependencies and setup permissions</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="ex">run</span>         Run the sniffer <span class="er">(</span><span class="ex">passes</span> all options to sniffer.py<span class="kw">)</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">help</span>        Show help message</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="ex">Examples:</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="ex">./powerbox_sniffer.sh</span> install</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="ex">./powerbox_sniffer.sh</span> run <span class="at">--simulate</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="ex">./powerbox_sniffer.sh</span> run <span class="at">--simulate</span> <span class="at">--scenario</span> power_failure <span class="at">--websocket</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="ex">./powerbox_sniffer.sh</span> run <span class="at">-p</span> /dev/ttyUSB0 <span class="at">-e</span> /dev/ttyUSB1 <span class="at">-w</span></span></code></pre></div>
+<hr />
+<h2 id="real-time-html-dashboard-v313">Real-Time HTML Dashboard
+v10.1</h2>
+<p>The sniffer includes a comprehensive WebSocket-based real-time
+dashboard with <strong>10 view modes</strong>, <strong>ALL data fields
+monitored</strong>, and a clean <strong>two-row header with grouped
+tabs</strong>.</p>
+<h3 id="new-in-v313">New in v3.13</h3>
+<ul>
+<li><strong>🏷 Analyzer State Names</strong>: FSM, socket lock,
+proximity, and fault strips show firmware enum names (e.g.
+<code>CHARGING_MAIN</code>, <code>LOCKED</code>, <code>R220_32A</code>)
+on Y-axis ticks and tooltips instead of raw integers</li>
+<li><strong>📡 Mode &amp; Ports in Footer</strong>: Footer shows
+<code>Mode: HW</code> or <code>Mode: SIM (scenario)</code> and serial
+ports (<code>PB: /dev/ttyUSB0  EVIC: /dev/ttyUSB1</code> or
+<code>PB: SIM  EVIC: SIM</code>), sent via config in WS initial
+message</li>
+<li><strong>🔌 Footer WS Status Fix</strong>: Footer connection
+indicator now correctly updates (<code>WS: Connected</code> /
+<code>WS: Disconnected</code>) — was permanently stuck on "Offline"</li>
+<li><strong>⚙ Firmware Alignment Fixes</strong>: Meter type UNKNOWN
+mapping corrected (0→UNDEFINED_0, 7→UNKNOWN), ATM90E32AS v2 decoder now
+extracts temperature + EMM state registers, meter live data dispatch
+uses <code>meter_type</code> from METER_INFO instead of fragile size
+heuristic</li>
+</ul>
+<h3 id="new-in-v311">New in v3.11</h3>
+<ul>
+<li><strong>🔬 Analyzer tab</strong>: Synchronized strip charts for
+multi-field correlation</li>
+<li><strong>Live + Offline modes</strong>: Analyze live data or load CSV
+files</li>
+<li><strong>Markers &amp; Delta</strong>: Annotate and measure
+time/value differences</li>
+<li><strong>Trigger alerts</strong>: Auto-highlight when values cross
+limits</li>
+<li><strong>Event log</strong>: State changes, faults, triggers with
+click-to-jump</li>
+<li><strong>Export</strong>: PNG, CSV, clipboard report</li>
+<li><strong>📥 Chart CSV Export</strong>: Export
+voltage/current/power/temp data from main Charts view</li>
+<li><strong>🔔 Toast Notifications</strong>: Fault alerts, connection
+status, browser notifications</li>
+<li><strong>♿ Accessibility</strong>: Keyboard nav (1-5, A, H), ARIA
+landmarks, skip link, focus indicators</li>
+<li><strong>🏗 Architecture Split</strong>: Monolith → separate
+CSS/HTML/JS files (safe editing, proper linting)</li>
+<li><strong>🎨 Light Theme Polish</strong>: LEDs, fault bits, cards,
+debug panels properly themed</li>
+<li><strong>16 bug fixes</strong>: Critical FSM, decoder, threading,
+memory fixes</li>
+<li><strong>Thread-safe deque buffers</strong>: O(1) append/evict,
+lock-protected reads</li>
+<li><strong>JSON.parse error boundary</strong>: Malformed WS messages no
+longer crash the feed</li>
+<li><strong>requestAnimationFrame</strong>: Chart redraws sync with
+browser paint cycle</li>
+<li><strong>Port reuse</strong>: Dashboard survives restart without port
+conflicts</li>
+<li><strong>Proper signal handling</strong>: Clean shutdown on
+Ctrl+C</li>
+</ul>
+<h3 id="launch-dashboard">Launch Dashboard</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Via launcher</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./launcher.sh</span> → 4<span class="er">)</span> <span class="ex">Launch</span> Dashboard Only</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Via command line</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> core/sniffer.py <span class="at">--simulate</span> <span class="at">--websocket</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Open: http://localhost:8766</span></span></code></pre></div>
+<h3 id="header-layout-new-in-v39">Header Layout (NEW in v3.9)</h3>
+<p>Two-row header with grouped tabs:</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│ [E2-CAD] ⚡ PowerBox Dashboard v10.1                          [▶][🗑][⚙]        │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ ┌MONITOR──────────────────┐ ┌DEBUG──────────────┐ ┌CONTROL───┐ ┌INFO┐   [+][-]│
+│ │Overview│Charts│3-Phase  │ │History│Diag│Fields│ │I/O │ Cam │ │Help│         │
+│ │Timeline│🔬 Analyzer     │ │Raw                │ │          │ │    │         │
+│ └────────────────────────┘ └───────────────────┘ └──────────┘ └────┘         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                              CONTENT                                            │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ ● LIVE │ Rate: 8.0 msg/s │ CRC: 4500 OK  0 Err │ Session: 00:15:32 │ Online    │
+└─────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="tab-groups">Tab Groups</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Tabs</th>
+<th>Color</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MONITOR</strong></td>
+<td>Overview, Charts, 3-Phase, Timeline, <strong>Analyzer</strong></td>
+<td>Blue</td>
+<td>Real-time data viewing &amp; correlation</td>
+</tr>
+<tr class="even">
+<td><strong>DEBUG</strong></td>
+<td>History, Diag, Fields, Raw</td>
+<td>Purple</td>
+<td>Troubleshooting &amp; analysis</td>
+</tr>
+<tr class="odd">
+<td><strong>CONTROL</strong></td>
+<td>I/O, Cam</td>
+<td>Orange</td>
+<td>Hardware interaction</td>
+</tr>
+<tr class="even">
+<td><strong>INFO</strong></td>
+<td>Help</td>
+<td>Gray</td>
+<td>Documentation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="header-controls">Header Controls</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>[▶/⏸]</strong></td>
+<td>Pause/Resume updates</td>
+</tr>
+<tr class="even">
+<td><strong>[🗑]</strong></td>
+<td>Clear ALL data (charts, history, debug, timeline)</td>
+</tr>
+<tr class="odd">
+<td><strong>[⚙]</strong></td>
+<td>Settings / Field selector</td>
+</tr>
+<tr class="even">
+<td><strong>[+][-][⟲]</strong></td>
+<td>Zoom in/out/reset charts</td>
+</tr>
+<tr class="odd">
+<td><strong>[⏱]</strong></td>
+<td>Update rate slider (100ms - 2000ms)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="status-footer">Status Footer</h3>
+<p>Always visible at bottom:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>● LIVE</strong></td>
+<td>Blinks green when data refreshes</td>
+</tr>
+<tr class="even">
+<td><strong>Rate</strong></td>
+<td>Message rate (msg/s)</td>
+</tr>
+<tr class="odd">
+<td><strong>CRC</strong></td>
+<td>OK count / Error count</td>
+</tr>
+<tr class="even">
+<td><strong>Session</strong></td>
+<td>Session duration (HH:MM:SS)</td>
+</tr>
+<tr class="odd">
+<td><strong>Online/Offline</strong></td>
+<td>Connection status</td>
+</tr>
+</tbody>
+</table>
+<h3 id="view-modes-10-total">View Modes (10 Total)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Description</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Overview</strong></td>
+<td>Gauges, sparklines, LED panel</td>
+<td>Quick status check</td>
+</tr>
+<tr class="even">
+<td><strong>Charts</strong></td>
+<td>Line charts with history (default)</td>
+<td>Trend analysis</td>
+</tr>
+<tr class="odd">
+<td><strong>3-Phase</strong></td>
+<td>Phase balance bars + radar chart</td>
+<td>Phase imbalance detection</td>
+</tr>
+<tr class="even">
+<td><strong>Timeline</strong></td>
+<td>FSM state timeline with zoom &amp; hover</td>
+<td>Session analysis</td>
+</tr>
+<tr class="odd">
+<td><strong>🔬 Analyzer</strong></td>
+<td><strong>Synchronized strip charts, multi-field
+correlation</strong></td>
+<td><strong>Cross-signal debugging</strong></td>
+</tr>
+<tr class="even">
+<td><strong>📜 History</strong></td>
+<td><strong>ALL field changes with visual bars</strong></td>
+<td><strong>Ultimate debugging</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>⚠ Diag</strong></td>
+<td>Fault LEDs, safety status, system gauges</td>
+<td>Troubleshooting faults</td>
+</tr>
+<tr class="even">
+<td><strong>🔧 Fields</strong></td>
+<td>ALL decoded fields from all 21 message types</td>
+<td>Protocol analysis</td>
+</tr>
+<tr class="odd">
+<td><strong>Raw</strong></td>
+<td>Raw hex log with filters, export</td>
+<td>Deep debugging</td>
+</tr>
+<tr class="even">
+<td><strong>🎛️ I/O</strong></td>
+<td>Arduino relay control, pulse generator</td>
+<td>Hardware testing</td>
+</tr>
+<tr class="odd">
+<td><strong>📷 Cam</strong></td>
+<td>Picture-in-Picture camera toggle</td>
+<td>Visual monitoring</td>
+</tr>
+<tr class="even">
+<td><strong>❓ Help</strong></td>
+<td>Documentation &amp; protocol reference</td>
+<td>Learning</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-analyzer-tab---multi-field-correlation">🔬 Analyzer Tab -
+Multi-Field Correlation</h3>
+<p>The Analyzer is a synchronized strip chart viewer for correlating
+multiple fields in real-time or offline. It works like a logic analyzer
+/ oscilloscope for protocol data.</p>
+<h4 id="layout">Layout</h4>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│  Fields          │  ⏸  │ 🔍+ 🔍− ⟲  │ 📌 📏 📊 ⚡ │ 📋 │ 📸 💾 📋 │ 🌙 ⛶  │
+│ ──────────────── │─────────────────────────────────────────────────────────────│
+│ ● LIVE           │  Voltage L1/L2/L3 (V)           min:229.1 avg:230.2 max:231 │
+│                  │  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌  │
+│ ⚡ Electrical    │ ─────────────────────────────────────────────────────────── │
+│  ☑ Voltage L1   │  Current L1/L2/L3 (A)                                       │
+│  ☑ Voltage L2   │  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌  │
+│  ☑ Voltage L3   │ ─────────────────────────────────────────────────────────── │
+│  ☑ Current L1   │  FSM State                                                  │
+│  ☐ Active Power │  ▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊  │
+│  ...             │ ─────────────────────────────────────────────────────────── │
+│ 🖥 System       │  Contactors L1N/L2L3                                        │
+│  ☑ Supercap     │  ▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊  │
+│  ☐ Temp 1       │───────────────────────────────────────────────────────────── │
+│ 🔲 Digital      │  06:22:31.778 — 06:23:45.012 (73.2s) | Scroll=zoom          │
+│ ──────────────── │─────────────────────────────────────────────────────────────│
+│ 📁 Load CSV     │                                                              │
+│ 📡 Go Live      │                                                              │
+└─────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h4 id="modes">Modes</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>● LIVE</strong></td>
+<td>Streams from WebSocket in real-time, auto-scrolls</td>
+</tr>
+<tr class="even">
+<td><strong>⏸ PAUSED</strong></td>
+<td>Freezes live view for inspection</td>
+</tr>
+<tr class="odd">
+<td><strong>📁 OFFLINE</strong></td>
+<td>Loads a saved CSV log file for post-session analysis</td>
+</tr>
+</tbody>
+</table>
+<h4 id="available-fields-19-total">Available Fields (19 Total)</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>⚡ Electrical</strong></td>
+<td>Voltage L1/L2/L3, Current L1/L2/L3, Active Power, Power Factor,
+Frequency</td>
+</tr>
+<tr class="even">
+<td><strong>🖥 System</strong></td>
+<td>Supercap Voltage, Temp 1, Temp 2, RCM</td>
+</tr>
+<tr class="odd">
+<td><strong>🔲 Digital</strong></td>
+<td>FSM State, Contactor L1N, Contactor L2L3, Fault Code, Socket Lock,
+Proximity</td>
+</tr>
+</tbody>
+</table>
+<p>Related fields automatically share the same strip (e.g., Voltage
+L1/L2/L3 on one chart).</p>
+<h4 id="presets">Presets</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Preset</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>⚡ Electrical</strong></td>
+<td>Voltage L1/L2/L3, Current L1/L2/L3, Active Power, Frequency</td>
+</tr>
+<tr class="even">
+<td><strong>🌡 Thermal</strong></td>
+<td>Temp 1, Temp 2, Supercap</td>
+</tr>
+<tr class="odd">
+<td><strong>🔲 Digital</strong></td>
+<td>FSM State, Contactor L1N, Contactor L2L3, Fault Code</td>
+</tr>
+<tr class="even">
+<td><strong>🔌 Charging</strong></td>
+<td>Voltage L1, Current L1, Active Power, FSM, Contactors, Supercap,
+Frequency</td>
+</tr>
+<tr class="odd">
+<td><strong>📋 Full</strong></td>
+<td>All 19 fields</td>
+</tr>
+<tr class="even">
+<td><strong>✕ Clear</strong></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<h4 id="zoom--navigation">Zoom &amp; Navigation</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Mouse</th>
+<th>Keyboard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Zoom in</strong></td>
+<td>Scroll up</td>
+<td><code>+</code> or <code>=</code></td>
+</tr>
+<tr class="even">
+<td><strong>Zoom out</strong></td>
+<td>Scroll down</td>
+<td><code>-</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Select range</strong></td>
+<td>Click + drag</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>Pan left</strong></td>
+<td>—</td>
+<td><code>←</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Pan right</strong></td>
+<td>—</td>
+<td><code>→</code></td>
+</tr>
+<tr class="even">
+<td><strong>Reset zoom</strong></td>
+<td>—</td>
+<td><code>Home</code></td>
+</tr>
+</tbody>
+</table>
+<p>All strips zoom and pan together (synchronized time axis).</p>
+<h4 id="analysis-tools">Analysis Tools</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Shortcut</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>📌 Marker</strong></td>
+<td><code>M</code></td>
+<td>Click anywhere to drop a named marker (vertical line across all
+strips)</td>
+</tr>
+<tr class="even">
+<td><strong>📏 Delta</strong></td>
+<td><code>D</code></td>
+<td>Click two points to see Δt and Δvalue for all visible fields</td>
+</tr>
+<tr class="odd">
+<td><strong>📊 Stats</strong></td>
+<td><code>S</code></td>
+<td>Show min/avg/max overlay on each strip for the visible time
+range</td>
+</tr>
+<tr class="even">
+<td><strong>⚡ Triggers</strong></td>
+<td><code>T</code></td>
+<td>Auto-highlight when values cross defined limits</td>
+</tr>
+</tbody>
+</table>
+<h4 id="trigger-limits">Trigger Limits</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Min</th>
+<th>Max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Voltage L1/L2/L3</td>
+<td>207V</td>
+<td>253V</td>
+</tr>
+<tr class="even">
+<td>Frequency</td>
+<td>49.5Hz</td>
+<td>50.5Hz</td>
+</tr>
+<tr class="odd">
+<td>Supercap</td>
+<td>22V</td>
+<td>30V</td>
+</tr>
+<tr class="even">
+<td>Temp 1/Temp 2</td>
+<td>−10°C</td>
+<td>70°C</td>
+</tr>
+</tbody>
+</table>
+<p>When enabled, trigger crossings appear as events in the Event Log and
+as dashed limit lines on strips.</p>
+<h4 id="event-log">Event Log</h4>
+<p>Toggle with <code>E</code> or the 📋 Events button. Shows:</p>
+<ul>
+<li><strong>State changes</strong>: FSM transitions</li>
+<li><strong>Faults</strong>: Fault code activations</li>
+<li><strong>Triggers</strong>: Limit crossings</li>
+<li><strong>Markers</strong>: User annotations</li>
+</ul>
+<p>Click any event to jump the view to that timestamp.</p>
+<h4 id="export">Export</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Button</th>
+<th>Shortcut</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>📸</strong></td>
+<td>—</td>
+<td>PNG image per strip</td>
+</tr>
+<tr class="even">
+<td><strong>💾</strong></td>
+<td>—</td>
+<td>CSV of the visible time range</td>
+</tr>
+<tr class="odd">
+<td><strong>📋</strong></td>
+<td>—</td>
+<td>Text report copied to clipboard (stats, markers, events)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="resizable-strips">Resizable Strips</h4>
+<ul>
+<li><strong>Drag handle</strong> between strips to resize height</li>
+<li><strong>Double-click</strong> strip header to collapse/expand</li>
+<li><strong>⛶ button</strong> on strip header for per-strip
+fullscreen</li>
+</ul>
+<h4 id="other-controls">Other Controls</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Shortcut</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Pause</strong></td>
+<td><code>Space</code></td>
+<td>Toggle live data pause</td>
+</tr>
+<tr class="even">
+<td><strong>Theme</strong></td>
+<td><code>L</code></td>
+<td>Toggle dark/light theme</td>
+</tr>
+<tr class="odd">
+<td><strong>Fullscreen</strong></td>
+<td><code>F</code></td>
+<td>Toggle analyzer fullscreen</td>
+</tr>
+<tr class="even">
+<td><strong>Preset 1-5</strong></td>
+<td><code>1</code>-<code>5</code></td>
+<td>Quick-switch presets</td>
+</tr>
+<tr class="odd">
+<td><strong>Escape</strong></td>
+<td><code>Esc</code></td>
+<td>Exit fullscreen/marker/delta mode</td>
+</tr>
+</tbody>
+</table>
+<h4 id="csv-offline-mode">CSV Offline Mode</h4>
+<ol type="1">
+<li>Click <strong>📁 Load CSV</strong> in the sidebar</li>
+<li>Select a <code>.csv</code> file saved by the sniffer</li>
+<li>Mode switches to <strong>📁 OFFLINE</strong> — full zoom/pan over
+entire session</li>
+<li>Click <strong>📡 Go Live</strong> to return to live WebSocket
+mode</li>
+</ol>
+<p>The CSV parser reads the standard sniffer CSV format (columns:
+<code>timestamp_iso</code>, <code>fsm_state</code>,
+<code>voltage_l1</code>, etc.).</p>
+<hr />
+<h3 id="history-tab---ultimate-debugging-tool">History Tab - Ultimate
+Debugging Tool</h3>
+<p>The most powerful debugging feature - tracks ALL 80+ field changes
+with visual timeline.</p>
+<h4 id="view-modes">View Modes</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Unified</strong></td>
+<td>All changes in chronological order (newest first), correlated events
+grouped</td>
+</tr>
+<tr class="even">
+<td><strong>Grouped</strong></td>
+<td>Changes organized by category (FSM, Contactors, Faults, etc.)</td>
+</tr>
+<tr class="odd">
+<td><strong>Correlation</strong></td>
+<td>Only moments where multiple fields changed together</td>
+</tr>
+<tr class="even">
+<td><strong>Faults Only</strong></td>
+<td>Focus on fault events with before/after context</td>
+</tr>
+</tbody>
+</table>
+<h4 id="features-1">Features</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>80+ fields tracked</strong></td>
+<td>Every STATUS, COMMAND, METER, TEMP field</td>
+</tr>
+<tr class="even">
+<td><strong>Visual duration bars</strong></td>
+<td>See how long each state lasted</td>
+</tr>
+<tr class="odd">
+<td><strong>Newest first</strong></td>
+<td>Latest events always at top</td>
+</tr>
+<tr class="even">
+<td><strong>Correlation view</strong></td>
+<td>See what changed together (cause → effect)</td>
+</tr>
+<tr class="odd">
+<td><strong>Fault analysis</strong></td>
+<td>Before/after context for fault events</td>
+</tr>
+<tr class="even">
+<td><strong>Playback controls</strong></td>
+<td>Step through events, play/pause, speed control</td>
+</tr>
+<tr class="odd">
+<td><strong>Time filters</strong></td>
+<td>Last 1m, 5m, 15m, or all</td>
+</tr>
+<tr class="even">
+<td><strong>Search</strong></td>
+<td>Find specific fields or values</td>
+</tr>
+<tr class="odd">
+<td><strong>Markers</strong></td>
+<td>Add user annotations at any point</td>
+</tr>
+<tr class="even">
+<td><strong>Export</strong></td>
+<td>JSON/CSV export for analysis</td>
+</tr>
+<tr class="odd">
+<td><strong>Mini timeline</strong></td>
+<td>Quick overview of FSM, contactors, faults</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tracked-fields-80">Tracked Fields (80+)</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FSM &amp; State</td>
+<td>fsm_state, ready</td>
+</tr>
+<tr class="even">
+<td>Contactors</td>
+<td>l1_n, l2_l3, ds, hold, chp_out, weld_out, rcm_test</td>
+</tr>
+<tr class="odd">
+<td>Socket</td>
+<td>lock_state, lock_command, sense_enable</td>
+</tr>
+<tr class="even">
+<td>Faults</td>
+<td>fault_code, severity, bits, relay_weld</td>
+</tr>
+<tr class="odd">
+<td>IMD/RCM</td>
+<td>imd_state, test_state, rcm_value</td>
+</tr>
+<tr class="even">
+<td>Limits</td>
+<td>hard, soft, aux, proximity</td>
+</tr>
+<tr class="odd">
+<td>Inputs</td>
+<td>fault_reset, main_enable, aux_enable, user_button</td>
+</tr>
+<tr class="even">
+<td>Phase</td>
+<td>phase_map, 3_phase_mode</td>
+</tr>
+<tr class="odd">
+<td>Signals</td>
+<td>in_chp, day_night, fuse_sense, plug_sense</td>
+</tr>
+<tr class="even">
+<td>Commands</td>
+<td>cont_en, socket, max_current, phase_map</td>
+</tr>
+<tr class="odd">
+<td>Meter</td>
+<td>voltage, current, power, frequency, PF</td>
+</tr>
+<tr class="even">
+<td>Temperature</td>
+<td>temp1, temp2</td>
+</tr>
+</tbody>
+</table>
+<h4 id="thresholds-for-high-frequency-fields">Thresholds (for
+high-frequency fields)</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Voltage</td>
+<td>±5V</td>
+</tr>
+<tr class="even">
+<td>Current</td>
+<td>±0.5A</td>
+</tr>
+<tr class="odd">
+<td>Power</td>
+<td>±100W</td>
+</tr>
+<tr class="even">
+<td>Frequency</td>
+<td>±0.2Hz</td>
+</tr>
+<tr class="odd">
+<td>Temperature</td>
+<td>±1°C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="timeline-features">Timeline Features</h3>
+<p>The Timeline view includes:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>State Labels</strong></td>
+<td>FSM state name shown inside each segment</td>
+</tr>
+<tr class="even">
+<td><strong>14 Distinct Colors</strong></td>
+<td>Each FSM state has unique color</td>
+</tr>
+<tr class="odd">
+<td><strong>Zoom Controls</strong></td>
+<td>🔍+ Zoom In, 🔍− Zoom Out, ⟲ Fit</td>
+</tr>
+<tr class="even">
+<td><strong>Horizontal Scroll</strong></td>
+<td>Scroll through zoomed timeline</td>
+</tr>
+<tr class="odd">
+<td><strong>Hover Popup</strong></td>
+<td>Shows state name + duration on hover</td>
+</tr>
+<tr class="even">
+<td><strong>Legend</strong></td>
+<td>Color key for all FSM states + contactors</td>
+</tr>
+</tbody>
+</table>
+<h3 id="debug-tabs-new-in-v35">Debug Tabs (NEW in v3.5)</h3>
+<p>Two new tabs for complete protocol visibility:</p>
+<h4 id="-debug-live">🔧 Debug Live</h4>
+<p>All decoded fields from <strong>21 message types</strong>:</p>
+<ul>
+<li>FSM STATE: Current state, inputs, outputs, signals, history</li>
+<li>FAULTS &amp; ERRORS: Fault code, bits, IMD, RCM, weld, CRC</li>
+<li>METER VALUES: V, I, P, Q, S, PF, Energy, Frequency, Temperature</li>
+<li>TX→ COMMAND: All command fields</li>
+<li>RX← STATUS: All 45 status fields</li>
+<li>RX← TEMPERATURE, VERSION, METER_INFO, METER_COEFS, DEBUG</li>
+<li>RX← RT_CONFIG, NVM_INFO, PEN_INFO, TIC_DATA</li>
+<li>CALIBRATION (5 types), GRIDCODES (2 types)</li>
+<li>TX→ MB_WATCHDOG, SERVICE_COMMAND</li>
+</ul>
+<h4 id="-debug-raw">📜 Debug Raw</h4>
+<p>Raw hex message log with:</p>
+<ul>
+<li>Direction filters (TX→ / RX←)</li>
+<li>Message type filters</li>
+<li>CRC status highlighting</li>
+<li>Copy All / Export JSON / Export CSV</li>
+</ul>
+<h3 id="all-monitored-data">All Monitored Data</h3>
+<h4 id="electrical-from-meter_live_data">Electrical (from
+METER_LIVE_DATA)</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Voltage L1/L2/L3</td>
+<td>3-phase voltage</td>
+</tr>
+<tr class="even">
+<td>Current L1/L2/L3</td>
+<td>3-phase current</td>
+</tr>
+<tr class="odd">
+<td>Active Power (P)</td>
+<td>Real power (W) - total and per phase</td>
+</tr>
+<tr class="even">
+<td>Reactive Power (Q)</td>
+<td>Reactive power (VAR) - total and per phase</td>
+</tr>
+<tr class="odd">
+<td>Apparent Power (S)</td>
+<td>Apparent power (VA) - total and per phase</td>
+</tr>
+<tr class="even">
+<td>Power Factor</td>
+<td>Total and per phase</td>
+</tr>
+<tr class="odd">
+<td>Frequency</td>
+<td>Grid frequency (Hz)</td>
+</tr>
+<tr class="even">
+<td>Energy</td>
+<td>Forward/Reverse active &amp; reactive (Wh)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="status-from-status">Status (from STATUS)</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FSM State</td>
+<td>State machine state</td>
+</tr>
+<tr class="even">
+<td>Supercap Voltage</td>
+<td>Backup capacitor voltage</td>
+</tr>
+<tr class="odd">
+<td>Current Limits</td>
+<td>Hard, Soft, Aux limits</td>
+</tr>
+<tr class="even">
+<td>Contactors</td>
+<td>L1/N, L2/L3 state</td>
+</tr>
+<tr class="odd">
+<td>Socket Lock</td>
+<td>Lock state and sense</td>
+</tr>
+<tr class="even">
+<td>Fault Code</td>
+<td>Active fault code</td>
+</tr>
+<tr class="odd">
+<td>Fault Bits</td>
+<td>32-bit fault register</td>
+</tr>
+<tr class="even">
+<td>Proximity</td>
+<td>Cable current rating</td>
+</tr>
+<tr class="odd">
+<td>IMD State</td>
+<td>Insulation monitor</td>
+</tr>
+<tr class="even">
+<td>RCM Value</td>
+<td>Residual current (mA)</td>
+</tr>
+<tr class="odd">
+<td>Tick/Uptime</td>
+<td>System uptime</td>
+</tr>
+</tbody>
+</table>
+<h4 id="temperature-from-temperature">Temperature (from
+TEMPERATURE)</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temp 1</td>
+<td>Temperature sensor 1 (°C)</td>
+</tr>
+<tr class="even">
+<td>Temp 2</td>
+<td>Temperature sensor 2 (°C)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="device-from-version">Device (from VERSION)</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Firmware</td>
+<td>Git version hash</td>
+</tr>
+<tr class="even">
+<td>Serial Number</td>
+<td>Device serial</td>
+</tr>
+<tr class="odd">
+<td>Board Revision</td>
+<td>Hardware revision</td>
+</tr>
+</tbody>
+</table>
+<h3 id="visualization-types">Visualization Types</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Count</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gauges</td>
+<td>10</td>
+<td>Circular dials with color zones</td>
+</tr>
+<tr class="even">
+<td>Sparklines</td>
+<td>4</td>
+<td>Mini inline trend charts</td>
+</tr>
+<tr class="odd">
+<td>Status LEDs</td>
+<td>12</td>
+<td>Charging, Ready, Connected, Fault, etc.</td>
+</tr>
+<tr class="even">
+<td>Fault LEDs</td>
+<td>12</td>
+<td>Overcurrent, Overvoltage, Ground, etc.</td>
+</tr>
+<tr class="odd">
+<td>I/O LEDs</td>
+<td>12</td>
+<td>Relay, RCM Test, CHP, Inputs</td>
+</tr>
+<tr class="even">
+<td>Line Charts</td>
+<td>4</td>
+<td>Voltage, Current, Power, System</td>
+</tr>
+<tr class="odd">
+<td>Phase Bars</td>
+<td>9</td>
+<td>Voltage, Current, Power per phase</td>
+</tr>
+<tr class="even">
+<td>Radar Chart</td>
+<td>1</td>
+<td>3-phase voltage balance</td>
+</tr>
+<tr class="odd">
+<td>Fault Bits</td>
+<td>32</td>
+<td>Individual bit display</td>
+</tr>
+</tbody>
+</table>
+<h3 id="chart-features">Chart Features</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dark Theme</strong></td>
+<td>Professional dark styling</td>
+</tr>
+<tr class="even">
+<td><strong>Min/Max Labels</strong></td>
+<td>Shows ▲max and ▼min on charts</td>
+</tr>
+<tr class="odd">
+<td><strong>Scroll Zoom</strong></td>
+<td>Mouse wheel to zoom</td>
+</tr>
+<tr class="even">
+<td><strong>Mode Bar</strong></td>
+<td>Zoom, Pan, Reset buttons on hover</td>
+</tr>
+<tr class="odd">
+<td><strong>Fill Areas</strong></td>
+<td>Semi-transparent fill under lines</td>
+</tr>
+<tr class="even">
+<td><strong>Threshold Lines</strong></td>
+<td>Warning levels on Supercap chart</td>
+</tr>
+</tbody>
+</table>
+<h3 id="field-selector--button">Field Selector (⚙ Button)</h3>
+<p>Click <strong>⚙</strong> to open the field selector:</p>
+<pre><code>┌──────────────────────────────────────────────────────────────┐
+│ ⚙ Field Selection                                            │
+├──────────────────────────────────────────────────────────────┤
+│ Sidebar Fields                              [All] [None]     │
+│ ☑ Voltage ☑ Current ☑ Power ☑ Frequency ...                 │
+├──────────────────────────────────────────────────────────────┤
+│ Chart Data                                  [All] [None]     │
+│ ☑ Voltage ☑ Current ☑ Power ☑ Energy ...                    │
+├──────────────────────────────────────────────────────────────┤
+│ Diagnostics Fields                          [All] [None]     │
+│ ☑ Fault Register ☑ Safety ☑ Gauges ...                      │
+├──────────────────────────────────────────────────────────────┤
+│  [Clear All]      [Select All]      [Apply &amp; Close]          │
+└──────────────────────────────────────────────────────────────┘</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>[All]</strong></td>
+<td>Select all fields in section</td>
+</tr>
+<tr class="even">
+<td><strong>[None]</strong></td>
+<td>Clear all fields in section</td>
+</tr>
+<tr class="odd">
+<td><strong>[Clear All]</strong></td>
+<td>Clear ALL fields</td>
+</tr>
+<tr class="even">
+<td><strong>[Select All]</strong></td>
+<td>Select ALL fields</td>
+</tr>
+</tbody>
+</table>
+<h3 id="diagnostics-view-enhanced">Diagnostics View (Enhanced)</h3>
+<p>The Diagnostics view is designed for troubleshooting and
+includes:</p>
+<ol type="1">
+<li><p><strong>Fault Register</strong></p>
+<ul>
+<li>Hex display (0x00000000)</li>
+<li>32-bit visual display</li>
+<li>12 fault LEDs with names</li>
+</ul></li>
+<li><p><strong>Safety Status</strong></p>
+<ul>
+<li>IMD State</li>
+<li>RCM Value (mA)</li>
+<li>Proximity (cable rating)</li>
+<li>Socket Lock</li>
+<li>Relay Weld detection</li>
+<li>PE/Ground status</li>
+</ul></li>
+<li><p><strong>System Gauges</strong></p>
+<ul>
+<li>Supercap Voltage (with thresholds)</li>
+<li>Temperature 1</li>
+<li>Temperature 2</li>
+<li>Grid Frequency</li>
+</ul></li>
+<li><p><strong>Power Quality</strong></p>
+<ul>
+<li>Active Power (W)</li>
+<li>Reactive Power (VAR)</li>
+<li>Apparent Power (VA)</li>
+<li>Power Factor</li>
+<li>Frequency</li>
+</ul></li>
+<li><p><strong>Raw I/O Status</strong></p>
+<ul>
+<li>Output LEDs: Relays, RCM Test, CHP, Weld, DS</li>
+<li>Input LEDs: CHP, Day/Night, Fuse, Plug, Key, User</li>
+</ul></li>
+</ol>
+<h3 id="performance-tips">Performance Tips</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Tip</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Increase update interval</strong></td>
+<td>Slide to 1000-2000ms for better responsiveness</td>
+</tr>
+<tr class="even">
+<td><strong>Pause when analyzing</strong></td>
+<td>Click ⏸ to freeze all updates</td>
+</tr>
+<tr class="odd">
+<td><strong>Use zoom buttons</strong></td>
+<td>[+][−][⟲] instead of mouse drag</td>
+</tr>
+<tr class="even">
+<td><strong>Clear old data</strong></td>
+<td>Click 🗑 to reset buffers if sluggish</td>
+</tr>
+<tr class="odd">
+<td><strong>Hide unused fields</strong></td>
+<td>Use ⚙ selector to reduce rendering</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ports">Ports</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Port</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8765</td>
+<td>WebSocket data stream</td>
+</tr>
+<tr class="even">
+<td>8766</td>
+<td>HTTP dashboard server</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="io-controller">I/O Controller</h2>
+<p>The I/O Controller tab provides Arduino Firmata-based hardware
+control directly from the dashboard.</p>
+<h3 id="requirements">Requirements</h3>
+<ul>
+<li><strong>Browser</strong>: Chrome 89+ or Edge 89+ (WebSerial API
+required)</li>
+<li><strong>Arduino</strong>: Mega (or Uno) with StandardFirmata
+firmware</li>
+<li><strong>Baud Rate</strong>: 57600 (Firmata default)</li>
+</ul>
+<h3 id="arduino-setup">Arduino Setup</h3>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Upload StandardFirmata</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Arduino</span> IDE → File → Examples → Firmata → StandardFirmata → Upload</span></code></pre></div>
+<h3 id="pin-mapping">Pin Mapping</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Pin</th>
+<th>Dashboard Label</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Relay 1</td>
+<td>D7</td>
+<td>K1</td>
+</tr>
+<tr class="even">
+<td>Relay 2</td>
+<td>D6</td>
+<td>K2</td>
+</tr>
+<tr class="odd">
+<td>Relay 3</td>
+<td>D5</td>
+<td>K3</td>
+</tr>
+<tr class="even">
+<td>Relay 4</td>
+<td>D4</td>
+<td>K4</td>
+</tr>
+<tr class="odd">
+<td>Input 1</td>
+<td>D8</td>
+<td>IN1</td>
+</tr>
+<tr class="even">
+<td>Input 2</td>
+<td>D9</td>
+<td>IN2</td>
+</tr>
+<tr class="odd">
+<td>Input 3</td>
+<td>D10</td>
+<td>IN3</td>
+</tr>
+<tr class="even">
+<td>Input 4</td>
+<td>D11</td>
+<td>IN4</td>
+</tr>
+<tr class="odd">
+<td>Analog 0</td>
+<td>A0</td>
+<td>A0</td>
+</tr>
+<tr class="even">
+<td>Analog 1</td>
+<td>A1</td>
+<td>A1</td>
+</tr>
+<tr class="odd">
+<td>Analog 2</td>
+<td>A2</td>
+<td>A2</td>
+</tr>
+<tr class="even">
+<td>Analog 3</td>
+<td>A3</td>
+<td>A3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="features-2">Features</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Relay Control</strong></td>
+<td>Toggle K1-K4, All ON/OFF buttons</td>
+</tr>
+<tr class="even">
+<td><strong>Logic Inversion</strong></td>
+<td>Toggle for Active LOW/HIGH relay modules</td>
+</tr>
+<tr class="odd">
+<td><strong>Digital Inputs</strong></td>
+<td>Real-time LED indicators for IN1-IN4</td>
+</tr>
+<tr class="even">
+<td><strong>Analog Inputs</strong></td>
+<td>Voltage display with progress bars (0-5V)</td>
+</tr>
+<tr class="odd">
+<td><strong>Pulse Generator</strong></td>
+<td>Single, Repeat, Toggle modes with timing control</td>
+</tr>
+<tr class="even">
+<td><strong>Sequence Builder</strong></td>
+<td>Chain relay actions with delays</td>
+</tr>
+<tr class="odd">
+<td><strong>Quick Macros</strong></td>
+<td>Pre-built test sequences</td>
+</tr>
+</tbody>
+</table>
+<h3 id="relay-logic-inversion">Relay Logic Inversion</h3>
+<p>Most relay modules are <strong>Active LOW</strong> (LOW signal =
+relay ON). The dashboard includes an inversion toggle:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>ON Action</th>
+<th>OFF Action</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>☑️ Invert (default)</td>
+<td>Send LOW</td>
+<td>Send HIGH</td>
+<td>Most relay modules</td>
+</tr>
+<tr class="even">
+<td>☐ Normal</td>
+<td>Send HIGH</td>
+<td>Send LOW</td>
+<td>Active HIGH modules</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pulse-generator-modes">Pulse Generator Modes</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Single</strong></td>
+<td>One ON→OFF pulse</td>
+</tr>
+<tr class="even">
+<td><strong>Repeat</strong></td>
+<td>Multiple pulses (1-1000 or ∞)</td>
+</tr>
+<tr class="odd">
+<td><strong>Toggle</strong></td>
+<td>Flip current relay state</td>
+</tr>
+</tbody>
+</table>
+<h3 id="quick-macros">Quick Macros</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Macro</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>🔌 Contactor Test</td>
+<td>K1 ON → 500ms → K2 ON → 1s → All OFF</td>
+</tr>
+<tr class="even">
+<td>🔒 Lock Cycle</td>
+<td>K3 ON → 2s → K3 OFF</td>
+</tr>
+<tr class="odd">
+<td>💡 Blink All</td>
+<td>Flash all relays 5×</td>
+</tr>
+<tr class="even">
+<td>🌊 Cascade</td>
+<td>K1→K2→K3→K4 wave</td>
+</tr>
+</tbody>
+</table>
+<h3 id="connecting">Connecting</h3>
+<ol type="1">
+<li>Click <strong>🎛️ I/O Control</strong> tab</li>
+<li>Click <strong>🔌 Connect</strong> button</li>
+<li>Select Arduino port from browser dialog</li>
+<li>Status shows <strong>● Connected</strong></li>
+</ol>
+<hr />
+<h2 id="pip-camera">PiP Camera</h2>
+<p>Picture-in-Picture floating camera widget for charging
+surveillance.</p>
+<h3 id="features-3">Features</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Draggable</strong></td>
+<td>Move anywhere on screen</td>
+</tr>
+<tr class="even">
+<td><strong>Resizable</strong></td>
+<td>200×180 to 800×600 pixels</td>
+</tr>
+<tr class="odd">
+<td><strong>Camera Selection</strong></td>
+<td>Choose from multiple USB cameras</td>
+</tr>
+<tr class="even">
+<td><strong>Snapshot</strong></td>
+<td>Save PNG image</td>
+</tr>
+<tr class="odd">
+<td><strong>Recording</strong></td>
+<td>Record WebM video</td>
+</tr>
+<tr class="even">
+<td><strong>Flip</strong></td>
+<td>Horizontal/vertical mirror</td>
+</tr>
+<tr class="odd">
+<td><strong>Minimize</strong></td>
+<td>Collapse to floating icon</td>
+</tr>
+<tr class="even">
+<td><strong>Fullscreen</strong></td>
+<td>Expand to full screen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="controls">Controls</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>📷</td>
+<td>Toggle camera panel</td>
+</tr>
+<tr class="even">
+<td>[─]</td>
+<td>Minimize to icon</td>
+</tr>
+<tr class="odd">
+<td>[□]</td>
+<td>Fullscreen</td>
+</tr>
+<tr class="even">
+<td>[✕]</td>
+<td>Close</td>
+</tr>
+<tr class="odd">
+<td>[📸]</td>
+<td>Take snapshot</td>
+</tr>
+<tr class="even">
+<td>[⏺]</td>
+<td>Start/stop recording</td>
+</tr>
+<tr class="odd">
+<td>[↔︎]</td>
+<td>Flip horizontal</td>
+</tr>
+<tr class="even">
+<td>[↕]</td>
+<td>Flip vertical</td>
+</tr>
+</tbody>
+</table>
+<h3 id="usage">Usage</h3>
+<ol type="1">
+<li>Click <strong>📷</strong> button in dashboard header</li>
+<li>Allow camera permission when prompted</li>
+<li>Select camera from dropdown (if multiple)</li>
+<li>Drag title bar to reposition</li>
+<li>Drag corners/edges to resize</li>
+</ol>
+<hr />
+<h2 id="simulation-mode">Simulation Mode</h2>
+<p>Simulation mode generates realistic PowerBox traffic for testing
+without hardware.</p>
+<h3 id="basic-simulation">Basic Simulation</h3>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Random simulation (no scenario)</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./powerbox_sniffer.sh</span> run <span class="at">--simulate</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># With specific scenario</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./powerbox_sniffer.sh</span> run <span class="at">--simulate</span> <span class="at">--scenario</span> normal</span></code></pre></div>
+<h3 id="simulation-vs-scenario">Simulation vs Scenario</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Command</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Random</td>
+<td><code>--simulate</code></td>
+<td>Random state changes, occasional faults</td>
+</tr>
+<tr class="even">
+<td>Scenario</td>
+<td><code>--simulate --scenario &lt;name&gt;</code></td>
+<td>Pre-defined sequence of events</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="scenarios">Scenarios</h2>
+<p>Pre-defined test scenarios for different diagnostic situations.</p>
+<h3 id="list-available-scenarios">List Available Scenarios</h3>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sniffer.py <span class="at">--list-scenarios</span></span></code></pre></div>
+<h3 id="available-scenarios-10-total">Available Scenarios (10
+Total)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Description</th>
+<th>Duration</th>
+<th>Loop</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>normal</code></td>
+<td>Complete charge cycle: idle → ready → charging → complete</td>
+<td>43s</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><code>power_failure</code></td>
+<td>AC mains loss during active charging</td>
+<td>16s</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><code>ground_fault</code></td>
+<td>RCD trip - earth leakage detected</td>
+<td>20s</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><code>overcurrent</code></td>
+<td>Current exceeds limit - protection activates</td>
+<td>15s</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><code>overvoltage</code></td>
+<td>Grid voltage exceeds safe limits (&gt;253V)</td>
+<td>14s</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><code>undervoltage</code></td>
+<td>Grid voltage drops below safe limits (&lt;207V)</td>
+<td>14s</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><code>contactor_weld</code></td>
+<td>Welded contactor detected during safety check</td>
+<td>18s</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><code>temperature</code></td>
+<td>Temperature rise during extended high-power charging</td>
+<td>31s</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><code>mc2_comm</code></td>
+<td>MC2 safety controller communication failure</td>
+<td>20s</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><code>phase_imbalance</code></td>
+<td>3-phase voltage/current imbalance (phase loss)</td>
+<td>16s</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="running-scenarios">Running Scenarios</h3>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Normal charging session</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./powerbox_sniffer.sh</span> run <span class="at">--simulate</span> <span class="at">--scenario</span> normal <span class="at">--websocket</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Power failure test</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./powerbox_sniffer.sh</span> run <span class="at">--simulate</span> <span class="at">--scenario</span> power_failure <span class="at">-v</span> 2</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Ground fault with dashboard</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="ex">./powerbox_sniffer.sh</span> run <span class="at">--simulate</span> <span class="at">--scenario</span> ground_fault <span class="at">--websocket</span></span></code></pre></div>
+<h3 id="creating-custom-scenarios">Creating Custom Scenarios</h3>
+<p>Edit <code>scenarios.py</code> and add a new function:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scenario_my_custom() <span class="op">-&gt;</span> Scenario:</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Scenario(</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        name<span class="op">=</span><span class="st">&quot;My Custom Test&quot;</span>,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>        description<span class="op">=</span><span class="st">&quot;Description of the test&quot;</span>,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>        loop<span class="op">=</span><span class="va">True</span>,  <span class="co"># Loop forever or run once</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        steps<span class="op">=</span>[</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>            ScenarioStep(</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>                duration_ms<span class="op">=</span><span class="dv">5000</span>,          <span class="co"># Step duration in milliseconds</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>                fsm_state<span class="op">=</span>FSMState.CHARGING.value,  <span class="co"># 5 = CHARGING</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>                fault_code<span class="op">=</span><span class="dv">0</span>,              <span class="co"># 0 = no fault</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>                voltage_l1<span class="op">=</span><span class="fl">230.0</span>,          <span class="co"># Grid voltage (V)</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>                current<span class="op">=</span><span class="fl">32.0</span>,              <span class="co"># Charging current (A)</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>                supercap_voltage<span class="op">=</span><span class="fl">24.5</span>,     <span class="co"># Supercap voltage (V)</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>                temp1<span class="op">=</span><span class="fl">45.0</span>,                <span class="co"># Temperature sensor 1 (°C)</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>                temp2<span class="op">=</span><span class="fl">40.0</span>,                <span class="co"># Temperature sensor 2 (°C)</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>                contactors_l1n<span class="op">=</span><span class="va">True</span>,       <span class="co"># L1/N contactor state</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>                contactors_l2l3<span class="op">=</span><span class="va">False</span>,     <span class="co"># L2/L3 contactor state</span></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>                description<span class="op">=</span><span class="st">&quot;Charging at 32A&quot;</span></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>            ),</span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Add more steps...</span></span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>        ]</span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Register the scenario</span></span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a>SCENARIOS[<span class="st">&quot;my_custom&quot;</span>] <span class="op">=</span> scenario_my_custom</span></code></pre></div>
+<h3 id="fsm-states-for-scenarios">FSM States (for scenarios)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>INIT</td>
+<td>System initialization</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>IDLE</td>
+<td>Waiting for vehicle</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>CONNECTED</td>
+<td>Vehicle connected, not ready</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>READY</td>
+<td>Ready to charge</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>PREPARING</td>
+<td>Pre-charge checks</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>CHARGING</td>
+<td>Active charging</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>FINISHING</td>
+<td>Session ending</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>FAULT</td>
+<td>Fault condition</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>MAINTENANCE</td>
+<td>Maintenance mode</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>DISABLED</td>
+<td>Charger disabled</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="how-the-simulator-works">How the Simulator Works</h2>
+<p>The simulator generates realistic fake PowerBox traffic for testing
+without hardware.</p>
+<h3 id="data-flow">Data Flow</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                    _run_simulation()                         │
+│                                                              │
+│  ┌─────────────┐   ┌──────────┐   ┌───────────┐   ┌───────┐│
+│  │ Get Step    │ → │ Generate │ → │   SLIP    │ → │Process││
+│  │ Values      │   │ Messages │   │  Encode   │   │ Data  ││
+│  └─────────────┘   └──────────┘   └───────────┘   └───────┘│
+│         ↑                                              ↓    │
+│         │           Loop every 100ms                   │    │
+│         └──────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="message-generation">Message Generation</h3>
+<p><strong>1. STATUS Message</strong> (every cycle)</p>
+<ul>
+<li>Tick counter (uptime)</li>
+<li>FSM state from scenario or random</li>
+<li>Supercap voltage</li>
+<li>Fault code and fault bits</li>
+<li>Contactor states</li>
+</ul>
+<p><strong>2. METER_LIVE_DATA Message</strong> (50% chance when
+charging, 20% otherwise)</p>
+<ul>
+<li>3-phase voltage (L1, L2, L3)</li>
+<li>3-phase current (L1, L2, L3)</li>
+<li>Active power (total and per-phase)</li>
+<li>Frequency (50Hz ± noise)</li>
+<li>Power factor</li>
+</ul>
+<p><strong>3. TEMPERATURE Message</strong> (10% chance)</p>
+<ul>
+<li>Temperature sensor 1</li>
+<li>Temperature sensor 2</li>
+</ul>
+<p><strong>4. COMMAND Message</strong> (30% chance)</p>
+<ul>
+<li>Contactor enable command</li>
+<li>Max current limit</li>
+</ul>
+<h3 id="scenario-execution">Scenario Execution</h3>
+<pre><code>Scenario
+   │
+   ├── Step 1 (duration: 5000ms)
+   │      ├── fsm_state = IDLE
+   │      ├── voltage = 230V
+   │      └── description = &quot;Waiting for vehicle&quot;
+   │
+   ├── Step 2 (duration: 3000ms)
+   │      ├── fsm_state = READY
+   │      └── description = &quot;Vehicle connected&quot;
+   │
+   ├── Step 3 (duration: 20000ms)
+   │      ├── fsm_state = CHARGING
+   │      ├── current = 32A
+   │      ├── contactors_l1n = True
+   │      └── description = &quot;Charging at 32A&quot;
+   │
+   └── (loop or end)</code></pre>
+<h3 id="timing">Timing</h3>
+<ul>
+<li>Main loop: 100ms interval</li>
+<li>STATUS: Every cycle</li>
+<li>METER: 50% when charging, 20% otherwise</li>
+<li>TEMPERATURE: 10% chance</li>
+<li>COMMAND: 30% chance</li>
+</ul>
+<hr />
+<h2 id="generated-files">Generated Files</h2>
+<p>The sniffer creates several output files during operation.</p>
+<h3 id="file-naming">File Naming</h3>
+<p>Files are auto-named with timestamp:</p>
+<pre><code>powerbox_diagnostic_YYYY-MM-DD_HH-MM-SS.&lt;ext&gt;</code></pre>
+<h3 id="output-files">Output Files</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Extension</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Log File</td>
+<td><code>.log</code></td>
+<td>Human-readable detailed log</td>
+</tr>
+<tr class="even">
+<td>CSV File</td>
+<td><code>.csv</code></td>
+<td>Machine-parseable data log</td>
+</tr>
+<tr class="odd">
+<td>HTML Report</td>
+<td><code>.html</code></td>
+<td>Interactive diagnostic report</td>
+</tr>
+</tbody>
+</table>
+<h3 id="log-file-log">Log File (.log)</h3>
+<p>Human-readable format with timestamps and formatted values:</p>
+<pre><code>================================================================================
+PowerBox Diagnostic Log
+Started: 2026-02-01 19:30:00
+================================================================================
+
+[19:30:00.123] PB→EVIC STATUS
+  FSM State:       CHARGING (5)
+  Supercap:        24.5V
+  Fault:           NO_FAULT (0)
+  Contactors:      L1/N=ON L2/L3=OFF
+
+[19:30:00.234] PB→EVIC METER_LIVE_DATA
+  Voltage L1:      230.5V
+  Voltage L2:      231.0V
+  Voltage L3:      229.8V
+  Current L1:      32.10A
+  Active Power:    7360W
+  Frequency:       50.02Hz
+  Power Factor:    0.980</code></pre>
+<h3 id="csv-file-csv">CSV File (.csv)</h3>
+<p>Machine-parseable comma-separated values with comprehensive
+fields:</p>
+<p><strong>CSV Columns:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Source</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>timestamp_iso</code></td>
+<td>All</td>
+<td>ISO timestamp</td>
+</tr>
+<tr class="even">
+<td><code>timestamp_ms</code></td>
+<td>All</td>
+<td>Unix timestamp (ms)</td>
+</tr>
+<tr class="odd">
+<td><code>direction</code></td>
+<td>All</td>
+<td>PB_TO_EVIC or EVIC_TO_PB</td>
+</tr>
+<tr class="even">
+<td><code>type</code></td>
+<td>All</td>
+<td>Message type name</td>
+</tr>
+<tr class="odd">
+<td><code>crc</code></td>
+<td>All</td>
+<td>CRC byte (hex)</td>
+</tr>
+<tr class="even">
+<td><code>crc_valid</code></td>
+<td>All</td>
+<td>1=valid, 0=error</td>
+</tr>
+<tr class="odd">
+<td><code>fsm_state</code></td>
+<td>STATUS</td>
+<td>FSM state name</td>
+</tr>
+<tr class="even">
+<td><code>fault_code</code></td>
+<td>STATUS</td>
+<td>Fault code number</td>
+</tr>
+<tr class="odd">
+<td><code>fault_name</code></td>
+<td>STATUS</td>
+<td>Fault code name</td>
+</tr>
+<tr class="even">
+<td><code>fault_bits</code></td>
+<td>STATUS</td>
+<td>32-bit fault bitmap (hex)</td>
+</tr>
+<tr class="odd">
+<td><code>proximity</code></td>
+<td>STATUS</td>
+<td>Proximity state name</td>
+</tr>
+<tr class="even">
+<td><code>imd_state</code></td>
+<td>STATUS</td>
+<td>IMD state name</td>
+</tr>
+<tr class="odd">
+<td><code>socket_lock</code></td>
+<td>STATUS</td>
+<td>Socket lock state name</td>
+</tr>
+<tr class="even">
+<td><code>supercap_v</code></td>
+<td>STATUS</td>
+<td>Supercap voltage (V)</td>
+</tr>
+<tr class="odd">
+<td><code>contactors_l1n</code></td>
+<td>STATUS</td>
+<td>L1/N contactor (1/0)</td>
+</tr>
+<tr class="even">
+<td><code>contactors_l2l3</code></td>
+<td>STATUS</td>
+<td>L2/L3 contactor (1/0)</td>
+</tr>
+<tr class="odd">
+<td><code>ready</code></td>
+<td>STATUS</td>
+<td>Ready flag (1/0)</td>
+</tr>
+<tr class="even">
+<td><code>rcm_value</code></td>
+<td>STATUS</td>
+<td>RCM value (mA)</td>
+</tr>
+<tr class="odd">
+<td><code>voltage_l1</code></td>
+<td>METER</td>
+<td>Voltage L1 (V)</td>
+</tr>
+<tr class="even">
+<td><code>voltage_l2</code></td>
+<td>METER</td>
+<td>Voltage L2 (V)</td>
+</tr>
+<tr class="odd">
+<td><code>voltage_l3</code></td>
+<td>METER</td>
+<td>Voltage L3 (V)</td>
+</tr>
+<tr class="even">
+<td><code>current_l1</code></td>
+<td>METER</td>
+<td>Current L1 (A)</td>
+</tr>
+<tr class="odd">
+<td><code>current_l2</code></td>
+<td>METER</td>
+<td>Current L2 (A)</td>
+</tr>
+<tr class="even">
+<td><code>current_l3</code></td>
+<td>METER</td>
+<td>Current L3 (A)</td>
+</tr>
+<tr class="odd">
+<td><code>power_w</code></td>
+<td>METER</td>
+<td>Total active power (W)</td>
+</tr>
+<tr class="even">
+<td><code>power_factor</code></td>
+<td>METER</td>
+<td>Total power factor</td>
+</tr>
+<tr class="odd">
+<td><code>frequency</code></td>
+<td>METER</td>
+<td>Frequency (Hz)</td>
+</tr>
+<tr class="even">
+<td><code>energy_fwd</code></td>
+<td>METER</td>
+<td>Forward energy (Wh)</td>
+</tr>
+<tr class="odd">
+<td><code>temp1</code></td>
+<td>TEMPERATURE</td>
+<td>Sensor 1 (°C)</td>
+</tr>
+<tr class="even">
+<td><code>temp2</code></td>
+<td>TEMPERATURE</td>
+<td>Sensor 2 (°C)</td>
+</tr>
+<tr class="odd">
+<td><code>cont_command</code></td>
+<td>COMMAND</td>
+<td>Contactor command</td>
+</tr>
+<tr class="even">
+<td><code>socket_command</code></td>
+<td>COMMAND</td>
+<td>Socket lock command</td>
+</tr>
+<tr class="odd">
+<td><code>max_current</code></td>
+<td>COMMAND</td>
+<td>Max current limit (A)</td>
+</tr>
+<tr class="even">
+<td><code>raw_hex</code></td>
+<td>All</td>
+<td>Raw payload hex</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<pre class="csv"><code>timestamp_iso,timestamp_ms,direction,type,crc,crc_valid,fsm_state,fault_code,...
+2026-02-01T19:30:00.123,1706817000123,PB_TO_EVIC,STATUS,0x4E,1,CHARGING_MAIN,0,...
+2026-02-01T19:30:00.234,1706817000234,PB_TO_EVIC,METER_LIVE_DATA,0x1F,1,,,...</code></pre>
+<h3 id="html-report-html">HTML Report (.html)</h3>
+<p>Interactive report generated with <code>[R]</code> key, includes:</p>
+<ul>
+<li>Session summary and health score</li>
+<li>Interactive Plotly.js charts:
+<ul>
+<li>Voltage over time</li>
+<li>Current and power</li>
+<li>Frequency</li>
+<li>Temperature</li>
+<li>Supercap voltage</li>
+</ul></li>
+<li>Fault event timeline</li>
+<li>Message statistics</li>
+<li>Anomaly list</li>
+</ul>
+<hr />
+<h2 id="message-types-21-total">Message Types (21 Total)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Type</th>
+<th>Direction</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>VERSION</td>
+<td>PB→EVIC</td>
+<td>Firmware version, serial number</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>STATUS</td>
+<td>PB→EVIC</td>
+<td>FSM state, faults, contactors</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>METER_INFO</td>
+<td>PB→EVIC</td>
+<td>Meter configuration</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>METER_COEFS</td>
+<td>PB→EVIC</td>
+<td>Calibration coefficients</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>METER_LIVE_DATA</td>
+<td>PB→EVIC</td>
+<td>Real-time electrical measurements</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>TEMPERATURE</td>
+<td>PB→EVIC</td>
+<td>NTC temperature sensors</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>DEBUG</td>
+<td>PB→EVIC</td>
+<td>Debug messages</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>COMMAND</td>
+<td>EVIC→PB</td>
+<td>Control commands</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>RT_CONFIG</td>
+<td>EVIC→PB</td>
+<td>Runtime configuration</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>NVM_INFO</td>
+<td>Both</td>
+<td>Non-volatile memory info</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>PEN_INFO</td>
+<td>PB→EVIC</td>
+<td>Protective Earth Neutral info</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>TIC_DATA</td>
+<td>PB→EVIC</td>
+<td>French Linky meter data</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>BROADCAST_CMD</td>
+<td>EVIC→PB</td>
+<td>Broadcast commands</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>BROADCAST_RESP</td>
+<td>PB→EVIC</td>
+<td>Broadcast responses</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>PLC_STATE</td>
+<td>PB→EVIC</td>
+<td>PLC network state</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>PLC_DEBUG</td>
+<td>PB→EVIC</td>
+<td>PLC debug data</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td>SLAC_STATE</td>
+<td>PB→EVIC</td>
+<td>SLAC protocol state</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td>SLAC_DEBUG</td>
+<td>PB→EVIC</td>
+<td>SLAC debug data</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td>MB_WATCHDOG</td>
+<td>EVIC→PB</td>
+<td>Modbus watchdog</td>
+</tr>
+<tr class="even">
+<td>19</td>
+<td>SERVICE_CMD</td>
+<td>EVIC→PB</td>
+<td>Service commands</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>CALIB_CMD</td>
+<td>EVIC→PB</td>
+<td>Calibration commands</td>
+</tr>
+<tr class="even">
+<td>21</td>
+<td>CALIB_NEW_COEFS</td>
+<td>EVIC→PB</td>
+<td>New calibration coefficients</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="keyboard-shortcuts">Keyboard Shortcuts</h2>
+<h3 id="dashboard-global">Dashboard (global)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>1</code></td>
+<td>Switch to Overview</td>
+</tr>
+<tr class="even">
+<td><code>2</code></td>
+<td>Switch to Charts</td>
+</tr>
+<tr class="odd">
+<td><code>3</code></td>
+<td>Switch to 3-Phase</td>
+</tr>
+<tr class="even">
+<td><code>4</code></td>
+<td>Switch to Timeline</td>
+</tr>
+<tr class="odd">
+<td><code>5</code></td>
+<td>Switch to Diagnostics</td>
+</tr>
+<tr class="even">
+<td><code>A</code></td>
+<td>Switch to Analyzer</td>
+</tr>
+<tr class="odd">
+<td><code>H</code></td>
+<td>Switch to Help</td>
+</tr>
+<tr class="even">
+<td><code>Tab</code></td>
+<td>Navigate focusable elements</td>
+</tr>
+</tbody>
+</table>
+<h3 id="console-during-sniffer-operation">Console (during sniffer
+operation)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Q</code></td>
+<td>Quit the sniffer</td>
+</tr>
+<tr class="even">
+<td><code>S</code></td>
+<td>Show statistics summary</td>
+</tr>
+<tr class="odd">
+<td><code>R</code></td>
+<td>Generate HTML report</td>
+</tr>
+<tr class="even">
+<td><code>V</code></td>
+<td>Toggle verbosity level</td>
+</tr>
+<tr class="odd">
+<td><code>C</code></td>
+<td>Clear screen</td>
+</tr>
+<tr class="even">
+<td><code>H</code></td>
+<td>Show help</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analyzer-tab-when-active">Analyzer Tab (when active)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Space</code></td>
+<td>Pause/Resume live feed</td>
+</tr>
+<tr class="even">
+<td><code>+</code> / <code>=</code></td>
+<td>Zoom in</td>
+</tr>
+<tr class="odd">
+<td><code>-</code></td>
+<td>Zoom out</td>
+</tr>
+<tr class="even">
+<td><code>←</code> / <code>→</code></td>
+<td>Pan left/right</td>
+</tr>
+<tr class="odd">
+<td><code>Home</code></td>
+<td>Reset zoom to full range</td>
+</tr>
+<tr class="even">
+<td><code>M</code></td>
+<td>Toggle marker mode</td>
+</tr>
+<tr class="odd">
+<td><code>D</code></td>
+<td>Toggle delta measurement mode</td>
+</tr>
+<tr class="even">
+<td><code>S</code></td>
+<td>Toggle statistics overlay</td>
+</tr>
+<tr class="odd">
+<td><code>T</code></td>
+<td>Toggle trigger highlights</td>
+</tr>
+<tr class="even">
+<td><code>E</code></td>
+<td>Toggle event log panel</td>
+</tr>
+<tr class="odd">
+<td><code>L</code></td>
+<td>Toggle light/dark theme</td>
+</tr>
+<tr class="even">
+<td><code>F</code></td>
+<td>Toggle fullscreen</td>
+</tr>
+<tr class="odd">
+<td><code>1</code>-<code>5</code></td>
+<td>Switch presets (Electrical, Thermal, Digital, Charging, Full)</td>
+</tr>
+<tr class="even">
+<td><code>Esc</code></td>
+<td>Exit fullscreen / cancel marker / cancel delta</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="bug-fixes-in-v311">Bug Fixes in v3.11</h2>
+<p>16 of 17 originally identified bugs corrected, plus 7 additional
+robustness and performance improvements.</p>
+<h3 id="critical-3">Critical (3)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Bug</th>
+<th>File</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>FSM State Enum Mismatch</strong></td>
+<td><code>tools/scenarios.py</code></td>
+<td>Rewrote <code>FSMState</code> enum to match
+<code>constants.py</code> exactly (58 references updated)</td>
+</tr>
+<tr class="even">
+<td><strong>Broken Import</strong></td>
+<td><code>core/sniffer.py:292</code></td>
+<td>Fixed <code>from slip_decoder</code> →
+<code>from core.slip_decoder</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Meter Message Size</strong></td>
+<td><code>core/message_decoder.py:1180</code></td>
+<td>Changed v2 format check from <code>&gt;= 88</code> to
+<code>&gt;= 86</code> bytes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="high-6">High (6)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Bug</th>
+<th>File</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Console Logger Names</strong></td>
+<td><code>ui/console_logger.py</code></td>
+<td>Fixed 4 mismatched message type strings</td>
+</tr>
+<tr class="even">
+<td><strong>FSM State Colors</strong></td>
+<td><code>ui/console_logger.py</code></td>
+<td>Updated color logic to use actual FSM_STATES names</td>
+</tr>
+<tr class="odd">
+<td><strong>STATUS Outputs Offset</strong></td>
+<td><code>core/sniffer.py:487</code></td>
+<td>Fixed byte offset <code>data[23]</code> → <code>data[24]</code> for
+outputs</td>
+</tr>
+<tr class="even">
+<td><strong>Thread Safety</strong></td>
+<td><code>core/sniffer.py:237</code></td>
+<td>Added <code>threading.Lock()</code> around
+<code>_process_data()</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Duplicate METER_TYPES</strong></td>
+<td><code>core/constants.py</code> +
+<code>message_decoder.py</code></td>
+<td>Consolidated to single source of truth</td>
+</tr>
+<tr class="even">
+<td><strong>WebSocket Dead Clients</strong></td>
+<td><code>ui/websocket_server.py</code></td>
+<td>Added cleanup of failed clients after broadcast</td>
+</tr>
+</tbody>
+</table>
+<h3 id="medium-4">Medium (4)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Bug</th>
+<th>File</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Proximity Value</strong></td>
+<td><code>core/sniffer.py:472</code></td>
+<td>Changed <code>0x03</code> (R680_20A) → <code>0x04</code>
+(R220_32A)</td>
+</tr>
+<tr class="even">
+<td><strong>NVM Decoder Check</strong></td>
+<td><code>core/message_decoder.py:1316</code></td>
+<td>Fixed inner length check from <code>&gt;= 2</code> to
+<code>&gt;= 31</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Unbounded Memory</strong></td>
+<td><code>core/statistics_engine.py</code></td>
+<td>Added <code>MAX_SAMPLES = 100,000</code> with auto-trim</td>
+</tr>
+<tr class="even">
+<td><strong>Stale main_loop Call</strong></td>
+<td><code>core/sniffer.py:443</code></td>
+<td>Removed spurious <code>_main_loop()</code> after simulation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="low-3">Low (3)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Bug</th>
+<th>File</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Decoder Docstrings</strong></td>
+<td><code>core/message_decoder.py</code></td>
+<td>Corrected 6 type number references</td>
+</tr>
+<tr class="even">
+<td><strong>ArduinoBridge Race</strong></td>
+<td><code>hardware/arduino_bridge.py</code></td>
+<td>Added <code>self.loop = None</code> guard in
+<code>_broadcast_state()</code></td>
+</tr>
+<tr class="odd">
+<td><strong>CSV Comma Escaping</strong></td>
+<td><code>ui/console_logger.py</code></td>
+<td>Added proper RFC 4180 quoting for fields with commas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="infrastructure-fixes">Infrastructure Fixes</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Fix</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Port reuse</strong></td>
+<td>HTTP server uses <code>allow_reuse_address = True</code>; WebSocket
+uses <code>reuse_address=True</code></td>
+</tr>
+<tr class="even">
+<td><strong>Port conflict recovery</strong></td>
+<td>HTTP server retries with <code>fuser -k</code> if port is
+occupied</td>
+</tr>
+<tr class="odd">
+<td><strong>Signal handling</strong></td>
+<td><code>SIGINT</code> and <code>SIGTERM</code> both call
+<code>sniffer.stop()</code> for clean shutdown</td>
+</tr>
+<tr class="even">
+<td><strong>Launcher path safety</strong></td>
+<td><code>launcher.sh</code> uses bash arrays instead of
+<code>eval</code> (handles spaces and parentheses in paths)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="robustness--performance-new">Robustness &amp; Performance
+(NEW)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Fix</th>
+<th>File(s)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Architecture split</strong></td>
+<td><code>ui/</code></td>
+<td>8,849-line monolith → separate CSS/HTML/JS files with thin
+assembler</td>
+</tr>
+<tr class="even">
+<td><strong>JSON.parse crash</strong></td>
+<td><code>dashboard.js</code></td>
+<td>WebSocket <code>onmessage</code> wrapped in try/catch — malformed
+frames logged, not fatal</td>
+</tr>
+<tr class="odd">
+<td><strong>Interval cleanup</strong></td>
+<td><code>dashboard.js</code></td>
+<td>All <code>setInterval</code> IDs stored; <code>init()</code> clears
+before re-creating (safe re-init)</td>
+</tr>
+<tr class="even">
+<td><strong>deque buffers</strong></td>
+<td><code>websocket_server.py</code></td>
+<td>13 history lists → <code>collections.deque(maxlen=N)</code> — O(1)
+evict, no <code>pop(0)</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Buffer lock</strong></td>
+<td><code>websocket_server.py</code></td>
+<td><code>threading.Lock</code> on <code>_update_buffers</code> writes;
+snapshot under lock for client reads</td>
+</tr>
+<tr class="even">
+<td><strong>requestAnimationFrame</strong></td>
+<td><code>dashboard.js</code></td>
+<td>Chart redraws sync with browser paint cycle instead of raw
+<code>setTimeout</code></td>
+</tr>
+<tr class="odd">
+<td><strong>View-gated DOM updates</strong></td>
+<td><code>dashboard.js</code></td>
+<td>Diagnostics <code>innerHTML</code> updates skipped when not on
+Diagnostics view (~300 DOM ops/sec saved)</td>
+</tr>
+<tr class="even">
+<td><strong>Console cleanup</strong></td>
+<td><code>dashboard.js</code></td>
+<td>10 <code>console.log</code> statements removed; only
+<code>console.error</code>/<code>console.warn</code> remain</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="fixes-in-v313">Fixes in v10.1</h2>
+<h3 id="firmware-alignment-3">Firmware Alignment (3)</h3>
+<p>Based on sniffer ↔︎ firmware alignment audit against
+<code>iotc-ac-l2-power-controller-Sb-g172be7d7</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Issue</th>
+<th>Severity</th>
+<th>File</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Meter type UNKNOWN mapping</strong></td>
+<td>Low</td>
+<td><code>core/constants.py</code></td>
+<td><code>METER_TYPES[0]</code> changed from <code>"UNKNOWN"</code> to
+<code>"UNDEFINED_0"</code>; added <code>7: "UNKNOWN"</code> to match
+firmware enum <code>HOST_IF__METER_TYPE_UNKNOWN = 7</code></td>
+</tr>
+<tr class="even">
+<td><strong>ATM90E32AS v2 missing fields</strong></td>
+<td>Low</td>
+<td><code>core/message_decoder.py</code></td>
+<td>Added <code>temperature</code>, <code>emm_state_0</code>,
+<code>emm_state_1</code> decode after frequency (offsets 86–91),
+matching <code>meter_m90e32as__live_values_v2_t</code></td>
+</tr>
+<tr class="odd">
+<td><strong>v2/v3 meter live data dispatch</strong></td>
+<td>Medium</td>
+<td><code>core/message_decoder.py</code></td>
+<td>Dispatch now uses <code>self.meter_type</code> from METER_INFO
+message instead of fragile payload size ranges (both v2 and v3 structs
+are 92 bytes). Size heuristic retained as fallback</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analyzer-enhancements-3">Analyzer Enhancements (3)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>File(s)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>State name Y-axis labels</strong></td>
+<td><code>ui/analyzer_module.py</code></td>
+<td>FSM (14 states), socket lock (7), proximity (8) strips show firmware
+enum names on Y-axis ticks. Fault code strip shows names only for values
+present in data. Left margin auto-widened for label fit</td>
+</tr>
+<tr class="even">
+<td><strong>State name tooltips</strong></td>
+<td><code>ui/analyzer_module.py</code></td>
+<td>Hover on state traces shows <code>CHARGING_MAIN (4)</code> instead
+of just <code>4</code>. Binary traces show
+<code>ON</code>/<code>OFF</code>. Applied to both live feed and CSV
+import paths</td>
+</tr>
+<tr class="odd">
+<td><strong>State name events</strong></td>
+<td><code>ui/analyzer_module.py</code></td>
+<td>Event log entries use <code>azStateName()</code> lookup for FSM and
+fault code, both live and CSV-imported</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dashboard--infrastructure-3">Dashboard / Infrastructure (3)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Fix</th>
+<th>File(s)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Mode &amp; ports in footer</strong></td>
+<td><code>core/sniffer.py</code>, <code>ui/websocket_server.py</code>,
+<code>ui/scripts/dashboard.js</code>,
+<code>ui/templates/body.html</code></td>
+<td>Sniffer config (mode, ports, scenario) passed to WS server and
+included in <code>initial</code> message. Footer shows
+<code>Mode: HW</code>/<code>SIM</code> and
+<code>PB:</code>/<code>EVIC:</code> port paths</td>
+</tr>
+<tr class="even">
+<td><strong>Footer WS status bug</strong></td>
+<td><code>ui/scripts/dashboard.js</code>,
+<code>ui/templates/body.html</code></td>
+<td><code>#footer-conn</code> was never updated after page load (always
+showed "Offline"). Now updates on
+<code>ws.onopen</code>/<code>ws.onclose</code>. Renamed to
+<code>WS: Connected</code>/<code>WS: Disconnected</code> to avoid
+confusion with analyzer's LIVE/OFFLINE badge</td>
+</tr>
+<tr class="odd">
+<td><strong>Initial message counter</strong></td>
+<td><code>ui/scripts/dashboard.js</code></td>
+<td><code>initial</code> config message no longer increments
+<code>msgCount</code>/<code>totalMsgs</code> (was inflating message
+rate)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="serial-port-permission-denied">Serial Port Permission
+Denied</h3>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> usermod <span class="at">-a</span> <span class="at">-G</span> dialout <span class="va">$USER</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Log out and back in</span></span></code></pre></div>
+<h3 id="websocket-connection-failed">WebSocket Connection Failed</h3>
+<ol type="1">
+<li>Check sniffer is running with <code>--websocket</code> flag</li>
+<li>Verify ports 8765/8766 are not in use</li>
+<li>Try different browser or disable ad-blockers</li>
+</ol>
+<h3 id="no-data-in-dashboard">No Data in Dashboard</h3>
+<ol type="1">
+<li>Check console output shows messages being processed</li>
+<li>Verify WebSocket connects (status badge turns green)</li>
+<li>Try refreshing the browser</li>
+</ol>
+<h3 id="import-errors">Import Errors</h3>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install pyserial websockets <span class="at">--break-system-packages</span></span></code></pre></div>
+<h3 id="dashboard-charts-not-updating">Dashboard Charts Not
+Updating</h3>
+<ol type="1">
+<li>Check browser console for JavaScript errors</li>
+<li>Ensure WebSocket is connected (green badge)</li>
+<li>Verify simulation is generating data</li>
+</ol>
+<hr />
+<h2 id="files-reference">Files Reference</h2>
+<h3 id="core-module-core">Core Module (<code>core/</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sniffer.py</code></td>
+<td>Main application entry point</td>
+</tr>
+<tr class="even">
+<td><code>message_decoder.py</code></td>
+<td>TLV message parser (all 21 types)</td>
+</tr>
+<tr class="odd">
+<td><code>slip_decoder.py</code></td>
+<td>SLIP protocol encoder/decoder &amp; CRC</td>
+</tr>
+<tr class="even">
+<td><code>constants.py</code></td>
+<td>Protocol constants and enums</td>
+</tr>
+<tr class="odd">
+<td><code>statistics_engine.py</code></td>
+<td>Statistics and anomaly detection</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ui-module-ui">UI Module (<code>ui/</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dashboard_html.py</code></td>
+<td>Assembler — reads component files, injects analyzer, returns
+complete HTML</td>
+</tr>
+<tr class="even">
+<td><code>styles/dashboard.css</code></td>
+<td>All dashboard CSS (themes, layouts, components, toast,
+accessibility)</td>
+</tr>
+<tr class="odd">
+<td><code>templates/shell.html</code></td>
+<td>HTML skeleton with <code>%%PLACEHOLDER%%</code> markers</td>
+</tr>
+<tr class="even">
+<td><code>templates/body.html</code></td>
+<td>Header, 10 views, PiP camera widget HTML</td>
+</tr>
+<tr class="odd">
+<td><code>scripts/dashboard.js</code></td>
+<td>All dashboard JavaScript (WS, charts, views, notifications,
+export)</td>
+</tr>
+<tr class="even">
+<td><code>analyzer_module.py</code></td>
+<td>Analyzer tab: strip charts, markers, delta, triggers, export</td>
+</tr>
+<tr class="odd">
+<td><code>console_logger.py</code></td>
+<td>Console output and file logging</td>
+</tr>
+<tr class="even">
+<td><code>websocket_server.py</code></td>
+<td>WebSocket server with thread-safe deque buffers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tools-module-tools">Tools Module (<code>tools/</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>log_analyzer.py</code></td>
+<td>Post-mortem log analysis tool</td>
+</tr>
+<tr class="even">
+<td><code>log_compare.py</code></td>
+<td>Log comparison tool</td>
+</tr>
+<tr class="odd">
+<td><code>report_generator.py</code></td>
+<td>HTML report generation</td>
+</tr>
+<tr class="even">
+<td><code>scenarios.py</code></td>
+<td>Simulation scenario definitions (10 built-in)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-module-hardware">Hardware Module
+(<code>hardware/</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>arduino_bridge.py</code></td>
+<td>Arduino Firmata bridge for I/O control</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scripts-root">Scripts (Root)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>launcher_server.py</code></td>
+<td>Web-based launcher (Flask)</td>
+</tr>
+<tr class="even">
+<td><code>launcher.sh</code></td>
+<td>Terminal menu launcher</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configuration--documentation">Configuration &amp;
+Documentation</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>requirements.txt</code></td>
+<td>Python dependencies</td>
+</tr>
+<tr class="even">
+<td><code>.gitignore</code></td>
+<td>Git ignore patterns</td>
+</tr>
+<tr class="odd">
+<td><code>README.md</code></td>
+<td>This file (Markdown)</td>
+</tr>
+<tr class="even">
+<td><code>README.html</code></td>
+<td>HTML version of documentation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="documentation-docs">Documentation (<code>docs/</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>IO_CONTROLLER.html</code></td>
+<td>I/O Controller guide</td>
+</tr>
+<tr class="even">
+<td><code>STATUS_LEDS.html</code></td>
+<td>Status LED reference</td>
+</tr>
+<tr class="odd">
+<td><code>RAW_IO.html</code></td>
+<td>Raw inputs/outputs reference</td>
+</tr>
+<tr class="even">
+<td><code>PROTOCOL_VERIFICATION.html</code></td>
+<td>EVIC vs PB protocol comparison</td>
+</tr>
+<tr class="odd">
+<td><code>ISLAND_FAULT.html</code></td>
+<td>Anti-islanding documentation</td>
+</tr>
+<tr class="even">
+<td><code>PWR_ACTIVE.html</code></td>
+<td>Power active signal documentation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="auto-generated-directories">Auto-Generated Directories</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Directory</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>logs/</code></td>
+<td>Log files (.log and .csv)</td>
+</tr>
+<tr class="even">
+<td><code>reports/</code></td>
+<td>Generated HTML reports</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="version-history">Version History</h2>
+<ul>
+<li><strong>v3.13</strong> - 🏷 Analyzer state names on Y-axis and
+tooltips (FSM, socket lock, proximity, fault code). Mode &amp; ports in
+footer (HW/SIM + serial ports). Footer WS status fix. Firmware alignment
+fixes (meter type UNKNOWN mapping, ATM90E32AS v2 missing fields, meter
+live data dispatch by type instead of size).</li>
+<li><strong>v3.11</strong> - 🔬 Analyzer tab (synchronized strip charts,
+field correlation, markers, delta measurement, trigger alerts, event
+log, CSV offline mode, PNG/CSV/report export, dark/light theme,
+fullscreen, keyboard shortcuts). Architecture split (monolith → separate
+CSS/HTML/JS files). Toast notifications with browser Notification API.
+Chart CSV export. Accessibility (keyboard nav, ARIA, skip link, focus
+indicators). Light theme polish. Thread-safe deque buffers. JSON.parse
+error boundary. requestAnimationFrame for charts. View-gated DOM
+updates. 16 bug fixes (FSM enum mismatch, broken import, thread safety,
+memory bounds, port reuse, signal handling, CSV escaping). Launcher path
+safety fix.</li>
+<li><strong>v3.9.0</strong> - Reorganized structure (core/, ui/, tools/,
+hardware/), grouped tabs, status footer, events newest-first, Clear All
+button, logs/ folder</li>
+<li><strong>v3.8.0</strong> - History tab with 80+ fields, visual
+duration bars, correlation view, markers, export</li>
+<li><strong>v3.7.0</strong> - Timeline zoom &amp; hover, fault bits fix,
+version badge</li>
+<li><strong>v3.6.0</strong> - Timeline labels, legend, 14 FSM state
+colors</li>
+<li><strong>v3.5.0</strong> - Debug Live &amp; Raw tabs with all 21
+message types</li>
+<li><strong>v3.4.0</strong> - WebSocket keepalive, auto-reconnect</li>
+<li><strong>v3.2.0</strong> - I/O Controller tab (Arduino Firmata), PiP
+camera widget, protocol verification docs</li>
+<li><strong>v3.1.0</strong> - Log analyzer with anomaly detection &amp;
+charging session detection, log comparison tool</li>
+<li><strong>v3.0.0</strong> - Comprehensive dashboard with 5 views, ALL
+data fields, field selector, zoom controls</li>
+<li><strong>v1.2.0</strong> - Flexible dashboard with 10 configurable
+charts, 10 simulation scenarios</li>
+<li><strong>v1.1.0</strong> - Real-time WebSocket dashboard</li>
+<li><strong>v1.0.0</strong> - Initial release with all 21 message
+types</li>
+</ul>
+<hr />
+<h2 id="license">License</h2>
+<p>Internal diagnostic tool for IoTecha PowerBox EV chargers.</p>
+<hr />
+<p><em>PowerBox Diagnostic Sniffer v3.13</em></p>
+</body>
+</html>

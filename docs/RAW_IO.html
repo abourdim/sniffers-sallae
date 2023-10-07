@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raw Inputs/Outputs - PowerBox Technical Documentation</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px 40px;
+            border-bottom: 2px solid #00d4ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            color: #00d4ff;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .e2cad-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0a1628 100%);
+            border-radius: 8px;
+            text-decoration: none;
+            color: #00d4ff;
+            font-weight: 700;
+            border: 1px solid #00d4ff44;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        .e2cad-link:hover {
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+            transform: scale(1.05);
+        }
+        
+        .e2cad-logo { height: 26px; filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.8)); }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+        
+        .section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #1f1f3a 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #333;
+        }
+        
+        .section h2 {
+            color: #00d4ff;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h3 {
+            color: #00ff88;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .info {
+            background: linear-gradient(135deg, #1a2a2a 0%, #203a3a 100%);
+            border: 1px solid #00d4ff;
+            border-left: 4px solid #00d4ff;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border: 1px solid #333;
+        }
+        
+        th {
+            background: #2a2a4e;
+            color: #00d4ff;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+        tr:hover { background: rgba(0, 212, 255, 0.1); }
+        
+        code {
+            background: #0a0a14;
+            color: #00ff88;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85em;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+        
+        .badge-input { background: #00d4ff; color: #000; }
+        .badge-output { background: #ff9f43; color: #000; }
+        .badge-safety { background: #ff4444; color: #fff; }
+        .badge-power { background: #00ff88; color: #000; }
+        .badge-control { background: #a55eea; color: #fff; }
+        .badge-feedback { background: #feca57; color: #000; }
+        .badge-config { background: #54a0ff; color: #000; }
+        
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        @media (max-width: 1000px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+        
+        .pin-diagram {
+            background: #0a0a14;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.8em;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+        }
+        
+        .signal-high { color: #00ff88; font-weight: bold; }
+        .signal-low { color: #ff4444; font-weight: bold; }
+        .signal-active-low { color: #feca57; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🔌 Raw Inputs/Outputs Documentation</h1>
+        <a href="https://e2-cad.com/recrutement" target="_blank" class="e2cad-link">
+            <img src="https://e2-cad.com/wp-content/uploads/2023/03/e2-cad-logo.svg" alt="E2-CAD" class="e2cad-logo" onerror="this.style.display='none'">
+            <span>E2-CAD</span>
+        </a>
+    </header>
+    
+    <div class="container">
+        <!-- Overview -->
+        <div class="section">
+            <h2>📋 Overview</h2>
+            <p>The PowerBox uses discrete digital I/O signals for safety interlocks, control, and status monitoring. These signals connect the MC1 (Main Controller) and MC2 (Meter Board) to sensors, actuators, and external systems.</p>
+            
+            <div class="info">
+                <strong>Hardware:</strong> PIC18F67K40 microcontrollers with GPIO pins configured as digital inputs or outputs. Active levels vary per signal (some are active-low, indicated with <code>n</code> prefix).
+            </div>
+        </div>
+        
+        <div class="two-col">
+            <!-- Digital Inputs -->
+            <div class="section">
+                <h2>📥 Digital Inputs</h2>
+                <p>Signals read by the microcontroller to monitor system state:</p>
+                
+                <h3><span class="badge badge-safety">Safety Signals</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>BENDER_ERROR</code></td><td>IMD/Bender general error</td></tr>
+                    <tr><td><code>BENDER_X6_FAULT</code></td><td>DC 6mA leakage fault</td></tr>
+                    <tr><td><code>BENDER_X30_FAULT</code></td><td>AC 30mA leakage fault</td></tr>
+                    <tr><td><code>GND_MON_FAULT</code></td><td>Ground monitor fault</td></tr>
+                    <tr><td><code>ISLAND_FAULT</code></td><td>Anti-islanding detection</td></tr>
+                    <tr><td><code>POWER_GOOD</code></td><td>AC mains present</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-feedback">Contactor Feedback</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>RELAY_WELD_L1_N</code></td><td>L1/N contactor feedback</td></tr>
+                    <tr><td><code>RELAY_WELD_L2_L3</code></td><td>L2/L3 contactor feedback</td></tr>
+                    <tr><td><code>RELAY_WELD_EARTH</code></td><td>Earth relay feedback</td></tr>
+                    <tr><td><code>CONTACTOR_VOLTAGE_FDBK</code></td><td>Contactor coil voltage</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-control">Control Requests</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>MAIN_RELAY_ENABLE</code></td><td>Contactor enable request</td></tr>
+                    <tr><td><code>AUX_RELAY_ENABLE</code></td><td>Aux relay enable request</td></tr>
+                    <tr><td><code>FAULT_RESET</code></td><td>User fault reset button</td></tr>
+                    <tr><td><code>RESET_SW</code></td><td>Reset switch input</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-config">Configuration</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>3_PHASE_MODE</code></td><td>3-phase operation select</td></tr>
+                    <tr><td><code>BCFG_1_3_PH</code></td><td>Board config: 1 or 3 phase</td></tr>
+                    <tr><td><code>BCFG_RCM_TYPE</code></td><td>RCM sensor type</td></tr>
+                    <tr><td><code>UL_SELECT</code></td><td>UL certification mode</td></tr>
+                    <tr><td><code>LOCAL_DLM_SEL</code></td><td>Local DLM select</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-input">Socket & Lock</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>LOCK_SENSE_STATE</code></td><td>Lock position state</td></tr>
+                    <tr><td><code>LOCK_SENSE_PRESENT</code></td><td>Lock sensor present</td></tr>
+                    <tr><td><code>LOCK_SENSE_ON</code></td><td>Lock sensor ON feedback</td></tr>
+                    <tr><td><code>LOCK_SENSE_OFF</code></td><td>Lock sensor OFF feedback</td></tr>
+                    <tr><td><code>ACT_FAULT</code></td><td>Lock actuator fault</td></tr>
+                    <tr><td><code>OCP</code></td><td>Lock overcurrent</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-input">Current Limit Switch</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>CURRENT_LIMIT_SWITCH_0</code></td><td>Bit 0</td></tr>
+                    <tr><td><code>CURRENT_LIMIT_SWITCH_1</code></td><td>Bit 1</td></tr>
+                    <tr><td><code>CURRENT_LIMIT_SWITCH_2</code></td><td>Bit 2</td></tr>
+                    <tr><td><code>CURRENT_LIMIT_SWITCH_3</code></td><td>Bit 3</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-input">Meter & Misc</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>METER_INTERRUPT</code></td><td>Power meter IRQ</td></tr>
+                    <tr><td><code>METER_ZX</code></td><td>Meter zero-cross</td></tr>
+                    <tr><td><code>ONBRD_METER_PRESENT</code></td><td>On-board meter detect</td></tr>
+                    <tr><td><code>EXT_MODBUS_PRESENT</code></td><td>External Modbus detect</td></tr>
+                    <tr><td><code>CHP</code></td><td>CHP input</td></tr>
+                    <tr><td><code>DAY_NIGHT</code></td><td>Day/Night tariff</td></tr>
+                    <tr><td><code>EEPROM_READY</code></td><td>EEPROM write complete</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-input">Domestic Socket</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>DS_FUSE_SENSE</code></td><td>Fuse sense input</td></tr>
+                    <tr><td><code>DS_PLUG_SENSE</code></td><td>Plug sense input</td></tr>
+                    <tr><td><code>DS_KEY_SWITCH</code></td><td>Key switch input</td></tr>
+                </table>
+            </div>
+            
+            <!-- Digital Outputs -->
+            <div class="section">
+                <h2>📤 Digital Outputs</h2>
+                <p>Signals driven by the microcontroller to control hardware:</p>
+                
+                <h3><span class="badge badge-power">Contactor Control</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>MAIN_RELAY_L1N_ENABLE</code></td><td>L1/N contactor drive</td></tr>
+                    <tr><td><code>MAIN_RELAY_L2L3_ENABLE</code></td><td>L2/L3 contactor drive</td></tr>
+                    <tr><td><code>MAIN_RELAY_HOLD</code></td><td>Hold voltage (energy save)</td></tr>
+                    <tr><td><code>AUX_RELAY_ENABLE</code></td><td>Aux relay drive</td></tr>
+                    <tr><td><code>RELAY_PWR_EN</code></td><td>Relay power enable</td></tr>
+                    <tr><td><code>RELAY_EARTH_EN</code></td><td>Earth relay enable</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-safety">Safety Outputs</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>PB_FAULT</code></td><td>Power board fault signal</td></tr>
+                    <tr><td><code>ISLAND_FAULT</code></td><td>Island fault to MC2</td></tr>
+                    <tr><td class="signal-active-low"><code>BENDER_nEN</code></td><td>IMD power enable (active low)</td></tr>
+                    <tr><td class="signal-active-low"><code>BENDER_nTEST</code></td><td>IMD test mode (active low)</td></tr>
+                    <tr><td class="signal-active-low"><code>GND_MON_nENABLE</code></td><td>Ground monitor enable</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-control">Lock Control</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>LOCK_SENSE_ENABLE</code></td><td>Lock sense power</td></tr>
+                    <tr><td><code>ACT_ENABLE</code></td><td>Actuator enable</td></tr>
+                    <tr><td><code>ACT_DIR</code></td><td>Actuator direction</td></tr>
+                    <tr><td class="signal-active-low"><code>ACT_nRESET</code></td><td>Actuator reset</td></tr>
+                    <tr><td><code>LOCK_U_U</code></td><td>Unlock upper</td></tr>
+                    <tr><td><code>LOCK_U_L</code></td><td>Unlock lower</td></tr>
+                    <tr><td><code>LOCK_L_U</code></td><td>Lock upper</td></tr>
+                    <tr><td><code>LOCK_L_L</code></td><td>Lock lower</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-output">Meter Control</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td class="signal-active-low"><code>METER_nEN</code></td><td>Meter power enable</td></tr>
+                    <tr><td class="signal-active-low"><code>METER_nRESET</code></td><td>Meter reset</td></tr>
+                    <tr><td><code>METER_SYNC</code></td><td>Meter sync signal</td></tr>
+                    <tr><td><code>METER_SCS</code></td><td>Meter SPI chip select</td></tr>
+                    <tr><td><code>PMT1_CS</code></td><td>STPM32 chip select</td></tr>
+                    <tr><td><code>PMT3_CS</code></td><td>ATM90E32AS chip select</td></tr>
+                    <tr><td><code>ONBRD_METER_SELECT</code></td><td>Select on-board meter</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-output">Communication</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>RS485M_EN</code></td><td>RS485 master enable</td></tr>
+                    <tr><td><code>RS485S_EN</code></td><td>RS485 slave enable</td></tr>
+                </table>
+                
+                <h3><span class="badge badge-output">Misc Control</span></h3>
+                <table>
+                    <tr><th>Signal</th><th>Description</th></tr>
+                    <tr><td><code>MAIN_BRD_ON</code></td><td>Main board power</td></tr>
+                    <tr><td class="signal-active-low"><code>STATUS_LED_nEN</code></td><td>Status LED</td></tr>
+                    <tr><td class="signal-active-low"><code>CT_TEST_nEN</code></td><td>CT self-test enable</td></tr>
+                    <tr><td><code>CHP_OUT_ENABLE</code></td><td>CHP relay enable</td></tr>
+                    <tr><td><code>WELD_OUT_ENABLE</code></td><td>Weld relay enable</td></tr>
+                    <tr><td><code>EEPROM_CS</code></td><td>EEPROM chip select</td></tr>
+                    <tr><td class="signal-active-low"><code>EEPROM_nWP</code></td><td>EEPROM write protect</td></tr>
+                    <tr><td class="signal-active-low"><code>DS_FUSE_SENSE_nENABLE</code></td><td>Fuse sense enable</td></tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Signal Naming -->
+        <div class="section">
+            <h2>📝 Signal Naming Conventions</h2>
+            <table>
+                <tr><th>Prefix/Suffix</th><th>Meaning</th><th>Example</th></tr>
+                <tr><td><code>n</code> prefix</td><td>Active LOW signal</td><td><code>BENDER_nEN</code> = LOW to enable</td></tr>
+                <tr><td><code>_EN</code> / <code>_ENABLE</code></td><td>Enable signal</td><td><code>RELAY_PWR_EN</code></td></tr>
+                <tr><td><code>_FAULT</code></td><td>Fault indicator</td><td><code>ISLAND_FAULT</code></td></tr>
+                <tr><td><code>_SENSE</code></td><td>Sensor input</td><td><code>LOCK_SENSE_STATE</code></td></tr>
+                <tr><td><code>_FDBK</code></td><td>Feedback signal</td><td><code>CONTACTOR_VOLTAGE_FDBK</code></td></tr>
+                <tr><td><code>_CS</code> / <code>_SCS</code></td><td>SPI Chip Select</td><td><code>METER_SCS</code></td></tr>
+                <tr><td><code>BCFG_</code></td><td>Board configuration</td><td><code>BCFG_1_3_PH</code></td></tr>
+                <tr><td><code>DS_</code></td><td>Domestic Socket</td><td><code>DS_PLUG_SENSE</code></td></tr>
+            </table>
+        </div>
+        
+        <!-- Typical Signal States -->
+        <div class="section">
+            <h2>🔄 Typical Signal States</h2>
+            
+            <h3>Idle State (No Vehicle)</h3>
+            <div class="pin-diagram">
+Inputs:                              Outputs:
+  POWER_GOOD        = <span class="signal-high">HIGH</span>           MAIN_RELAY_L1N    = <span class="signal-low">LOW</span>
+  ISLAND_FAULT      = <span class="signal-low">LOW</span>            MAIN_RELAY_L2L3   = <span class="signal-low">LOW</span>
+  BENDER_ERROR      = <span class="signal-low">LOW</span>            PB_FAULT          = <span class="signal-low">LOW</span>
+  GND_MON_FAULT     = <span class="signal-low">LOW</span>            BENDER_nEN        = <span class="signal-low">LOW</span> (enabled)
+  RELAY_WELD_L1_N   = <span class="signal-low">LOW</span>            STATUS_LED_nEN    = <span class="signal-high">HIGH</span> (off)
+  RELAY_WELD_L2_L3  = <span class="signal-low">LOW</span>
+  LOCK_SENSE_STATE  = <span class="signal-low">LOW</span> (unlocked)
+            </div>
+            
+            <h3>Charging State</h3>
+            <div class="pin-diagram">
+Inputs:                              Outputs:
+  POWER_GOOD        = <span class="signal-high">HIGH</span>           MAIN_RELAY_L1N    = <span class="signal-high">HIGH</span> ← Closed!
+  ISLAND_FAULT      = <span class="signal-low">LOW</span>            MAIN_RELAY_L2L3   = <span class="signal-high">HIGH</span> ← Closed!
+  BENDER_ERROR      = <span class="signal-low">LOW</span>            PB_FAULT          = <span class="signal-low">LOW</span>
+  GND_MON_FAULT     = <span class="signal-low">LOW</span>            BENDER_nEN        = <span class="signal-low">LOW</span> (enabled)
+  RELAY_WELD_L1_N   = <span class="signal-high">HIGH</span> ← Feedback  STATUS_LED_nEN    = <span class="signal-low">LOW</span> (on)
+  RELAY_WELD_L2_L3  = <span class="signal-high">HIGH</span> ← Feedback
+  LOCK_SENSE_STATE  = <span class="signal-high">HIGH</span> (locked)
+            </div>
+            
+            <h3>Fault State</h3>
+            <div class="pin-diagram">
+Inputs:                              Outputs:
+  POWER_GOOD        = varies         MAIN_RELAY_L1N    = <span class="signal-low">LOW</span> ← Open!
+  ISLAND_FAULT      = varies         MAIN_RELAY_L2L3   = <span class="signal-low">LOW</span> ← Open!
+  BENDER_ERROR      = may be <span class="signal-high">HIGH</span>    PB_FAULT          = <span class="signal-high">HIGH</span> ← Fault!
+  GND_MON_FAULT     = may be <span class="signal-high">HIGH</span>    BENDER_nEN        = <span class="signal-low">LOW</span>
+  RELAY_WELD_L1_N   = <span class="signal-low">LOW</span>            STATUS_LED_nEN    = <span class="signal-low">LOW</span> (blinking)
+  RELAY_WELD_L2_L3  = <span class="signal-low">LOW</span>
+  LOCK_SENSE_STATE  = <span class="signal-high">HIGH</span> (locked)  ← Stay locked in fault!
+            </div>
+        </div>
+        
+        <!-- Hardware Mapping -->
+        <div class="section">
+            <h2>🔧 Hardware Pin Mapping (RevC)</h2>
+            <table>
+                <tr><th>Signal</th><th>MC1 Pin</th><th>Port</th></tr>
+                <tr><td><code>POWER_GOOD</code></td><td>RH3</td><td>PORTH</td></tr>
+                <tr><td><code>ISLAND_FAULT</code></td><td>RF0</td><td>PORTF</td></tr>
+                <tr><td><code>MAIN_RELAY_L1N_ENABLE</code></td><td>RD0</td><td>PORTD</td></tr>
+                <tr><td><code>MAIN_RELAY_L2L3_ENABLE</code></td><td>RD1</td><td>PORTD</td></tr>
+                <tr><td><code>PB_FAULT</code></td><td>RE0</td><td>PORTE</td></tr>
+            </table>
+            <p style="color: var(--text-dim); font-size: 0.9em; margin-top: 10px;">
+                Note: Full pin mapping varies by hardware revision. Refer to board schematics for complete details.
+            </p>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>PowerBox Technical Documentation | Raw Inputs/Outputs Reference</p>
+        <p style="margin-top: 10px;">
+            <a href="https://e2-cad.com" target="_blank" style="color: #00d4ff;">E2-CAD</a> - Smart and Efficient Solutions
+        </p>
+    </footer>
+</body>
+</html>

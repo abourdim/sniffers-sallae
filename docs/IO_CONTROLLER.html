@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I/O Controller - PowerBox Dashboard Documentation</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px 40px;
+            border-bottom: 2px solid #d29922;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 { color: #d29922; font-size: 1.8em; display: flex; align-items: center; gap: 15px; }
+        .e2cad-link {
+            display: flex; align-items: center; gap: 10px; padding: 8px 16px;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0a1628 100%);
+            border-radius: 8px; text-decoration: none; color: #00d4ff; font-weight: 700;
+            border: 1px solid #00d4ff44; box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+        .e2cad-logo { height: 26px; filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.8)); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 40px; }
+        .section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #1f1f3a 100%);
+            border-radius: 12px; padding: 25px; margin-bottom: 25px; border: 1px solid #333;
+        }
+        .section h2 {
+            color: #d29922; font-size: 1.4em; margin-bottom: 15px;
+            padding-bottom: 10px; border-bottom: 1px solid #333;
+        }
+        .section h3 { color: #00ff88; font-size: 1.1em; margin: 20px 0 10px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9em; }
+        th, td { padding: 10px 12px; text-align: left; border: 1px solid #333; }
+        th { background: #2a2a4e; color: #d29922; font-weight: 600; }
+        tr:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+        tr:hover { background: rgba(210, 153, 34, 0.1); }
+        code {
+            background: #0a0a14; color: #00ff88; padding: 2px 6px;
+            border-radius: 4px; font-family: 'Consolas', monospace; font-size: 0.85em;
+        }
+        pre {
+            background: #0a0a14; border: 1px solid #333; border-radius: 8px;
+            padding: 15px; font-family: 'Consolas', monospace; font-size: 0.85em;
+            overflow-x: auto; white-space: pre; margin: 15px 0;
+        }
+        .info {
+            background: linear-gradient(135deg, #1a2a2a 0%, #203a3a 100%);
+            border: 1px solid #00d4ff; border-left: 4px solid #00d4ff;
+            border-radius: 8px; padding: 15px 20px; margin: 15px 0;
+        }
+        .warning {
+            background: linear-gradient(135deg, #2a2a1a 0%, #3a3a20 100%);
+            border: 1px solid #d29922; border-left: 4px solid #d29922;
+            border-radius: 8px; padding: 15px 20px; margin: 15px 0;
+        }
+        .success {
+            background: linear-gradient(135deg, #1a2a1a 0%, #203a20 100%);
+            border: 1px solid #3fb950; border-left: 4px solid #3fb950;
+            border-radius: 8px; padding: 15px 20px; margin: 15px 0;
+        }
+        .step {
+            display: flex; align-items: flex-start; gap: 15px; margin: 15px 0;
+            padding: 15px; background: #161b22; border-radius: 8px;
+        }
+        .step-num {
+            width: 30px; height: 30px; background: #d29922; color: #000;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; flex-shrink: 0;
+        }
+        .step-content { flex: 1; }
+        .step-title { font-weight: 600; margin-bottom: 5px; }
+        .wiring-diagram {
+            background: #0a0a14; border-radius: 8px; padding: 20px;
+            font-family: 'Consolas', monospace; font-size: 0.9em;
+        }
+        .footer {
+            text-align: center; padding: 20px; color: #666;
+            border-top: 1px solid #333; margin-top: 40px;
+        }
+        .badge {
+            display: inline-block; padding: 4px 10px; border-radius: 12px;
+            font-size: 0.75em; font-weight: 600;
+        }
+        .badge-chrome { background: #4285f4; color: #fff; }
+        .badge-edge { background: #0078d4; color: #fff; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🎛️ I/O Controller Documentation</h1>
+        <a href="https://e2-cad.com/recrutement" target="_blank" class="e2cad-link">
+            <img src="https://e2-cad.com/wp-content/uploads/2023/03/e2-cad-logo.svg" alt="E2-CAD" class="e2cad-logo" onerror="this.style.display='none'">
+            <span>E2-CAD</span>
+        </a>
+    </header>
+    
+    <div class="container">
+        <!-- Overview -->
+        <div class="section">
+            <h2>📋 Overview</h2>
+            <p>The I/O Controller tab provides direct hardware control via Arduino Firmata protocol. Control relays, monitor inputs, generate pulses, and create test sequences - all from the dashboard.</p>
+            
+            <div class="info">
+                <strong>Requirements:</strong>
+                <span class="badge badge-chrome">Chrome 89+</span>
+                <span class="badge badge-edge">Edge 89+</span>
+                (WebSerial API required)
+            </div>
+            
+            <h3>Features</h3>
+            <table>
+                <tr><th>Feature</th><th>Description</th></tr>
+                <tr><td>⚡ Relay Control</td><td>4 digital outputs (D7, D6, D5, D4) with visual feedback</td></tr>
+                <tr><td>📥 Digital Inputs</td><td>4 inputs with pull-ups (D8-D11)</td></tr>
+                <tr><td>📊 Analog Inputs</td><td>4 ADC channels (A0-A3) with voltage display</td></tr>
+                <tr><td>⏱️ Pulse Generator</td><td>Single, repeat, and toggle modes with timing control</td></tr>
+                <tr><td>🔗 Sequence Builder</td><td>Create custom relay sequences with delays</td></tr>
+                <tr><td>⚡ Quick Macros</td><td>Pre-built test sequences for common tasks</td></tr>
+                <tr><td>🔄 Logic Inversion</td><td>Toggle for Active LOW/HIGH relay modules</td></tr>
+            </table>
+        </div>
+        
+        <!-- Arduino Setup -->
+        <div class="section">
+            <h2>🔧 Arduino Setup</h2>
+            
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-title">Install Arduino IDE</div>
+                    <p>Download from <a href="https://www.arduino.cc/en/software" style="color:#00d4ff;">arduino.cc</a> if not already installed.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-title">Upload StandardFirmata</div>
+                    <pre>Arduino IDE → File → Examples → Firmata → StandardFirmata → Upload</pre>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <div class="step-title">Wire the Hardware</div>
+                    <div class="wiring-diagram">
+┌─────────────────────────────────────────────────────────────────┐
+│                        ARDUINO MEGA                              │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│   RELAY OUTPUTS              DIGITAL INPUTS      ANALOG INPUTS  │
+│   ┌───────────┐              ┌───────────┐       ┌───────────┐  │
+│   │ D7 → K1   │──► Relay 1   │ D8  ← IN1 │       │ A0 ← 0-5V │  │
+│   │ D6 → K2   │──► Relay 2   │ D9  ← IN2 │       │ A1 ← 0-5V │  │
+│   │ D5 → K3   │──► Relay 3   │ D10 ← IN3 │       │ A2 ← 0-5V │  │
+│   │ D4 → K4   │──► Relay 4   │ D11 ← IN4 │       │ A3 ← 0-5V │  │
+│   └───────────┘              └───────────┘       └───────────┘  │
+│                                    │                             │
+│                              (Internal pull-ups enabled)         │
+│                                                                  │
+│   USB ◄──────────────────────────────────────────► PC           │
+│                          57600 baud                              │
+└─────────────────────────────────────────────────────────────────┘</div>
+                </div>
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Relay Module:</strong> Most relay modules are active-LOW. Use the <code>Invert Logic</code> toggle in the dashboard to match your module's trigger level (ON by default for active-LOW modules).
+            </div>
+        </div>
+        
+        <!-- Connection -->
+        <div class="section">
+            <h2>🔌 Connecting</h2>
+            
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-title">Open Dashboard</div>
+                    <p>Use <strong>Chrome</strong> or <strong>Edge</strong> browser. Firefox/Safari don't support WebSerial.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-title">Navigate to I/O Control Tab</div>
+                    <p>Click the <code>🎛️ I/O Control</code> tab in the dashboard header.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <div class="step-title">Click Connect</div>
+                    <p>Click <code>🔌 Connect</code> button. Browser will show port selection dialog.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <div class="step-title">Select Arduino Port</div>
+                    <p>Choose your Arduino (e.g., "USB Serial Device" or "Arduino Mega").</p>
+                </div>
+            </div>
+            
+            <div class="success">
+                <strong>✓ Connected:</strong> Status indicator shows <code>● Connected</code> in green.
+            </div>
+        </div>
+        
+        <!-- Relay Control -->
+        <div class="section">
+            <h2>⚡ Relay Control</h2>
+            
+            <table>
+                <tr><th>Button</th><th>Pin</th><th>Action</th></tr>
+                <tr><td><strong>K1</strong></td><td>D7</td><td>Click to toggle ON/OFF</td></tr>
+                <tr><td><strong>K2</strong></td><td>D6</td><td>Click to toggle ON/OFF</td></tr>
+                <tr><td><strong>K3</strong></td><td>D5</td><td>Click to toggle ON/OFF</td></tr>
+                <tr><td><strong>K4</strong></td><td>D4</td><td>Click to toggle ON/OFF</td></tr>
+                <tr><td><strong>All ON</strong></td><td>D7-D4</td><td>Turn all relays ON</td></tr>
+                <tr><td><strong>All OFF</strong></td><td>D7-D4</td><td>Turn all relays OFF</td></tr>
+            </table>
+            
+            <h3>Logic Inversion Toggle</h3>
+            <p>The <code>Invert Logic (Active LOW)</code> checkbox controls relay signal polarity:</p>
+            <table>
+                <tr><th>Setting</th><th>ON Action</th><th>OFF Action</th><th>Use For</th></tr>
+                <tr><td>☑️ Checked (default)</td><td>Send LOW</td><td>Send HIGH</td><td>Most relay modules (active-LOW)</td></tr>
+                <tr><td>☐ Unchecked</td><td>Send HIGH</td><td>Send LOW</td><td>Direct drive, active-HIGH modules</td></tr>
+            </table>
+            
+            <h3>Visual Feedback</h3>
+            <pre>
+┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐
+│   🟢   │ │   ⚫   │ │   ⚫   │ │   🟢   │
+│   K1   │ │   K2   │ │   K3   │ │   K4   │
+│   D7   │ │   D6   │ │   D5   │ │   D4   │
+└────────┘ └────────┘ └────────┘ └────────┘
+   ON         OFF        OFF        ON
+
+☑️ Invert Logic (Active LOW)    ON = LOW signal</pre>
+        </div>
+        
+        <!-- Pulse Generator -->
+        <div class="section">
+            <h2>⏱️ Pulse Generator</h2>
+            
+            <h3>Modes</h3>
+            <table>
+                <tr><th>Mode</th><th>Description</th><th>Use Case</th></tr>
+                <tr>
+                    <td><strong>Single Pulse</strong></td>
+                    <td>One ON→OFF cycle</td>
+                    <td>Trigger a momentary action</td>
+                </tr>
+                <tr>
+                    <td><strong>Repeat</strong></td>
+                    <td>Multiple ON→OFF cycles</td>
+                    <td>Stress testing, blinking</td>
+                </tr>
+                <tr>
+                    <td><strong>Toggle</strong></td>
+                    <td>Flip current state</td>
+                    <td>Quick state change</td>
+                </tr>
+            </table>
+            
+            <h3>Parameters</h3>
+            <table>
+                <tr><th>Parameter</th><th>Range</th><th>Description</th></tr>
+                <tr><td>Target Relay</td><td>K1-K4 or All</td><td>Which relay(s) to pulse</td></tr>
+                <tr><td>ON Time</td><td>50ms - 5000ms</td><td>Duration relay stays ON</td></tr>
+                <tr><td>OFF Time</td><td>50ms - 5000ms</td><td>Duration relay stays OFF</td></tr>
+                <tr><td>Repeat Count</td><td>1-1000 or ∞</td><td>Number of cycles</td></tr>
+            </table>
+            
+            <h3>Waveform Preview</h3>
+            <pre>
+ON Time: 500ms    OFF Time: 500ms
+         ┌───┐   ┌───┐   ┌───┐
+         │   │   │   │   │   │
+─────────┘   └───┘   └───┘   └───
+         |←500→|←500→|</pre>
+            
+            <h3>Controls</h3>
+            <table>
+                <tr><th>Button</th><th>Action</th></tr>
+                <tr><td><code>▶ Start</code></td><td>Begin pulse sequence</td></tr>
+                <tr><td><code>⏸ Pause</code></td><td>Pause/Resume sequence</td></tr>
+                <tr><td><code>⏹ Stop</code></td><td>Stop and turn relay OFF</td></tr>
+            </table>
+        </div>
+        
+        <!-- Sequence Builder -->
+        <div class="section">
+            <h2>🔗 Sequence Builder</h2>
+            
+            <p>Create custom sequences by chaining relay actions and delays.</p>
+            
+            <h3>Step Types</h3>
+            <table>
+                <tr><th>Type</th><th>Icon</th><th>Description</th></tr>
+                <tr><td><code>relay</code></td><td>⚡</td><td>Turn specific relay ON or OFF</td></tr>
+                <tr><td><code>delay</code></td><td>⏱</td><td>Wait specified milliseconds</td></tr>
+                <tr><td><code>alloff</code></td><td>🔴</td><td>Turn all relays OFF</td></tr>
+                <tr><td><code>allon</code></td><td>🟢</td><td>Turn all relays ON</td></tr>
+            </table>
+            
+            <h3>Example Sequence</h3>
+            <pre>
+┌─────┐     ┌─────┐     ┌─────┐     ┌─────┐     ┌─────┐
+│ K1  │ ──► │ DLY │ ──► │ K2  │ ──► │ DLY │ ──► │ ALL │
+│ ON  │     │500ms│     │ ON  │     │ 1s  │     │ OFF │
+└─────┘     └─────┘     └─────┘     └─────┘     └─────┘</pre>
+            
+            <h3>Controls</h3>
+            <table>
+                <tr><th>Button</th><th>Action</th></tr>
+                <tr><td><code>▶ Run</code></td><td>Execute sequence once</td></tr>
+                <tr><td><code>🔁 Loop</code></td><td>Repeat sequence forever</td></tr>
+                <tr><td><code>⏹ Stop</code></td><td>Abort sequence</td></tr>
+                <tr><td><code>🗑</code></td><td>Clear all steps</td></tr>
+                <tr><td><code>+</code></td><td>Add new step</td></tr>
+            </table>
+            
+            <h3>Adding Steps</h3>
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-title">Click + Button</div>
+                    <p>Prompt asks for step type: <code>relay</code>, <code>delay</code>, <code>alloff</code>, or <code>allon</code></p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-title">Enter Parameters</div>
+                    <p>For <code>relay</code>: Enter relay number (1-4) and action (on/off)<br>
+                       For <code>delay</code>: Enter milliseconds</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Macros -->
+        <div class="section">
+            <h2>⚡ Quick Macros</h2>
+            
+            <table>
+                <tr><th>Macro</th><th>Sequence</th><th>Use Case</th></tr>
+                <tr>
+                    <td>🔌 <strong>Contactor Test</strong></td>
+                    <td>K1 ON → 500ms → K2 ON → 1s → All OFF</td>
+                    <td>Test L1/L2 contactor sequence</td>
+                </tr>
+                <tr>
+                    <td>🔒 <strong>Lock Cycle</strong></td>
+                    <td>K3 ON → 2s → K3 OFF</td>
+                    <td>Test socket lock actuator</td>
+                </tr>
+                <tr>
+                    <td>💡 <strong>Blink All</strong></td>
+                    <td>All ON/OFF × 5 (200ms each)</td>
+                    <td>Visual test / attention signal</td>
+                </tr>
+                <tr>
+                    <td>🌊 <strong>Cascade</strong></td>
+                    <td>K1→K2→K3→K4 ON, then OFF in reverse</td>
+                    <td>Sequential relay test</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Inputs Monitoring -->
+        <div class="section">
+            <h2>📥 Input Monitoring</h2>
+            
+            <div class="two-col">
+                <div>
+                    <h3>Digital Inputs</h3>
+                    <table>
+                        <tr><th>Input</th><th>Pin</th><th>Pull-up</th></tr>
+                        <tr><td>IN1</td><td>D8</td><td>Enabled</td></tr>
+                        <tr><td>IN2</td><td>D9</td><td>Enabled</td></tr>
+                        <tr><td>IN3</td><td>D10</td><td>Enabled</td></tr>
+                        <tr><td>IN4</td><td>D11</td><td>Enabled</td></tr>
+                    </table>
+                    <pre>
+🟢 = HIGH (switch open / signal active)
+⚫ = LOW (switch closed to GND)</pre>
+                </div>
+                <div>
+                    <h3>Analog Inputs</h3>
+                    <table>
+                        <tr><th>Input</th><th>Range</th><th>Resolution</th></tr>
+                        <tr><td>A0</td><td>0-5V</td><td>10-bit (1024)</td></tr>
+                        <tr><td>A1</td><td>0-5V</td><td>10-bit (1024)</td></tr>
+                        <tr><td>A2</td><td>0-5V</td><td>10-bit (1024)</td></tr>
+                        <tr><td>A3</td><td>0-5V</td><td>10-bit (1024)</td></tr>
+                    </table>
+                    <pre>
+A0: ████████░░ 3.24V
+    └─ Progress bar + voltage</pre>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Troubleshooting -->
+        <div class="section">
+            <h2>🔧 Troubleshooting</h2>
+            
+            <table>
+                <tr><th>Problem</th><th>Cause</th><th>Solution</th></tr>
+                <tr>
+                    <td>No Connect button</td>
+                    <td>Browser not supported</td>
+                    <td>Use Chrome 89+ or Edge 89+</td>
+                </tr>
+                <tr>
+                    <td>Port not listed</td>
+                    <td>Arduino not detected</td>
+                    <td>Check USB cable, try different port</td>
+                </tr>
+                <tr>
+                    <td>Connection fails</td>
+                    <td>Port in use</td>
+                    <td>Close Arduino IDE Serial Monitor</td>
+                </tr>
+                <tr>
+                    <td>No relay response</td>
+                    <td>Firmata not uploaded</td>
+                    <td>Re-upload StandardFirmata sketch</td>
+                </tr>
+                <tr>
+                    <td>Relays work inverted</td>
+                    <td>Active-LOW relay module</td>
+                    <td>Normal for most modules</td>
+                </tr>
+                <tr>
+                    <td>Inputs always HIGH</td>
+                    <td>Pull-ups enabled</td>
+                    <td>Connect switch between pin and GND</td>
+                </tr>
+                <tr>
+                    <td>Analog reads 0</td>
+                    <td>No signal connected</td>
+                    <td>Check sensor wiring to A0-A3</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Pin Reference -->
+        <div class="section">
+            <h2>📌 Pin Reference</h2>
+            
+            <table>
+                <tr><th>Function</th><th>Arduino Pin</th><th>Dashboard Label</th><th>Direction</th></tr>
+                <tr><td>Relay 1</td><td>D2</td><td>K1</td><td>OUTPUT</td></tr>
+                <tr><td>Relay 2</td><td>D3</td><td>K2</td><td>OUTPUT</td></tr>
+                <tr><td>Relay 3</td><td>D4</td><td>K3</td><td>OUTPUT</td></tr>
+                <tr><td>Relay 4</td><td>D5</td><td>K4</td><td>OUTPUT</td></tr>
+                <tr><td>Input 1</td><td>D8</td><td>IN1</td><td>INPUT_PULLUP</td></tr>
+                <tr><td>Input 2</td><td>D9</td><td>IN2</td><td>INPUT_PULLUP</td></tr>
+                <tr><td>Input 3</td><td>D10</td><td>IN3</td><td>INPUT_PULLUP</td></tr>
+                <tr><td>Input 4</td><td>D11</td><td>IN4</td><td>INPUT_PULLUP</td></tr>
+                <tr><td>Analog 0</td><td>A0</td><td>A0</td><td>ANALOG_IN</td></tr>
+                <tr><td>Analog 1</td><td>A1</td><td>A1</td><td>ANALOG_IN</td></tr>
+                <tr><td>Analog 2</td><td>A2</td><td>A2</td><td>ANALOG_IN</td></tr>
+                <tr><td>Analog 3</td><td>A3</td><td>A3</td><td>ANALOG_IN</td></tr>
+            </table>
+            
+            <div class="info">
+                <strong>Firmata Protocol:</strong> Uses StandardFirmata at 57600 baud. Compatible with all Arduino boards.
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>PowerBox Dashboard Documentation | I/O Controller Reference</p>
+        <p style="margin-top: 10px;">
+            <a href="https://e2-cad.com" target="_blank" style="color: #00d4ff;">E2-CAD</a> - Smart and Efficient Solutions
+        </p>
+    </footer>
+</body>
+</html>

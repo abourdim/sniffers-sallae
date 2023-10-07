@@ -1,0 +1,14 @@
+# PowerBox Diagnostic Sniffer Requirements
+
+# Serial communication (required for real hardware)
+pyserial>=3.5
+websockets>=12.0
+
+# Web launcher
+flask>=2.0
+
+# Log analysis HTML reports
+plotly>=5.0
+
+# Optional: for enhanced terminal colors on Windows
+# colorama>=0.4.6

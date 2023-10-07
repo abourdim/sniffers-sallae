@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWR_ACTIVE Signal - PowerBox Technical Documentation</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px 40px;
+            border-bottom: 2px solid #00d4ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            color: #00d4ff;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header-icon {
+            font-size: 1.5em;
+        }
+        
+        .e2cad-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #e8f4fc 100%);
+            border-radius: 8px;
+            text-decoration: none;
+            color: #0066a1;
+            font-weight: 700;
+            border: 2px solid #0088cc;
+            transition: all 0.3s;
+        }
+        
+        .e2cad-link:hover {
+            box-shadow: 0 0 20px rgba(0, 136, 204, 0.5);
+            transform: scale(1.05);
+        }
+        
+        .e2cad-logo {
+            height: 28px;
+        }
+        
+        /* Main content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+        
+        /* Sections */
+        .section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #1f1f3a 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #333;
+        }
+        
+        .section h2 {
+            color: #00d4ff;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h3 {
+            color: #00ff88;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+        }
+        
+        /* Alert box */
+        .alert {
+            background: linear-gradient(135deg, #2a1a1a 0%, #3a2020 100%);
+            border: 1px solid #ff4444;
+            border-left: 4px solid #ff4444;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-title {
+            color: #ff4444;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        .alert p {
+            color: #ffaaaa;
+        }
+        
+        /* Warning box */
+        .warning {
+            background: linear-gradient(135deg, #2a2a1a 0%, #3a3a20 100%);
+            border: 1px solid #ffaa00;
+            border-left: 4px solid #ffaa00;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        
+        .warning-title {
+            color: #ffaa00;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        /* Info box */
+        .info {
+            background: linear-gradient(135deg, #1a2a2a 0%, #203a3a 100%);
+            border: 1px solid #00d4ff;
+            border-left: 4px solid #00d4ff;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        
+        /* Success box */
+        .success {
+            background: linear-gradient(135deg, #1a2a1a 0%, #203a20 100%);
+            border: 1px solid #00ff88;
+            border-left: 4px solid #00ff88;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #333;
+        }
+        
+        th {
+            background: #2a2a4e;
+            color: #00d4ff;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        tr:hover {
+            background: rgba(0, 212, 255, 0.1);
+        }
+        
+        /* Code blocks */
+        pre {
+            background: #0a0a14;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        code {
+            color: #00ff88;
+        }
+        
+        .code-comment { color: #666; }
+        .code-keyword { color: #ff79c6; }
+        .code-value { color: #f1fa8c; }
+        .code-function { color: #8be9fd; }
+        .code-var { color: #50fa7b; }
+        
+        /* Diagram */
+        .diagram {
+            background: #0a0a14;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85em;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.4;
+        }
+        
+        .diagram-title {
+            color: #00d4ff;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* Pin diagram */
+        .pin-box {
+            display: inline-block;
+            background: #2a2a4e;
+            border: 2px solid #00d4ff;
+            border-radius: 8px;
+            padding: 15px 25px;
+            margin: 10px;
+            text-align: center;
+        }
+        
+        .pin-name {
+            color: #00d4ff;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .pin-detail {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        /* Flow arrow */
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .flow-arrow {
+            color: #00ff88;
+            font-size: 2em;
+        }
+        
+        /* Status indicator */
+        .status-high {
+            color: #00ff88;
+            font-weight: bold;
+        }
+        
+        .status-low {
+            color: #ff4444;
+            font-weight: bold;
+        }
+        
+        /* List */
+        ul, ol {
+            margin: 10px 0 10px 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .badge-danger {
+            background: #ff4444;
+            color: #fff;
+        }
+        
+        .badge-warning {
+            background: #ffaa00;
+            color: #000;
+        }
+        
+        .badge-success {
+            background: #00ff88;
+            color: #000;
+        }
+        
+        .badge-info {
+            background: #00d4ff;
+            color: #000;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #333;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 8px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 20px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #00d4ff;
+        }
+        
+        .timeline-time {
+            color: #00d4ff;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>
+            <span class="header-icon">⚡</span>
+            PWR_ACTIVE (Power Good) Signal Documentation
+        </h1>
+        <a href="https://e2-cad.com/recrutement" target="_blank" class="e2cad-link" title="E2-CAD - Smart and Efficient Solutions">
+            <img src="https://e2-cad.com/wp-content/uploads/2023/03/e2-cad-logo.svg" alt="E2-CAD" class="e2cad-logo" onerror="this.style.display='none'">
+            <span>E2-CAD</span>
+        </a>
+    </header>
+    
+    <div class="container">
+        <!-- Overview -->
+        <div class="section">
+            <h2>🔍 Overview</h2>
+            
+            <p>The <strong>PWR_ACTIVE</strong> signal (also called <strong>POWER_GOOD</strong>) indicates whether AC mains power is present and within acceptable limits. This is a critical safety signal for:</p>
+            
+            <ul>
+                <li><strong>Power failure detection</strong> - Early warning of AC mains loss</li>
+                <li><strong>Graceful shutdown</strong> - Time to safely open contactors before supercap depletes</li>
+                <li><strong>Recovery detection</strong> - Knowing when power has returned</li>
+            </ul>
+            
+            <div class="info">
+                <strong>Purpose:</strong> The signal allows the PowerBox to detect power failure before the DC power supply fails completely, giving time to safely disconnect the vehicle and protect equipment.
+            </div>
+        </div>
+        
+        <!-- Hardware Signal -->
+        <div class="section">
+            <h2>🔌 Hardware Signal</h2>
+            
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Value</th>
+                </tr>
+                <tr>
+                    <td>Signal Name</td>
+                    <td><code>PWR_ACTIVE</code> / <code>DIGIO__INPUT_POWER_GOOD</code></td>
+                </tr>
+                <tr>
+                    <td>Direction</td>
+                    <td>Input to MC1 (from power supply monitoring circuit)</td>
+                </tr>
+                <tr>
+                    <td>Pin (MC1 RevC)</td>
+                    <td><code>PORTH.RH3</code></td>
+                </tr>
+                <tr>
+                    <td>Active Level</td>
+                    <td><span class="status-high">HIGH = Power Good (AC present)</span></td>
+                </tr>
+                <tr>
+                    <td>Fault Condition</td>
+                    <td><span class="status-low">LOW = Power Failure (AC lost)</span></td>
+                </tr>
+                <tr>
+                    <td>TTL Level</td>
+                    <td>Yes (configured in TTL mode)</td>
+                </tr>
+            </table>
+            
+            <div class="flow-container">
+                <div class="pin-box">
+                    <div class="pin-name">AC Mains</div>
+                    <div class="pin-detail">230V / 400V</div>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="pin-box">
+                    <div class="pin-name">Power Monitor</div>
+                    <div class="pin-detail">Detection Circuit</div>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="pin-box">
+                    <div class="pin-name">PWR_ACTIVE</div>
+                    <div class="pin-detail">PORTH.RH3</div>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="pin-box">
+                    <div class="pin-name">MC1</div>
+                    <div class="pin-detail">Main Controller</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Detection Methods -->
+        <div class="section">
+            <h2>📡 Detection Methods</h2>
+            
+            <p>Power failure is detected through <strong>two independent methods</strong>:</p>
+            
+            <h3>1. Hardware Signal (PWR_ACTIVE)</h3>
+            <table>
+                <tr>
+                    <th>Source</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>digio__get_input(DIGIO__INPUT_POWER_GOOD)</code></td>
+                    <td>Direct hardware signal from power monitoring circuit</td>
+                </tr>
+                <tr>
+                    <td>Response Time</td>
+                    <td>Immediate (hardware level)</td>
+                </tr>
+            </table>
+            
+            <h3>2. Meter Voltage Detection</h3>
+            <table>
+                <tr>
+                    <th>Source</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>meter__power_loss_detected</code></td>
+                    <td>Software detection from meter IC voltage readings</td>
+                </tr>
+                <tr>
+                    <td>Threshold</td>
+                    <td><code>voltage_threshold_loss_V = 30.0V</code> (default)</td>
+                </tr>
+                <tr>
+                    <td>Condition</td>
+                    <td>L1 voltage ≤ 30V triggers power loss</td>
+                </tr>
+            </table>
+            
+            <div class="warning">
+                <div class="warning-title">⚠️ OR Logic</div>
+                <p>Power failure is detected if <strong>EITHER</strong> condition is true:</p>
+                <pre><code>power_failure_detected = meter__power_loss_detected || !digio__get_input(DIGIO__INPUT_POWER_GOOD);</code></pre>
+            </div>
+        </div>
+        
+        <!-- Power Fail State Machine -->
+        <div class="section">
+            <h2>⚙️ Power Fail State Machine</h2>
+            
+            <p>The power fail module manages three states:</p>
+            
+            <table>
+                <tr>
+                    <th>Variable</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>power_fail__warning</code></td>
+                    <td>bool</td>
+                    <td><span class="badge badge-warning">WARNING</span> Power failure just detected</td>
+                </tr>
+                <tr>
+                    <td><code>power_fail__fault</code></td>
+                    <td>bool</td>
+                    <td><span class="badge badge-danger">FAULT</span> Power failure confirmed (timeout elapsed)</td>
+                </tr>
+                <tr>
+                    <td><code>power_fail__recovered</code></td>
+                    <td>bool</td>
+                    <td><span class="badge badge-success">RECOVERED</span> Power has returned after warning</td>
+                </tr>
+            </table>
+            
+            <h3>Timing Parameters</h3>
+            <table>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Value</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>POWER_FAIL_TIMEOUT</code></td>
+                    <td>5000 ms</td>
+                    <td>Time from warning to fault confirmation</td>
+                </tr>
+                <tr>
+                    <td><code>POWER_FAIL_SUPERCAP_CHECK_PERIOD</code></td>
+                    <td>500 ms</td>
+                    <td>Supercap voltage check interval</td>
+                </tr>
+                <tr>
+                    <td><code>POWER_FAIL_NUM_SAMPLES</code></td>
+                    <td>6</td>
+                    <td>Number of samples for averaging</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- State Diagram -->
+        <div class="section">
+            <h2>📊 State Flow Diagram</h2>
+            
+            <div class="diagram"><span class="diagram-title">Power Fail Detection State Machine</span>
+                                    ┌─────────────────────────┐
+                                    │       NORMAL STATE      │
+                                    │                         │
+                                    │  power_fail__warning=0  │
+                                    │  power_fail__fault=0    │
+                                    │  power_fail__recovered=0│
+                                    └───────────┬─────────────┘
+                                                │
+                                                │ PWR_ACTIVE goes LOW
+                                                │ OR voltage ≤ 30V
+                                                ▼
+                                    ┌─────────────────────────┐
+                                    │     WARNING STATE       │
+                                    │                         │
+                                    │  power_fail__warning=1  │◄────────────┐
+                                    │  power_fail__fault=0    │             │
+                                    │  timer = 5000ms         │             │
+                                    └───────────┬─────────────┘             │
+                                                │                           │
+                        ┌───────────────────────┼───────────────────────────┤
+                        │                       │                           │
+                        │ Power returns         │ Timer expires             │
+                        │ (PWR_ACTIVE HIGH      │ (5 seconds)               │
+                        │  AND voltage > 30V)   │                           │
+                        ▼                       ▼                           │
+          ┌─────────────────────────┐ ┌─────────────────────────┐           │
+          │    RECOVERED STATE     │ │      FAULT STATE        │           │
+          │                        │ │                         │           │
+          │ power_fail__warning=0  │ │  power_fail__warning=1  │           │
+          │ power_fail__fault=0    │ │  power_fail__fault=1    │           │
+          │ power_fail__recovered=1│ │                         │           │
+          └───────────┬────────────┘ └───────────┬─────────────┘           │
+                      │                          │                          │
+                      │                          │ Power returns            │
+                      │                          └──────────────────────────┘
+                      │
+                      │ Continue normal operation
+                      ▼
+          ┌─────────────────────────┐
+          │     NORMAL STATE       │
+          │                        │
+          │  All flags cleared     │
+          └────────────────────────┘
+            </div>
+        </div>
+        
+        <!-- Code Implementation -->
+        <div class="section">
+            <h2>💻 Code Implementation</h2>
+            
+            <pre><code><span class="code-comment">// From power_fail.c - Main tick handler (called every 1ms)</span>
+
+<span class="code-keyword">void</span> <span class="code-function">power_fail__tick</span>(<span class="code-keyword">void</span>)
+{
+    <span class="code-keyword">if</span> (s_power_fail__timer)
+        s_power_fail__timer--;
+
+    <span class="code-comment">// Check both detection methods (OR logic)</span>
+    <span class="code-keyword">bool</span> <span class="code-var">power_failure_detected</span> =
+        <span class="code-var">meter__power_loss_detected</span> || !<span class="code-function">digio__get_input</span>(DIGIO__INPUT_POWER_GOOD);
+
+    <span class="code-keyword">if</span> (!power_failure_detected)
+    {
+        <span class="code-comment">// Power is OK</span>
+        <span class="code-keyword">if</span> (power_fail__warning)
+            power_fail__recovered = <span class="code-value">true</span>;  <span class="code-comment">// Was in warning, now recovered</span>
+
+        power_fail__warning = <span class="code-value">false</span>;
+        power_fail__fault   = <span class="code-value">false</span>;
+        s_power_fail__timer = <span class="code-value">0</span>;
+        <span class="code-keyword">return</span>;
+    }
+
+    <span class="code-comment">// Power failure detected</span>
+    <span class="code-keyword">if</span> (!power_fail__warning)
+    {
+        <span class="code-comment">// Just happened - start timeout</span>
+        s_power_fail__timer   = <span class="code-value">POWER_FAIL_TIMEOUT</span>;  <span class="code-comment">// 5000ms</span>
+        power_fail__warning   = <span class="code-value">true</span>;
+        power_fail__recovered = <span class="code-value">false</span>;
+    }
+    <span class="code-keyword">else if</span> (!s_power_fail__timer)
+    {
+        <span class="code-comment">// Timeout elapsed - confirm fault</span>
+        power_fail__fault = <span class="code-value">true</span>;
+    }
+}</code></pre>
+        </div>
+        
+        <!-- FSM Response -->
+        <div class="section">
+            <h2>🔄 FSM Response</h2>
+            
+            <p>When <code>power_fail__fault</code> becomes true, the FSM responds:</p>
+            
+            <pre><code><span class="code-comment">// From fsm.c - Fault code assignment</span>
+
+<span class="code-keyword">if</span> (power_fail__fault)
+{
+    <span class="code-function">fsm__set_fault_code</span>(<span class="code-value">FAULT_CODE__POWER_FAILURE</span>);  <span class="code-comment">// Code 37</span>
+}</code></pre>
+            
+            <h3>Timeline of Events</h3>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">T = 0ms</div>
+                    <div>PWR_ACTIVE goes LOW (or voltage drops below 30V)</div>
+                    <div><code>power_fail__warning = true</code></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">T = 0-5000ms</div>
+                    <div>Warning period - system continues operating on supercap</div>
+                    <div>Contactors remain in current state</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">T = 5000ms</div>
+                    <div>If power still absent: <code>power_fail__fault = true</code></div>
+                    <div>FSM transitions to FAULT state</div>
+                    <div>Fault code 37 (POWER_FAILURE) set</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">T > 5000ms</div>
+                    <div>Contactors commanded OPEN</div>
+                    <div>Vehicle safely disconnected</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Related Fault Codes -->
+        <div class="section">
+            <h2>🚨 Related Fault Codes</h2>
+            
+            <table>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-danger">37</span></td>
+                    <td><code>POWER_FAILURE</code></td>
+                    <td>AC mains power lost for more than 5 seconds</td>
+                </tr>
+            </table>
+            
+            <h3>Related Phase Loss Codes</h3>
+            <table>
+                <tr>
+                    <th>Condition</th>
+                    <th>Detection</th>
+                </tr>
+                <tr>
+                    <td>Phase A (L1) loss</td>
+                    <td><code>meter__power_loss_detected</code> (voltage ≤ 30V)</td>
+                </tr>
+                <tr>
+                    <td>Phase B (L2) loss</td>
+                    <td><code>meter__phase_b_loss_detected</code></td>
+                </tr>
+                <tr>
+                    <td>Phase C (L3) loss</td>
+                    <td><code>meter__phase_c_loss_detected</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Voltage Thresholds -->
+        <div class="section">
+            <h2>📏 Voltage Thresholds</h2>
+            
+            <table>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Default Value</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>voltage_threshold_loss_V</code></td>
+                    <td>30.0 V</td>
+                    <td>Below this = phase loss detected</td>
+                </tr>
+                <tr>
+                    <td><code>voltage_threshold_low_V</code></td>
+                    <td>Configurable</td>
+                    <td>Undervoltage warning threshold</td>
+                </tr>
+                <tr>
+                    <td><code>voltage_threshold_high_V</code></td>
+                    <td>Configurable</td>
+                    <td>Overvoltage warning threshold</td>
+                </tr>
+            </table>
+            
+            <div class="info">
+                <strong>Note:</strong> The 30V threshold is very low to distinguish between a brief voltage dip and actual power loss. Normal operating voltage is 230V (single-phase) or 400V (3-phase).
+            </div>
+        </div>
+        
+        <!-- Supercap Backup -->
+        <div class="section">
+            <h2>🔋 Supercap Backup Power</h2>
+            
+            <p>When AC power is lost, the supercapacitor provides backup power to:</p>
+            
+            <ul>
+                <li>Keep the microcontrollers running</li>
+                <li>Maintain communication with EVIC</li>
+                <li>Safely open contactors</li>
+                <li>Complete any pending operations</li>
+            </ul>
+            
+            <div class="success">
+                <strong>Supercap Specifications:</strong>
+                <ul>
+                    <li>Nominal voltage: ~24V (when fully charged from 24V rail)</li>
+                    <li>Provides several seconds of backup power</li>
+                    <li>Monitored via STATUS message <code>supercap_voltage</code> field</li>
+                </ul>
+            </div>
+            
+            <p>The 5-second timeout (<code>POWER_FAIL_TIMEOUT</code>) is designed to:</p>
+            <ol>
+                <li>Allow for brief power interruptions without false triggers</li>
+                <li>Give enough time to safely disconnect before supercap depletes</li>
+                <li>Balance between responsiveness and stability</li>
+            </ol>
+        </div>
+        
+        <!-- Troubleshooting -->
+        <div class="section">
+            <h2>🔧 Troubleshooting</h2>
+            
+            <h3>False Power Failure Triggers</h3>
+            <ul>
+                <li>Check for loose connections on PWR_ACTIVE signal line</li>
+                <li>Verify power monitoring circuit operation</li>
+                <li>Check meter calibration (voltage readings)</li>
+                <li>Review voltage threshold settings</li>
+            </ul>
+            
+            <h3>No Detection When Power Lost</h3>
+            <ul>
+                <li>Verify PWR_ACTIVE hardware signal path</li>
+                <li>Check meter IC communication</li>
+                <li>Verify <code>voltage_threshold_loss_V</code> setting</li>
+                <li>Test with known good power supply</li>
+            </ul>
+            
+            <h3>Diagnostic Steps</h3>
+            <ol>
+                <li>Monitor <code>supercap_voltage</code> in STATUS messages</li>
+                <li>Check FSM state transitions in dashboard</li>
+                <li>Review fault code 37 occurrences</li>
+                <li>Use oscilloscope on PWR_ACTIVE pin during power cycle</li>
+            </ol>
+        </div>
+        
+        <!-- Summary -->
+        <div class="section">
+            <h2>📝 Summary</h2>
+            
+            <div class="info">
+                <p><strong>PWR_ACTIVE</strong> (Power Good) is a hardware signal indicating AC mains presence. Combined with meter voltage monitoring, it provides redundant power failure detection:</p>
+                <ul>
+                    <li><strong>HIGH</strong> = AC power present, normal operation</li>
+                    <li><strong>LOW</strong> = AC power lost, triggers warning → fault sequence</li>
+                    <li><strong>5-second timeout</strong> from warning to confirmed fault</li>
+                    <li><strong>Fault code 37</strong> (POWER_FAILURE) when confirmed</li>
+                    <li><strong>Supercap backup</strong> provides power for safe shutdown</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>PowerBox Technical Documentation | PWR_ACTIVE (Power Good) Signal Reference</p>
+        <p style="margin-top: 10px;">
+            <a href="https://e2-cad.com" target="_blank" style="color: #00d4ff;">E2-CAD</a> - Smart and Efficient Solutions
+        </p>
+    </footer>
+</body>
+</html>

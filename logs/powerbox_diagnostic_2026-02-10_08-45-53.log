@@ -1,0 +1,1436 @@
+================================================================================
+POWERBOX DIAGNOSTIC LOG
+Started: 2026-02-10 08:45:53
+================================================================================
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:54.621] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:54.723] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:54.924] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:55.024] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:55.224] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:55.325] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:55.448] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 0478440d6f43000000000000000012cd0a3d00000000000000000000000089ab9dc000000000000000000000000000000000000000000000000000000000a59c0141000000000000000000000000a8a817bf00000000000000000000000042ed4742b81e0d403108ac3c000000000000000096438b3c31080c40AC
+CRC: rx=0xAC calc=0xAC ✓ VALID
+
+DECODED:
+  Voltage L1:        239.1V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.98Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:55.448] EVIC_TO_PB - STATUS
+RAW: 011828f44700040d0d00850132220010010000000000120303004D
+CRC: rx=0x4D calc=0x4D ✓ VALID
+
+DECODED:
+  Tick:              4715560 (4715.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+CHANGES:
+  - INITIAL: None -> First message
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:55.525] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:55.549] EVIC_TO_PB - TEMPERATURE
+RAW: 050e1a021402040000020022190200028A
+CRC: rx=0x8A calc=0x8A ✓ VALID
+
+DECODED:
+  Temperature 1:     69.2C (raw: 538)
+  Temperature 2:     69.4C (raw: 532)
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:55.626] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:55.826] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:55.927] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:56.127] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:56.229] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:56.430] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:56.483] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 04787e0b6f430000000000000000c29d0d3d00000000000000000000000021929ec000000000000000000000000000000000000000000000000000000000a43c04410000000000000000000000008d8e1bbf00000000000000000000000042ed4742b81e0d403108ac3c000000000000000096438b3c31080c401B
+CRC: rx=0x1B calc=0x1B ✓ VALID
+
+DECODED:
+  Voltage L1:        239.0V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.98Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:56.484] EVIC_TO_PB - STATUS
+RAW: 011810f84700040d0d0085013222001001000000000012030300F1
+CRC: rx=0xF1 calc=0xF1 ✓ VALID
+
+DECODED:
+  Tick:              4716560 (4716.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:56.530] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:56.732] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:56.833] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:56.937] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:57.138] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:57.239] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:57.439] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:57.522] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 0478971e6f4300000000000000006f980e3d0000000000000000000000000020a0c000000000000000000000000000000000000000000000000000000000b9e20641000000000000000000000000b12017bf00000000000000000000000042ed4742b81e0d403108ac3c000000000000000096438b3c31080c40A0
+CRC: rx=0xA0 calc=0xA0 ✓ VALID
+
+DECODED:
+  Voltage L1:        239.1V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.98Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:57.540] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:57.629] EVIC_TO_PB - STATUS
+RAW: 0118f8fb4700040d0d008501322200100100000000001203030010
+CRC: rx=0x10 calc=0x10 ✓ VALID
+
+DECODED:
+  Tick:              4717560 (4717.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:57.630] EVIC_TO_PB - TEMPERATURE
+RAW: 050e1902140204000002002219020002A2
+CRC: rx=0xA2 calc=0xA2 ✓ VALID
+
+DECODED:
+  Temperature 1:     69.3C (raw: 537)
+  Temperature 2:     69.4C (raw: 532)
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:57.745] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:57.846] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:58.047] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:58.147] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:58.348] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:58.449] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:58.566] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 04782eeb6e430000000000000000b65f073d000000000000000000000000ecab98c000000000000000000000000000000000000000000000000000000000af99fc40000000000000000000000000d34717bf00000000000000000000000081f34742b81e0d403108ac3c000000000000000096438b3c31080c40EB
+CRC: rx=0xEB calc=0xEB ✓ VALID
+
+DECODED:
+  Voltage L1:        238.9V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:58.650] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:58.670] EVIC_TO_PB - STATUS
+RAW: 0118e0ff4700040d0d0085013222001001000000000012030300A3
+CRC: rx=0xA3 calc=0xA3 ✓ VALID
+
+DECODED:
+  Tick:              4718560 (4718.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:58.751] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:58.952] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:59.053] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:59.254] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:59.354] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:59.556] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:59.606] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 04782ce16e430000000000000000191b0e3d0000000000000000000000002f939fc0000000000000000000000000000000000000000000000000000000002f9a044100000000000000000000000014101bbf00000000000000000000000042ed4742b81e0d403108ac3c000000000000000096438b3c31080c409A
+CRC: rx=0x9A calc=0x9A ✓ VALID
+
+DECODED:
+  Voltage L1:        238.9V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.98Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:59.661] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:59.707] EVIC_TO_PB - STATUS
+RAW: 0118c8034800040d0d00850132220010010000000000120303002B
+CRC: rx=0x2B calc=0x2B ✓ VALID
+
+DECODED:
+  Tick:              4719560 (4719.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:59.708] EVIC_TO_PB - TEMPERATURE
+RAW: 050e1a021402040000020022190200028A
+CRC: rx=0x8A calc=0x8A ✓ VALID
+
+DECODED:
+  Temperature 1:     69.2C (raw: 538)
+  Temperature 2:     69.4C (raw: 532)
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:59.862] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:45:59.963] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:00.164] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:00.209] EVIC_TO_PB - METER_INFO
+RAW: 020405087800030810805b0e00000000C9
+CRC: rx=0xC9 calc=0xC9 ✓ VALID
+
+DECODED:
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:00.265] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:00.466] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:00.566] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:00.648] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 0478eaf06e430000000000000000d253153d000000000000000000000000d000a0c00000000000000000000000000000000000000000000000000000000074600b410000000000000000000000008d2917bf00000000000000000000000042ed4742b81e0d403108ac3c000000000000000096438b3c31080c4071
+CRC: rx=0x71 calc=0x71 ✓ VALID
+
+DECODED:
+  Voltage L1:        238.9V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.04A
+  Active Power:      0.0W
+  Frequency:         49.98Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:00.749] EVIC_TO_PB - STATUS
+RAW: 0118b0074800040d0d0085013222001001000000000012030300FB
+CRC: rx=0xFB calc=0xFB ✓ VALID
+
+DECODED:
+  Tick:              4720560 (4720.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:00.768] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:00.868] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:01.069] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:01.170] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:01.371] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:01.472] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:01.673] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:01.687] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 047814d86e4300000000000000000ddd073d000000000000000000000000dca494c0000000000000000000000000000000000000000000000000000000005a190041000000000000000000000000fa3815bf00000000000000000000000081f34742b81e0d403108ac3c000000000000000096438b3c31080c40CD
+CRC: rx=0xCD calc=0xCD ✓ VALID
+
+DECODED:
+  Voltage L1:        238.8V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:01.776] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:01.787] EVIC_TO_PB - STATUS
+RAW: 0118980b4800040d0d008501322200100100000000001203030029
+CRC: rx=0x29 calc=0x29 ✓ VALID
+
+DECODED:
+  Tick:              4721560 (4721.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:01.788] EVIC_TO_PB - TEMPERATURE
+RAW: 050e1902140204000002002219020002A2
+CRC: rx=0xA2 calc=0xA2 ✓ VALID
+
+DECODED:
+  Temperature 1:     69.3C (raw: 537)
+  Temperature 2:     69.4C (raw: 532)
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:01.977] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:02.078] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:02.279] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:02.380] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:02.581] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:02.682] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:02.732] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 0478cfc16e430000000000000000af55033d000000000000000000000000387892c0000000000000000000000000000000000000000000000000000000004909f54000000000000000000000000046a614bf00000000000000000000000081f34742b81e0d403108ac3c000000000000000096438b3c31080c40A2
+CRC: rx=0xA2 calc=0xA2 ✓ VALID
+
+DECODED:
+  Voltage L1:        238.8V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:02.833] EVIC_TO_PB - STATUS
+RAW: 0118800f4800040d0d00850132220010010000000000120303009A
+CRC: rx=0x9A calc=0x9A ✓ VALID
+
+DECODED:
+  Tick:              4722560 (4722.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:02.883] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:02.984] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:03.185] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:03.289] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:03.490] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:03.591] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:03.785] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 047827af6e430000000000000000cfdb133d000000000000000000000000b353a6c00000000000000000000000000000000000000000000000000000000084db0941000000000000000000000000f4dc1bbf00000000000000000000000081f34742b81e0d403108ac3c000000000000000096438b3c31080c401C
+CRC: rx=0x1C calc=0x1C ✓ VALID
+
+DECODED:
+  Voltage L1:        238.7V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.04A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:03.792] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:03.886] EVIC_TO_PB - STATUS
+RAW: 011868134800040d0d00850132220010010000000000120303002F
+CRC: rx=0x2F calc=0x2F ✓ VALID
+
+DECODED:
+  Tick:              4723560 (4723.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:03.887] EVIC_TO_PB - TEMPERATURE
+RAW: 050e190215020400000200221a020002C5
+CRC: rx=0xC5 calc=0xC5 ✓ VALID
+
+DECODED:
+  Temperature 1:     69.3C (raw: 537)
+  Temperature 2:     69.3C (raw: 533)
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:03.893] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:03.993] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:04.194] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:04.295] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:04.495] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:04.596] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:04.798] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:04.834] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 047853a06e4300000000000000001a790e3d0000000000000000000000000f79a2c000000000000000000000000000000000000000000000000000000000d0cd044100000000000000000000000094131bbf00000000000000000000000081f34742b81e0d403108ac3c000000000000000096438b3c31080c4094
+CRC: rx=0x94 calc=0x94 ✓ VALID
+
+DECODED:
+  Voltage L1:        238.6V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:04.899] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:04.938] EVIC_TO_PB - STATUS
+RAW: 011850174800040d0d008601322200100100000000001203030046
+CRC: rx=0x46 calc=0x46 ✓ VALID
+
+DECODED:
+  Tick:              4724560 (4724.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.4V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:05.100] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:05.201] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:05.402] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:05.503] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:05.704] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:05.804] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:05.879] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 047892ab6e430000000000000000c1e10c3d000000000000000000000000a7649dc0000000000000000000000000000000000000000000000000000000009b770341000000000000000000000000f60d1abf00000000000000000000000081f34742b81e0d403108ac3c000000000000000096438b3c31080c40D2
+CRC: rx=0xD2 calc=0xD2 ✓ VALID
+
+DECODED:
+  Voltage L1:        238.7V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:05.980] EVIC_TO_PB - STATUS
+RAW: 0118381b4800040d0d00850132220010010000000000120303002D
+CRC: rx=0x2D calc=0x2D ✓ VALID
+
+DECODED:
+  Tick:              4725560 (4725.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:05.981] EVIC_TO_PB - TEMPERATURE
+RAW: 050e190214020400000200221a02000298
+CRC: rx=0x98 calc=0x98 ✓ VALID
+
+DECODED:
+  Temperature 1:     69.3C (raw: 537)
+  Temperature 2:     69.4C (raw: 532)
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:06.006] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:06.106] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:06.281] EVIC_TO_PB - VERSION
+RAW: 00405362494f32303032345f303030323138354e2f4100ffffffffffffffffffffffd7e72b170243e20a110000004d4331000000000000000000000000000000000038
+CRC: rx=0x38 calc=0x38 ✓ VALID
+
+DECODED:
+  Target:            Sb
+  Board Revision:    C
+  Serial Number:     IO20024_0002185
+  Git Version:       g172be7d7
+  Build Number:      2786
+  Build Info:        MC1
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:06.307] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:06.407] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:06.607] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:06.708] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:06.908] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:06.929] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 047856856e430000000000000000132b0b3d0000000000000000000000005dfe9ac00000000000000000000000000000000000000000000000000000000008b901410000000000000000000000004bab1abf000000000000000000000000c0f94742b81e0d403108ac3c000000000000000096438b3c31080c40C4
+CRC: rx=0xC4 calc=0xC4 ✓ VALID
+
+DECODED:
+  Voltage L1:        238.5V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:07.009] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:07.030] EVIC_TO_PB - STATUS
+RAW: 0118201f4800040d0d00850132220010010000000000120303009E
+CRC: rx=0x9E calc=0x9E ✓ VALID
+
+DECODED:
+  Tick:              4726560 (4726.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:07.209] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:07.310] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:07.510] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:07.611] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:07.811] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:07.912] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:07.979] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 047805a36e4300000000000000006416093d00000000000000000000000026b09cc0000000000000000000000000000000000000000000000000000000003a94ff400000000000000000000000002bcb18bf00000000000000000000000081f34742b81e0d403108ac3c000000000000000096438b3c31080c4012
+CRC: rx=0x12 calc=0x12 ✓ VALID
+
+DECODED:
+  Voltage L1:        238.6V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:08.080] EVIC_TO_PB - STATUS
+RAW: 011808234800040d0d0085013222001001000000000012030300A8
+CRC: rx=0xA8 calc=0xA8 ✓ VALID
+
+DECODED:
+  Tick:              4727560 (4727.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:08.080] EVIC_TO_PB - TEMPERATURE
+RAW: 050e190215020400000200221a020002C5
+CRC: rx=0xC5 calc=0xC5 ✓ VALID
+
+DECODED:
+  Temperature 1:     69.3C (raw: 537)
+  Temperature 2:     69.3C (raw: 533)
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:08.112] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:08.212] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:08.413] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:08.513] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:08.714] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:08.814] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:09.015] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:09.029] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 0478dda96e4300000000000000007588113d000000000000000000000000f638acc00000000000000000000000000000000000000000000000000000000077cd0a41000000000000000000000000532f1dbf00000000000000000000000081f34742b81e0d403108ac3c000000000000000096438b3c31080c400E
+CRC: rx=0x0E calc=0x0E ✓ VALID
+
+DECODED:
+  Voltage L1:        238.7V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.04A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:09.115] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:09.129] EVIC_TO_PB - STATUS
+RAW: 0118f0264800040d0d0085013222001001000000000012030300B8
+CRC: rx=0xB8 calc=0xB8 ✓ VALID
+
+DECODED:
+  Tick:              4728560 (4728.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:09.316] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:09.417] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:09.617] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:09.718] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:09.919] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:10.019] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:10.075] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 04784cac6e4300000000000000006416093d000000000000000000000000ad8996c000000000000000000000000000000000000000000000000000000000c90fff40000000000000000000000000c82317bf00000000000000000000000081f34742b81e0d403108ac3c000000000000000096438b3c31080c40D5
+CRC: rx=0xD5 calc=0xD5 ✓ VALID
+
+DECODED:
+  Voltage L1:        238.7V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:10.176] EVIC_TO_PB - STATUS
+RAW: 0118d82a4800040d0d00850132220010010000000000120303006A
+CRC: rx=0x6A calc=0x6A ✓ VALID
+
+DECODED:
+  Tick:              4729560 (4729.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:10.176] EVIC_TO_PB - TEMPERATURE
+RAW: 050e190214020400000200221a02000298
+CRC: rx=0x98 calc=0x98 ✓ VALID
+
+DECODED:
+  Temperature 1:     69.3C (raw: 537)
+  Temperature 2:     69.4C (raw: 532)
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:10.219] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:10.320] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:10.520] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:10.621] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:10.821] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:10.922] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:11.122] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:11.124] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 047890f96c4300000000000000005ec8053d00000000000000000000000006f492c000000000000000000000000000000000000000000000000000000000bf9df7400000000000000000000000007f7917bf000000000000000000000000c0f94742b81e0d403108ac3c000000000000000096438b3c31080c40D1
+CRC: rx=0xD1 calc=0xD1 ✓ VALID
+
+DECODED:
+  Voltage L1:        237.0V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:11.223] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:11.225] EVIC_TO_PB - STATUS
+RAW: 0118c02e4800040d0d0085013222001001000000000012030300D9
+CRC: rx=0xD9 calc=0xD9 ✓ VALID
+
+DECODED:
+  Tick:              4730560 (4730.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:11.423] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:11.524] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:11.725] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:11.825] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:12.026] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:12.126] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:12.175] EVIC_TO_PB - METER_LIVE_DATA
+RAW: 04784b166d4300000000000000006416093d00000000000000000000000061c095c00000000000000000000000000000000000000000000000000000000055ebfd40000000000000000000000000b90a17bf00000000000000000000000081f34742b81e0d403108ac3c000000000000000096438b3c31080c402B
+CRC: rx=0x2B calc=0x2B ✓ VALID
+
+DECODED:
+  Voltage L1:        237.1V
+  Voltage L2:        0.0V
+  Voltage L3:        0.0V
+  Current L1:        0.03A
+  Active Power:      0.0W
+  Frequency:         49.99Hz
+  Power Factor:      0.000
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:12.275] EVIC_TO_PB - STATUS
+RAW: 0118a8324800040d0d008501322200100100000000001203030015
+CRC: rx=0x15 calc=0x15 ✓ VALID
+
+DECODED:
+  Tick:              4731560 (4731.560s)
+  FSM State:         CHARGING_MAIN (4)
+  Current Limits:    Hard=13A, Soft=13A
+  Supercap Voltage:  13.3V
+  Socket Lock:       LOCKED
+  Proximity:         R1500_13A
+  IMD State:         OK
+
+  Fault Code:        0 (NO_FAULT)
+  Fault Bits Raw:    0x00000000
+
+  Contactors L1/N:   ON
+  Contactors L2/L3:  OFF
+  Ready:             NO
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:12.276] EVIC_TO_PB - TEMPERATURE
+RAW: 050e1a0214020400000200221a020002B0
+CRC: rx=0xB0 calc=0xB0 ✓ VALID
+
+DECODED:
+  Temperature 1:     69.2C (raw: 538)
+  Temperature 2:     69.4C (raw: 532)
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:12.327] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:12.427] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:12.628] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
+--------------------------------------------------------------------------------
+[2026-02-10 08:46:12.728] PB_TO_EVIC - CRC_ERROR
+RAW: 005555
+CRC: rx=0x55 calc=0x00 ✗ MISMATCH!
+ERROR: CRC mismatch: received 0x55, calculated 0x00
+
